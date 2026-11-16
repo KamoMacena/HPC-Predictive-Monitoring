@@ -318,7 +318,7 @@ Authentication configuration and deployment checks are covered in [Deployment Gu
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd hpc-aiops-dashboard
+cd dashboard
 ```
 
 Replace the placeholder with the actual repository URL.
@@ -541,4 +541,4 @@ The dashboard is an operational support tool and does not replace established HP
 
 ---
 
-*Sol Plaatje University HPC Predictive Monitoring Dashboard — Bringing intelligent monitoring and operational visibility to HPC infrastructure.*
+*Sol Plaatje University HPC Predictive Monitoring Dashboard - Bringing intelligent monitoring and operational visibility to HPC infrastructure.*
