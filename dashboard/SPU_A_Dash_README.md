@@ -1,6 +1,6 @@
 # Sol Plaatje A Dev Cluster Dashboard
 
-## 📖 Overview
+## Overview
 
 The **Sol Plaatje A Dev Cluster Dashboard** is a modern, real‑time monitoring and AI‑ops platform for a four‑node HPC cluster (1 head node + 3 compute nodes). It:
 
@@ -19,7 +19,7 @@ dashboard/
 
 ---
 
-## 📂 Repository layout
+## Repository layout
 
 | Path | Description |
 |------|-------------|
@@ -47,9 +47,9 @@ dashboard/
 
 ---
 
-## 🛠️ How the dashboard was built – step by step
+## How the dashboard was built – step by step
 
-### 1️⃣  Project scaffolding
+### 1.Project scaffolding
 1. Created the repo folder `hpc-aiops-dashboard`.
 2. Ran `npm create vite@latest frontend --template react` → generated a React + Vite app.
 3. Created a Python virtual‑env under `backend/.venv` and installed:
@@ -58,12 +58,12 @@ dashboard/
    ```
 4. Added a **FastAPI** entry point (`backend/app/main.py`) and wired it to the Vite dev server via CORS.
 
-### 2️⃣  Prometheus integration
+### 2.Prometheus integration
 * Defined the 10 **core metric PromQL expressions** in `backend/app/config.py` (`INSTANT_PROMQL_QUERIES`).
 * Implemented `PrometheusService.fetch_prometheus_cluster_snapshot` to query Prometheus in one HTTP request per metric and return a list of dictionaries (`node_id`, `metric`, `value`, `timestamp`).
 * Added health‑check endpoint (`/api/prometheus/health`).
 
-### 3️⃣  Rolling feature pipeline
+### 3.Rolling feature pipeline
 * Built `RollingFeaturePipeline` (file `feature_pipeline.py`).
   * Holds a `deque(maxlen=72)` per node → ~15 min of 15‑second samples.
   * On each scrape it:
@@ -72,21 +72,21 @@ dashboard/
     3. Adds **HPC context**: `normalized_load1`, `cluster_busy_mpi`, `mpi_straggler_score`.
 * The enriched dict is handed to the ML engine.
 
-### 4️⃣  Model hot‑swap design
+### 4.Model hot‑swap design
 * `backend/models/README_DROP_MODELS_HERE.md` enumerates the artefacts a teammate must provide (scaler, four unsupervised detectors, optional supervised XGBoost/RandomForest model, column‑order JSON, optional `model_metrics.json`).
 * `ModelEngine.__init__` calls `reload_models()` which:
   * Scans the directory, loads any `.pkl` with `joblib.load`.
   * Reads `rf_feature_columns.json` if a supervised model exists.
 * The **engine can be disabled** via a SQLite flag (`ml_engine_settings.enabled`). The UI toggles it with `POST /api/model/enabled`.
 
-### 5️⃣  Scoring pipeline (`ModelEngine.score_node`)
+### 5.Scoring pipeline (`ModelEngine.score_node`)
 1. **Gate 0** – checks maintenance flag & exporter availability (`up`). Returns early for maintenance or node‑down.
 2. **Stage 1** – runs the four unsupervised detectors (scaled base features) and applies the **MPI guard** (suppresses false positives during heavy MPI jobs). Produces `anomaly_score` and `consensus_count`.
 3. **Stage 2** – if a supervised model is present, calls `predict_proba`; otherwise falls back to a calibrated logistic baseline.
 4. **Stage 3** – computes feature attributions (model importances or deviation‑based) and classifies the fault (`memory_exhaustion`, `thermal_shutdown`, …) using `PLAYBOOKS`.
 5. **Stage 4** – deterministic node health score (0‑100) and returns a rich dict used by the UI and alert engine.
 
-### 6️⃣  Alert engine (`SmartAlertEngine`)
+### 6.Alert engine (`SmartAlertEngine`)
 * Reads `ALERT_POLICY` from `config.py` (or overrides from SQLite `app_settings`).
 * Maintains per‑node streak counters (`p1`, `p2`, `p3`).
 * When a priority threshold is met **and** the required consecutive ticks have passed, it:
@@ -95,7 +95,7 @@ dashboard/
   * Sends a webhook (if `ALERT_WEBHOOK_URL` is set) respecting a 30 min per‑node cooldown.
 * Auto‑resolves after three healthy ticks.
 
-### 7️⃣  Front‑end wiring
+### 7.Front‑end wiring
 * Each page fetches its data via a dedicated endpoint:
   * `/api/raw_metrics` (WebSocket) → Live Monitoring charts.
   * `/api/ml/status` → AI & Predictions KPI cards, top‑feature list, model‑enabled flag.
@@ -105,7 +105,7 @@ dashboard/
 * Added a **ThemeContext** + dark‑mode‑aware SPU logo (`SpuLogo.jsx`).
 * Implemented a **ModelToggleCard** component (see `frontend/src/components/ModelToggleCard.jsx`).
 
-### 8️⃣  Historical feature‑engineering notebook
+### 8.Historical feature‑engineering notebook
 * `HPC_Feature_Engineering_DuckDB_v6.ipynb` reads the historic DuckDB (`hpc_exploration.duckdb`).
 * Re‑creates the exact same rolling pipeline (delta handling, negative‑reset detection, collector‑presence baseline) to produce:
   * `feat_15s.parquet` – 15‑second per‑node feature table (used for model training).
@@ -113,11 +113,11 @@ dashboard/
   * Collector health reports, benchmark‑event alignment tables.
 * The notebook is **read‑only**; it never writes back to the live dashboard DB.
 
-### 9️⃣  SQLite usage (see README section **SQLite** below)
+### 9.SQLite usage (see README section **SQLite** below)
 * Stores UI‑level mutable state: model flag, alert episodes, system logs, app settings.
 * Small, fast, zero‑config – perfect for a container‑native service.
 
-### 🔟  Deployment scaffolding (Dockerfile template)
+### 10.Deployment scaffolding (Dockerfile template)
 A minimal `Dockerfile` (not yet built into the repo) would:
 ```dockerfile
 FROM python:3.12-slim AS backend
