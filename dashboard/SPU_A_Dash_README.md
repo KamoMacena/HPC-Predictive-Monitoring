@@ -138,7 +138,7 @@ CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
 
 ---
 
-## 📦 Prerequisites
+## Prerequisites
 
 | Tool | Minimum version | Why needed |
 |------|----------------|------------|
@@ -150,7 +150,7 @@ CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
 
 ---
 
-## 🚀 Getting started (local development)
+## Getting started (local development)
 
 1. **Clone the repo** (or open the existing folder).
 2. **Backend**
@@ -174,7 +174,7 @@ CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
 
 ---
 
-## 📊 Adding / Updating a model (Team‑member workflow)
+## Adding / Updating a model (Team‑member workflow)
 
 1. Export the following artefacts from the training notebook (`Modelling_Predictive_HPC_Cleaned.ipynb`):
    * `hpc_feature_scaler.pkl`
@@ -203,7 +203,7 @@ CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
 
 ---
 
-## 🗄️ SQLite – what it stores and why
+## SQLite – what it stores and why
 
 * `ml_engine_settings` – single row (`enabled` = 0/1) controlling the global ML toggle.
 * `alert_episode` – open/closed incidents, priority, fault class, timestamps, playbook command, alert points, and last webhook time.
@@ -217,7 +217,7 @@ sqlite3 backend/app/app.db "SELECT * FROM alert_episode;"
 
 ---
 
-## 🛡️ Security & Permissions
+## Security & Permissions
 
 * **No secrets** are stored in the repo. The webhook URL (`ALERT_WEBHOOK_URL`) and any SSH keys are injected via environment variables at deployment time.
 * The backend **does not expose** raw SSH commands; `ssh_bridge.py` only runs a white‑list of safe commands (see the `PLAYBOOKS` dictionary).
@@ -225,7 +225,7 @@ sqlite3 backend/app/app.db "SELECT * FROM alert_episode;"
 
 ---
 
-## 📦 Production deployment checklist
+## Production deployment checklist
 
 1. **Build the frontend**:
    ```bash
@@ -260,7 +260,7 @@ sqlite3 backend/app/app.db "SELECT * FROM alert_episode;"
 
 ---
 
-## 🧑‍💻 Development workflow tips
+## Development workflow tips
 
 * **Run the backend and frontend concurrently** (two terminals) for hot‑reloading.
 * **Use the Jupyter notebook** to explore new feature ideas on historic data; the notebook mirrors exactly what the live pipeline does, so any change you make there can be back‑ported to `feature_pipeline.py`.
@@ -274,7 +274,7 @@ sqlite3 backend/app/app.db "SELECT * FROM alert_episode;"
 
 ---
 
-## 📚 Glossary
+## Glossary
 
 | Term | Meaning |
 |------|---------|
@@ -288,7 +288,7 @@ sqlite3 backend/app/app.db "SELECT * FROM alert_episode;"
 
 ---
 
-## 📞 Contact / Contributing
+## Contact / Contributing
 
 * **Issue tracking** – open a GitHub issue in this repository.
 * **Pull requests** – follow the existing code style, run `ruff`/`black` locally, and ensure `npm run build` succeeds before merging.
