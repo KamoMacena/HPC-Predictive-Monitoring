@@ -1,5 +1,5 @@
 
-# Sol Plaatje University HPC Predictive Monitoring Dashboard
+# Sol Plaatje A HPC Predictive Monitoring Dashboard
 
 **HPC Predictive Monitoring Platform**
 
