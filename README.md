@@ -207,10 +207,6 @@ HPC-Predictive-Monitoring/
 │   ├── raw/
 │   ├── processed/
 │   └── features/
-├── doc/
-│   ├── architecture/
-│   └── reports/
-├── models/
 ├── notebooks/
 ├── scripts/
 ├── README.md
@@ -222,8 +218,6 @@ This structure represents the intended organisation and can be expanded as imple
 | Directory | Intended contents |
 |---|---|
 | `data/` | Raw, cleaned, and feature-engineered datasets, subject to data-access and storage restrictions. |
-| `doc/` | Design documentation, methodology, experiment reports, and project notes. |
-| `models/` | Model configurations and selected saved model artefacts where appropriate. |
 | `notebooks/` | Exploratory analysis, feature engineering experiments, and model evaluation. |
 | `scripts/` | Reusable scripts for extraction, preprocessing, training, evaluation, and integration. |
 
