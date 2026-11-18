@@ -3,7 +3,7 @@
 
 **HPC Predictive Monitoring Platform**
 
-A monitoring and operational support platform developed for the Sol Plaatje University HPC development cluster. The application brings together cluster telemetry, node health monitoring, workload visibility, diagnostics, alert management, analytics, and machine-learning-assisted anomaly detection.
+A monitoring and operational support platform developed for the HPC development cluster allocated to a team of Sol Plaatje University students (Sol Plaatje A team) to research, develop, test, validate and demonstrate their technical research. The application brings together cluster telemetry, node health monitoring, workload visibility, diagnostics, alert management, analytics and machine-learning-assisted anomaly detection.
 
 ---
 
@@ -11,7 +11,7 @@ A monitoring and operational support platform developed for the Sol Plaatje Univ
 
 The Sol Plaatje University HPC Predictive Monitoring Dashboard provides a central interface for observing and analysing the operational state of an HPC cluster.
 
-It integrates with Prometheus-based monitoring services, processes incoming node metrics, maintains rolling feature information, evaluates node behaviour, and distributes monitoring updates to connected dashboard clients.
+It integrates with Prometheus-based monitoring services, processes incoming node metrics, maintains rolling feature information, evaluates node behaviour and distributes monitoring updates to connected dashboard clients.
 
 The current development environment is designed around a four-node HPC cluster:
 
@@ -27,8 +27,8 @@ The platform is intended to support HPC administrators and authorised team membe
 | Overview | Displays cluster health, Slurm job counts, and separate service status indicators. |
 | Infrastructure Topology | Visual representation of head node and compute nodes with multi-evidence health states. |
 | Node Monitoring | Detailed real-time node telemetry, comparison table, collector health, and CSV export. |
-| AI Model Centre | Separate monitoring, toggle controls, and evaluation of V7 Isolation Forest and LSTM V8. |
-| AI Intelligence Centre | Gemini LLM workspace for cluster chat, incident investigation, and NL analytics. |
+| Model Centre | Separate monitoring, toggle controls, and evaluation of V7 Isolation Forest and LSTM V8. |
+| Intelligence Centre | Gemini LLM workspace for cluster chat, incident investigation, and NL analytics. |
 | Workload Intelligence | Slurm job queue, accounting history, node impact correlation, and safe controls. |
 | Node Logs & Diagnostics | Retrieves journald / node logs and cluster diagnostic bundles. |
 | Incidents & Alerts | Multi-source (telemetry, V7, LSTM V8) alert episodes, notes, and Gemini investigation links. |
