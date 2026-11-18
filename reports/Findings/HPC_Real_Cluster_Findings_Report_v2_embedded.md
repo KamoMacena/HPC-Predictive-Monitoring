@@ -133,6 +133,8 @@ The monitoring system follows a three-phase model (Figure 3.1), similar to the p
 
 ![Figure 3.1 System model](../images/findings-v2-figure-01.png)
 
+**Figure 3.1.** The figure represents the operational flow from telemetry acquisition through preparation and model use. The collection stage obtains measurements from the cluster; the preparation stage validates, aligns and transforms those measurements into the feature representation used by the models; and the model stage produces anomaly scores or forecasts that can be interpreted by an operator. The distinction is important because model quality depends on the complete chain: missing collectors, counter resets, timestamp misalignment or incorrect feature construction can create misleading model inputs even when the learning algorithm itself is implemented correctly. The figure is therefore a system-level view of the research pipeline, not a claim that the system has been deployed as an autonomous production controller.
+
 ### 3.3 Data collection and pre-processing
 
 **Table 3.2 – Raw telemetry**
@@ -166,6 +168,8 @@ The DuckDB pipeline (Figure 3.2) applies the following steps:
 Seven heavy-tailed features were `log1p`-transformed. A leakage guard prevents any label column from entering the feature set.
 
 ![Figure 3.2 Data pipeline](../images/findings-v2-figure-02.png)
+
+Figure 3.2. The pipeline diagram demonstarating a sequence of data-quality and transformation operations applied before model fitting. Raw Prometheus samples are first selected and checked, counters are converted to rates using actual elapsed time, invalid intervals caused by resets or long scrape gaps are excluded from rate calculations, and the remaining measurements are aligned to one-minute observations. Feature engineering then derives activity indicators, temporal changes, monitoring-health variables and peer-relative values. Finally, labels and model features are kept separate so that target information cannot inadvertently enter the predictor matrix. This sequence explains how the study moves from high-volume scrape records to a smaller, auditable modelling table; it also identifies the stages that must be reproduced if the experiment is repeated.
 
 ### 3.4 Ground truth
 
@@ -257,11 +261,15 @@ In clean training minutes, median CPU utilisation was 0.015–0.019 % on the com
 
 ![Figure 4.1 Dataset timeline](../images/findings-v2-figure-03.png)
 
+**Figure 4.1.** The timeline places the principal operating regimes and recorded activities in chronological order. Its purpose is to show that the dataset is not a stationary sample of interchangeable minutes: the early period is predominantly quiet, the middle period includes service events and high-activity intervals, and the final period contains a concentration of scientific workloads followed by the 31 October monitoring-state change. This temporal structure is central to interpreting the held-out test results. A detector trained mainly on quiet observations is being evaluated on a later period with a different workload mix and a persistent change in monitoring behavior. The figure therefore provides context for distribution shift, rather than merely showing when data were collected.
+
 **Workload records.** The benchmark audit records 44 node-level runs across six applications (Figure 4.2a). HemeLB is the most frequent (19 runs). The 29 runs with verified start and end times were used as workload labels.
 
 **Event register.** The register holds three service failures, one monitoring failure and three planned stress tests (Figure 4.2b).
 
 ![Figure 4.2 Frequency](../images/findings-v2-figure-04.png)
+
+**Figure 4.2.**  Summarises the composition of the workload and event records, separating application executions from registered operational events. The workload panel indicates which applications contribute most of the recorded runs; HemeLB accounts for the largest share of the 44 node-level runs. The event panel distinguishes service failures and a monitoring failure from the three planned stress tests. This distinction matters because these categories do not have the same operational meaning: a benchmark execution is expected activity, a planned stress test is a controlled workload condition, and a service/monitoring event is an operational incident. Only 29 runs have sufficiently verified start and end times to be used as workload labels, so the figure also helps explain why the modelling labels are narrower than the full activity inventory.
 
 ### 4.2 Distribution test
 
@@ -271,11 +279,16 @@ This shape is what an isolation-based detector should produce on clean data. It 
 
 ![Figure 4.3 Distribution test](../images/findings-v2-figure-05.png)
 
+**Figure 4.3.**  The distribution diagnostics describe the Isolation Forest anomaly scores for the clean-training compute-node observations. The right-skew (skewness 2.13) and the departure from a normal Q–Q pattern indicate that the score distribution is not well represented by a Gaussian model. Most clean observations occupy a relatively narrow lower-score region, while a smaller number extend into the upper tail. This supports using an empirical percentile threshold, such as the 99th percentile, rather than assuming that a threshold based on a normal-distribution mean and standard deviation is appropriate. The plot describes the distribution of model scores; 
+
 ### 4.3 Transformation and stationarity
 
 The hourly mean anomaly score of the compute nodes is non-stationary in level (augmented Dickey–Fuller p = 0.986), because it rises during the workload and incident periods. After a log transformation and first differencing, the series is stationary (ADF p = 7.7 × 10⁻⁶; Figure 4.4).
 
 ![Figure 4.4 Transformations](../images/findings-v2-figure-06.png)
+
+**Figure 4.4.** The transformation diagnostic illustrates why the hourly mean compute-node anomaly-score series was not modelled directly in its original level. The raw series contains a sustained increase during the later workload and incident period, and the augmented Dickey–Fuller test does not reject a unit-root process (p = 0.986). Applying a logarithmic transformation and first differencing reduces the changing level and produces a series for which the ADF test rejects non-stationarity (p = 7.7 × 10⁻⁶). This supports the use of an integrated ARIMA specification. The transformation is a modelling preparation step; it does not remove the operational significance of the underlying rise in anomaly scores.
+
 
 ### 4.4 Correlograms and model identification
 
@@ -289,6 +302,8 @@ The residual correlograms (Figure 4.5c–d) stay almost entirely within the 95 %
 
 ![Figure 4.5 Correlograms](../images/findings-v2-figure-07.png)
 
+**Figure 4.5.** The autocorrelation and partial-autocorrelation panels are used to inspect temporal dependence in the differenced log anomaly-score series and to guide candidate ARIMA orders. The reported pattern—significant early ACF lags and a PACF that decays over the first few lags—motivated testing low-order models, with ARIMA(2,1,1) selected by AIC. The residual correlograms then provide a diagnostic check: most residual autocorrelations lie within the approximate 95% confidence bounds, and the 12-lag Ljung–Box test gives p = 0.18. This means the test does not identify statistically significant residual autocorrelation at that lag set; it does not prove that the model captures every regime change or that its forecasts will remain accurate beyond the evaluated period.
+
 ### 4.5 Seasonal decomposition
 
 An additive decomposition of hourly compute-node CPU utilisation, with a 24-hour period (Figure 4.6), shows three components:
@@ -299,6 +314,8 @@ An additive decomposition of hourly compute-node CPU utilisation, with a 24-hour
 The decomposition confirms that the test period contains a genuine change of operating regime, which the detectors are expected to identify.
 
 ![Figure 4.6 Decomposition](../images/findings-v2-figure-08.png)
+
+**Figure 4.6.** The decomposition separates hourly compute-node CPU utilisation into an estimated trend, a 24-hour seasonal component and a residual component. The reported trend remains low earlier in the observation window and rises during the late workload campaign, reaching approximately 4–5% from 30 October. The seasonal component represents recurring within-day structure, while the residual captures variation not explained by the estimated trend and seasonality; the report notes that residual activity is concentrated around benchmark runs on 30–31 October. This view helps distinguish a sustained change in operating level from recurring daily behavior and short-lived deviations. Because the series spans only 14 days, the estimated daily seasonal pattern should be treated as exploratory rather than as evidence of a stable long-term cycle.
 
 ---
 
@@ -322,6 +339,8 @@ ARIMA(2,1,1) was fitted on the first 285 hours and applied to the 51 held-out te
 
 ![Figure 5.1 Forecast](../images/findings-v2-figure-09.png)
 
+**Figure 5.1.** The forecast plot compares the held-out hourly anomaly-score observations with the ARIMA one-step forecasts and their prediction region. The one-step forecast achieves 5.05% MAPE, only a modest improvement over persistence at 5.16%; the corresponding MAE and RMSE are also slightly lower. The prediction region provides an estimate of uncertainty around the expected series under the fitted model. Sustained observations outside that region can be treated as possible regime changes requiring investigation. The separate 51-hour multi-step forecast has a higher MAPE of 10.61%, showing that the one-step result should not be interpreted as equally strong long-range forecasting skill.
+
 ### 5.2 Separation of operating classes
 
 **Finding 2 – Every anomalous operating class is clearly separated from idle operation.** Figure 5.2 and Table 5.2 compare the Isolation Forest scores of idle minutes with those of each labelled class. None of these labelled minutes was used to fit the model.
@@ -343,6 +362,8 @@ All five anomalous classes score substantially higher than idle operation, with 
 
 ![Figure 5.2 Density and box by class](../images/findings-v2-figure-10.png)
 
+**Figure 5.2.**  The density and box-plot comparison examines how Isolation Forest scores differ between idle observations and the labelled operating classes. The distributions for high-activity intervals, benchmark workloads, the post-restart monitoring state, service/monitoring incidents and planned stress tests are shifted toward higher scores than the idle reference. The corresponding ROC-AUC values quantify how often a randomly selected observation from a labelled class receives a higher score than a randomly selected idle observation.
+
 ### 5.3 Node heterogeneity and per-node calibration
 
 **Finding 3 – The head node has its own baseline, and per-node calibration accounts for it.**
@@ -356,7 +377,12 @@ Figure 5.4 shows how the score distributions move across the partitions. The tes
 
 ![Figure 5.3 Score distributions](../images/findings-v2-figure-11.png)
 
+** Figure 5.3.**  This comparison shows the clean-training anomaly-score distributions for the individual nodes. The head node has a higher median score (0.460) and 99th percentile (0.662) than the compute nodes, whose medians range from 0.357 to 0.383 and 99th percentiles from 0.522 to 0.542. The difference is consistent with the head node's persistent controller, NFS and monitoring responsibilities. A single threshold can therefore impose a different effective false-alert rate on nodes with different baseline activity. This figure motivates node-specific calibration; it does not imply that the head node is intrinsically less healthy.
+
 ![Figure 5.4 Box by node and split](../images/findings-v2-figure-12.png)
+
+**Figure 5.4.** The node-by-partition comparison examines how score distributions change from training to validation and test for each node. Its purpose is to expose temporal distribution shift that can be hidden by a cluster-wide aggregate. The report identifies the largest test-period shift on compute002 and compute003, which also show the persistent post-restart monitoring-state change discussed in Section 5.7. This relationship makes the plot useful for connecting model-score behaviour with node-specific operational context. The comparison is descriptive: it identifies where the score distribution changes, while service logs and collector diagnostics are needed to establish the cause.
+
 
 ### 5.4 Comparative detection performance
 
@@ -390,10 +416,13 @@ The LSTM ROC-AUC is not reported because the notebook saved only thresholded fla
 - **Ranking.** On the compute nodes the Isolation Forest's ROC-AUC reaches 0.879 for workloads and 0.848 for broad anomalies (Figure 5.5).
 
 ![Figure 5.5 ROC curves](../images/findings-v2-figure-13.png)
+**Figure 5.5.**  The ROC curves compare the ranking ability of the Isolation Forest under different evaluation targets and threshold-independent operating points. Each curve traces the true-positive rate against the false-positive rate as the decision threshold is varied. The compute-node ROC-AUC of 0.879 for workload labels and 0.848 for broad anomalies indicates useful ranking discrimination in the held-out test period
 
 **Threshold sensitivity (Figure 5.6).** Across 99th- to 99.95th-percentile thresholds, per-node calibration achieves higher event recall than a global threshold at every operating point. This gives operators a clear way to trade sensitivity against alert volume.
 
 ![Figure 5.6 Threshold sensitivity](../images/findings-v2-figure-14.png)
+
+**Figure 5.6.**  The threshold-sensitivity plot examines event recall as the anomaly-score cutoff is moved across increasingly stringent percentile settings, from the 99th to the 99.95th percentile. It compares a single global threshold with node-specific thresholds. The reported result is that per-node calibration produces higher event recall at each tested operating point. This demonstrates that calibration changes the detector's sensitivity in a systematic way.
 
 ### 5.5 Event-level detection
 
@@ -488,6 +517,8 @@ All three test events were still detected at every setting. This gives operators
 
 ![Figure 5.11 Persistence](../images/findings-v2-figure-19.png)
 
+Figure 5.11. The persistence analysis applies a rule that requires an alert condition to remain active for k consecutive minutes before an operator-facing alert episode is raised. The comparison shows how this temporal filtering reduces alert episodes: from 2.68 per node-hour at the base setting to 1.32 for k = 2, 0.94 for k = 3 and 0.48 for k = 5. The report states that all three test events remain detected at the tested settings. The practical benefit is fewer transient alerts; the cost is a delay before an episode is confirmed. Deployment decisions should therefore consider both alert reduction and the resulting detection latency, not alert count alone.
+
 ### 5.9 Comparison of unsupervised algorithms
 
 **Table 5.8 – Alert-rate stability of six unsupervised detectors (V6 feature set, training 99th-percentile thresholds)**
@@ -509,6 +540,8 @@ These results support retaining the Isolation Forest as a practical baseline bec
 
 ![Figure 5.12 Algorithm benchmark](../images/findings-v2-figure-20.png)
 
+Figure 5.12. The algorithm benchmark compares six unsupervised methods trained using the V6 feature set and calibrated to approximately the same 1% training design alert rate. It presents training time alongside validation and test alert rates. All methods produce low validation alert rates, but the test-period rates diverge substantially: Isolation Forest reaches 6.74%, while the alternatives are approximately 25%. This indicates that the Isolation Forest generates fewer alerts under the later workload-heavy distribution. Since the figure reports alert rates and training times rather than a complete set of common detection metrics for all algorithms, it supports an operational-efficiency comparison, not a definitive claim that Isolation Forest detects more true anomalies or is universally more robust.
+
 ### 5.10 LSTM multi-horizon forecasting
 
 **Training.** Each per-node LSTM trained on 13,993 windows and converged within 16–20 epochs. Best validation Huber losses ranged from 0.0027 (compute003) to 0.0306 (head node).
@@ -520,6 +553,8 @@ These results support retaining the Isolation Forest as a practical baseline bec
 The 60-minute skill is the foundation for the one-hour early-warning capability targeted by the project.
 
 ![Figure 5.13 LSTM skill](../images/findings-v2-figure-21.png)
+
+**Figure 5.13.** The LSTM skill comparison evaluates forecast error against a persistence baseline at multiple prediction horizons and for multiple telemetry variables. A positive skill improvement means that the LSTM's error is lower than the error obtained by carrying the latest observed value forward.
 
 **Finding 11 – The LSTM residual detector is the most accurate workload detector developed.**
 
@@ -541,6 +576,8 @@ The two models are complementary:
 - the Isolation Forest responds to changes in level, such as the post-incident state.
 
 ![Figure 5.14 IF vs LSTM](../images/findings-v2-figure-22.png)
+
+**Figure 5.14.**  The comparison visualises the different alert patterns produced by the Isolation Forest and the LSTM residual detector on the compute-node test data. The Isolation Forest scores deviations in the engineered feature space and is responsive to sustained changes in operating level, including the post-restart state. The LSTM residual detector flags observations where measured telemetry departs from the model's forecast, making it responsive to temporal changes such as workload onsets. The reported workload-label results favour the LSTM residual detector, while the registered-event sensitivity results show that it does not replace the Isolation Forest for every target. The figure supports a complementary, layered monitoring design rather than a claim that one model dominates all anomaly classes.
 
 ### 5.11 Head-node security and operations monitoring
 
@@ -612,18 +649,15 @@ This extends the system from performance monitoring to security monitoring of th
 
 ### 6.3 Relation to published work
 
-**Comparison with published systems.** The detection pattern observed here is consistent with published unsupervised HPC monitoring systems:
+Comparison with published systems. The detection pattern observed here is consistent with published unsupervised HPC monitoring systems:
 - learned normal-behaviour models separate anomalous periods well (Borghesi et al., 2019; Molan et al., 2023);
 - temporal models add value over static ones (Molan et al., 2023; Hundman et al., 2018).
-
-**Comparable discrimination.** The ROC-AUC values here are comparable to the 0.767 reported for RUAD on Marconi100 (Molan et al., 2023):
+Comparable discrimination. The ROC-AUC values here are comparable to the 0.767 reported for RUAD on Marconi100 (Molan et al., 2023):
 - 0.879 for workloads and 0.848 for broad anomalies on the compute nodes;
 - 0.83–0.95 for class separation.
+This result is numerically higher, but the comparison is descriptive rather than a direct performance ranking. RUAD was evaluated on a 980-node Tier-0 system over ten months, whereas this study covers four virtual machines over 14 days and uses different features, labels and evaluation construction. The result shows that useful ranking is possible on a small real-cluster testbed; it does not establish superiority over RUAD.
 
-This was achieved on a much smaller system and observation window.
-
-**Time-series methodology.** As in Mohammed et al. (2019), the time-series analysis produced an adequate ARIMA model with white-noise residuals and low forecast error. Its prediction region gives an expected operating band for proactive monitoring.
-
+Time-series methodology. As in Mohammed et al. (2019), the time-series analysis produced an adequate ARIMA model with white-noise residuals and low forecast error. Its prediction region gives an expected operating band for proactive monitoring.
 ### 6.4 Practical implications
 
 1. **Deployment design.** A layered design is supported by the results:
