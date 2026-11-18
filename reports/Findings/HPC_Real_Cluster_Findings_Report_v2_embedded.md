@@ -496,11 +496,18 @@ When the documented consequences of the incident are included, the detector reac
 
 ![Figure 5.7 Test timeline](../images/findings-v2-figure-15.png)
 
+**Figure 5.7.** The test timeline aligns the model's alert activity with the chronology of labelled workload intervals, registered events and the post-restart period. It inspect whether alerts cluster around known activity and whether elevated scores persist after a short event window has ended
+
 ![Figure 5.8 Alert composition](../images/findings-v2-figure-16.png)
 
+**Figure 5.8.** The alert-composition view categorises the alerts generated during the test period according to the available operational labels and explanatory groups. It is intended to show that the alert population is not homogeneous: some alerts overlap verified workloads or registered events, while others occur during the post-restart state or unregistered high-activity periods
+
 ![Figure 5.9 Regime change](../images/findings-v2-figure-17.png)
+**Figure 5.9.** The regime-change visualisation focuses on the persistent difference between the pre-restart and post-restart operating periods on compute002 and compute003. The supporting measurements show a decrease in reporting collectors from 34 to 32, runnable-process means increasing from approximately 1.1 to more than 7, and scrape duration increasing from about 0.014 seconds to 0.047–0.049 seconds. The figure is intended to make the persistence and co-occurrence of these changes visible rather than treating the incident as a single brief exporter restart.
 
 ![Figure 5.10 Feature attribution](../images/findings-v2-figure-18.png)
+
+**Figure 5.10.** The feature-attribution analysis identifies which input variables most often contribute to the V7 alerts associated with the post-restart state. The report finds that node_procs_running is the dominant attributed feature in approximately 65–68% of those alerts. This gives an operational interpretation to the detector output: the elevated scores are not merely abstract model values but are associated with an observable change in runnable-process activity.
 
 **Explanations for the other alerts.** Feature attribution also explains the remaining alerts in operational terms:
 - **Unregistered compute activity.** 286 alerts fall in busy minutes outside verified benchmark windows. These are most likely runs whose timings could not be verified, such as the HPL campaign.
