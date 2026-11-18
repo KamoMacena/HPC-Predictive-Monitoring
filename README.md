@@ -5,12 +5,16 @@
 > Developing a data-driven monitoring approach to identify abnormal HPC system behaviour and investigate the potential for predicting failures before they disrupt computational workloads.
 
 ---
-# GROUP MEMBERS 
+# GROUP MEMBERS: SOL PLAATJE A TEAM
 
 Kamogelo Macena
+
 Lethabo Mafoko
+
 Lehlogonolo Phomane 
+
 Mamela Patrick Abbi
+
 
 ## 1. Overview
 
