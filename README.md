@@ -82,7 +82,7 @@ The project develops two capabilities:
 
 ## 2. System architecture
 
-![End-to-end architecture: cluster telemetry, offline research pipeline and live monitoring platform](docs/readme/system_architecture.png)
+![End-to-end architecture: cluster telemetry, offline research pipeline and live monitoring platform](readme/system_architecture.png)
 
 The work is organised in three layers:
 
@@ -109,7 +109,7 @@ The work is organised in three layers:
 | `compute002` | Compute | 8 vCPU, KVM guest |
 | `compute003` | Compute | 8 vCPU, KVM guest |
 
-![Cluster topology as shown in the dashboard](docs/readme/dashboard_topology.jpg)
+![Cluster topology as shown in the dashboard](readme/dashboard_topology.jpg)
 
 ### 3.2 Datasets
 
@@ -149,13 +149,13 @@ Full details are in [System Information/HPC_Data_Collection_Methodology_v1.md](S
 
 ### 5.1 Pipeline
 
-![Real-cluster data and analysis pipeline](docs/readme/real_pipeline.png)
+![Real-cluster data and analysis pipeline](readme/real_pipeline.png)
 
 ### 5.2 Anomaly separation
 
 The Isolation Forest score separates benchmark workloads and broad anomalies from normal operation on the held-out test period. On the compute nodes it reaches ROC-AUC **0.879** for workload anomalies.
 
-![ROC curves of the Isolation Forest score on the held-out test period](docs/readme/real_roc.png)
+![ROC curves of the Isolation Forest score on the held-out test period](readme/real_roc.png)
 
 ### 5.3 Test-period behaviour per node
 
@@ -166,13 +166,13 @@ The model also found an **unregistered incident** on its own. After the exporter
 - about 7× more runnable processes;
 - about 3× longer scrape times.
 
-![Per-node anomaly scores during the test period](docs/readme/real_test_timeline.png)
+![Per-node anomaly scores during the test period](readme/real_test_timeline.png)
 
 ### 5.4 Choosing the algorithm
 
 Six unsupervised algorithms were trained on the same features. The Isolation Forest was the most stable when the data shifted between validation and test: it flagged **6.7 %** of test minutes, while the alternatives flagged about **25 %**.
 
-![Alert-rate stability of six unsupervised detectors](docs/readme/real_algorithm_benchmark.png)
+![Alert-rate stability of six unsupervised detectors](readme/real_algorithm_benchmark.png)
 
 ### 5.5 Summary
 
@@ -196,7 +196,7 @@ The synthetic dataset has complete ground truth: every fault has a recorded star
 
 ### 6.1 Six detectors compared
 
-![Detection performance and false alarms of six detectors on September](docs/readme/synthetic_model_comparison.png)
+![Detection performance and false alarms of six detectors on September](readme/synthetic_model_comparison.png)
 
 | Detector | Precision | Recall | F1 | False alarms / day (12 nodes, k = 2) |
 |---|---:|---:|---:|---:|
@@ -211,15 +211,15 @@ The synthetic dataset has complete ground truth: every fault has a recorded star
 
 The Isolation Forest warned of **all 36** gradually developing September failures, from **115 to 495 minutes** ahead. Every warning exceeds the 60-minute target. The example below shows a disk failure on `compute-01`:
 
-![Early-warning timeline for a disk failure on compute-01](docs/readme/synthetic_early_warning_disk.png)
+![Early-warning timeline for a disk failure on compute-01](readme/synthetic_early_warning_disk.png)
 
-![Administrator response time before each failure, by detector](docs/readme/synthetic_response_times.png)
+![Administrator response time before each failure, by detector](readme/synthetic_response_times.png)
 
 ### 6.3 Busy is not broken
 
 A CPU-utilisation rule alerts on **35 %** of healthy, heavily loaded readings. The machine-learning detectors alert on **at most 0.11 %** of the same readings, so busy nodes no longer generate noise.
 
-![Alert rate during healthy busy workloads](docs/readme/synthetic_healthy_busy.png)
+![Alert rate during healthy busy workloads](readme/synthetic_healthy_busy.png)
 
 ### 6.4 What an administrator would receive
 
@@ -230,7 +230,7 @@ The alerting design has three parts:
 
 With this design the 12-node cluster would generate about **5.5 notifications per day**, of which **1.7 are false**.
 
-![Notifications per day by detector and persistence rule](docs/readme/synthetic_alerts_per_day.png)
+![Notifications per day by detector and persistence rule](readme/synthetic_alerts_per_day.png)
 
 Full study: [reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md](reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md)
 
@@ -263,13 +263,13 @@ The dashboard brings telemetry, model outputs, incidents and Slurm context toget
 
 Cluster health score, node status, live CPU and memory, integration status and recent alerts.
 
-![Dashboard overview](docs/readme/dashboard_overview.jpg)
+![Dashboard overview](readme/dashboard_overview.jpg)
 
 ### Live telemetry
 
 Per-node CPU, iowait, memory, swap, filesystem, disk and network throughput, Linux pressure-stall information and collector health. Data can be exported as CSV.
 
-![Live telemetry](docs/readme/dashboard_live_telemetry.jpg)
+![Live telemetry](readme/dashboard_live_telemetry.jpg)
 
 ### Alerts and incidents
 
@@ -280,21 +280,21 @@ Each alert shows:
 
 Administrators can acknowledge, silence for 30 minutes, resolve or drain the node.
 
-![Alerts and incidents](docs/readme/dashboard_alerts_incidents.jpg)
+![Alerts and incidents](readme/dashboard_alerts_incidents.jpg)
 
 ### AI assistant
 
 An evidence-grounded assistant answers questions about the current cluster state. It uses a live context snapshot: online nodes, incidents, V7 anomalies, LSTM warnings and running Slurm jobs. Its answers are advisory.
 
-![AI assistant](docs/readme/dashboard_ai_assistant.jpg)
+![AI assistant](readme/dashboard_ai_assistant.jpg)
 
 ### Performance analytics and reports
 
 Shows historical utilisation, a node-to-node comparison and bottleneck analysis. Reports can be exported as CSV, PDF or a diagnostic ZIP.
 
-![Performance analytics](docs/readme/dashboard_performance.jpg)
+![Performance analytics](readme/dashboard_performance.jpg)
 
-![Reports](docs/readme/dashboard_reports.jpg)
+![Reports](readme/dashboard_reports.jpg)
 
 **Platform features**
 - Invitation-only accounts with email one-time-code sign-in.
@@ -316,7 +316,7 @@ Technical documentation:
 ```text
 HPC-Predictive-Monitoring/
 ├── README.md
-├── docs/readme/                      # Figures and screenshots used in this README
+├── readme/                      # Figures and screenshots used in this README
 ├── System Information/               # Cluster inventory and data-collection methodology
 ├── data/
 │   └── scc_synthetic_data/           # SCC synthetic dataset (metrics, labels, events, nodes)
