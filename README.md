@@ -15,6 +15,10 @@
 
 Sol Plaatje University · SCC / CSIR capstone project · 2026
 
+Research Project Supervisor: Mr Shadley Wentzel SWentzel@csir.co.za
+
+Team Mentor: MR Gift Nemakonde 202304063@SPU.AC.ZA
+
 </div>
 
 ---
@@ -23,10 +27,10 @@ Sol Plaatje University · SCC / CSIR capstone project · 2026
 
 | Member |
 |---|
-| Kamogelo Macena |
-| Lethabo Mafoko |
-| Lehlogonolo Phomane |
-| Mamela Patrick Abbi |
+| Kamogelo Macena  202424481@spu.ac.za |
+| Lethabo Mafoko 202563776@spu.ac.za |
+| Lehlogonolo Phomane 202526119@spu.ac.za |
+| Mamela Patrick Abbi 202418674@spu.ac.za |
 
 ---
 
