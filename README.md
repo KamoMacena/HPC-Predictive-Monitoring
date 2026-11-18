@@ -1,318 +1,435 @@
+<div align="center">
+
 # HPC Predictive Monitoring Using Machine Learning
 
-**Machine Learning | High-Performance Computing | Predictive Analytics | System Reliability**
+**Detecting abnormal behaviour on HPC compute nodes in real time, and warning administrators before a node fails.**
 
-> Developing a data-driven monitoring approach to identify abnormal HPC system behaviour and investigate the potential for predicting failures before they disrupt computational workloads.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Isolation%20Forest-F7931E?logo=scikitlearn&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-LSTM-EE4C2C?logo=pytorch&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-Node%20Exporter-E6522C?logo=prometheus&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-feature%20pipeline-FFF000?logo=duckdb&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-dashboard-61DAFB?logo=react&logoColor=black)
+![Slurm](https://img.shields.io/badge/Slurm-scheduler-1f6feb)
+
+Sol Plaatje University · SCC / CSIR capstone project · 2026
+
+</div>
 
 ---
-# GROUP MEMBERS: SOL PLAATJE A TEAM
 
-Kamogelo Macena
+## Team — Sol Plaatje A
 
-Lethabo Mafoko
+| Member |
+|---|
+| Kamogelo Macena |
+| Lethabo Mafoko |
+| Lehlogonolo Phomane |
+| Mamela Patrick Abbi |
 
-Lehlogonolo Phomane 
+---
 
-Mamela Patrick Abbi
+## Contents
 
+1. [Project at a glance](#1-project-at-a-glance)
+2. [System architecture](#2-system-architecture)
+3. [The cluster and the data](#3-the-cluster-and-the-data)
+4. [Models](#4-models)
+5. [Results — real cluster](#5-results--real-cluster)
+6. [Results — SCC synthetic dataset](#6-results--scc-synthetic-dataset)
+7. [Fault-injection experiments](#7-fault-injection-experiments)
+8. [Monitoring dashboard](#8-monitoring-dashboard)
+9. [Repository structure](#9-repository-structure)
+10. [Reproducing the work](#10-reproducing-the-work)
+11. [Reports and documentation](#11-reports-and-documentation)
+12. [Scope and next steps](#12-scope-and-next-steps)
+13. [Acknowledgements](#13-acknowledgements)
 
-## 1. Overview
+---
 
-High-Performance Computing (HPC) systems support computationally intensive workloads across scientific research, engineering, data analysis, and machine learning. Their reliability depends on the coordinated operation of compute nodes, memory, storage, networks, and workload scheduling systems.
+## 1. Project at a glance
 
-Unexpected node failures, hardware degradation, resource exhaustion, and abnormal system behaviour can interrupt workloads, waste computational resources, and delay research activities.
+HPC clusters fail in expensive ways: a node that runs out of memory, a disk that saturates or a network link that degrades can kill long-running jobs and waste many core-hours. Fixed thresholds such as "CPU ≥ 90 %" cannot tell a healthy, busy node from an unhealthy one, so they either flood administrators with alerts or miss slow failures.
 
-Traditional monitoring approaches primarily rely on collecting metrics, displaying system health, and triggering alerts when predefined thresholds are exceeded. Although essential, threshold-based monitoring may not adequately distinguish unusual behaviour from legitimate workload variations or identify developing problems before they become critical.
+The project develops two capabilities:
 
-**HPC Predictive Monitoring Using Machine Learning** investigates how historical monitoring data and machine learning techniques can support earlier detection of abnormal behaviour and the identification of patterns associated with potential system failures.
+| Capability | Goal | How we approached it |
+|---|---|---|
+| **A — Anomaly detection** | Flag abnormal node behaviour in real time without needing labelled failures | Isolation Forest trained on clean, normal telemetry, with node-specific alert thresholds |
+| **B — Failure early warning** | Warn administrators at least **60 minutes** before a node fails | LSTM forecaster of next-step telemetry, persistence rules and lead-time evaluation against recorded failures |
 
-The project aims to develop a monitoring pipeline that processes system metrics, extracts meaningful features, applies suitable analytical models, evaluates their performance, and presents useful monitoring insights through visualisation and alerting mechanisms.
+**What we built and delivered**
 
-The work is intended to support HPC administrators in making more informed, data-driven decisions about system reliability and operational health.
+- **A working telemetry stack on our own cluster.** Prometheus and Node Exporter on a four-node, Slurm-managed virtual cluster. Over 18–31 October 2026 it collected **49.6 million samples** from 27 metrics.
+- **A reproducible DuckDB feature pipeline (V6).** It handles counter resets and scrape gaps, then produces **28 engineered features** at a 1-minute resolution.
+- **Models trained on two datasets:**
+  - our **real cluster**: Isolation Forest V6/V7, LSTM V8 and ARIMA;
+  - the **SCC synthetic 12-node dataset**: six detectors compared on a held-out month.
+- **A controlled fault-injection programme.** Nine fault types and two workload profiles, run on 2–11 November 2026.
+- **A deployed monitoring dashboard** with live telemetry, model integration, incident triage, Slurm workload context, reports and role-based access.
 
-## 2. Problem Statement
+**Headline results**
 
-HPC environments generate large volumes of time-series data describing the performance and condition of their computing infrastructure. Interpreting these metrics effectively is challenging because normal resource utilisation varies with workload type, execution phase, and node characteristics.
+| | Real cluster | SCC synthetic dataset |
+|---|---|---|
+| Anomaly separation | ROC-AUC **0.83–0.95** for each anomalous operating class vs idle | Average precision **0.914**, F1 **0.842** (Isolation Forest) |
+| Event coverage | Alert raised in **all 7** registered event windows and all **29** verified workload runs | **72 / 72** observable September fault incidents detected |
+| Early warning | LSTM beats persistence at a 60-min horizon by up to **44 %** (network) and **33 %** (CPU) | **36 / 36** gradual failures warned **115–495 min** ahead |
+| Alert burden | Per-node thresholds raised event sensitivity from **0.17 → 0.58** | **5.5 notifications/day** for 12 nodes, against **29 false alarms/day** from a CPU rule |
 
-For example, high CPU utilisation may be expected during a compute-intensive workload, while a similar utilisation pattern under different operating conditions could warrant investigation. A monitoring system that relies exclusively on static thresholds may produce unnecessary alerts or overlook more subtle changes.
+---
 
-The central problem addressed by this project is:
+## 2. System architecture
 
-**How can historical HPC monitoring metrics be analysed using machine learning to identify abnormal system behaviour and evaluate whether emerging patterns provide useful indications of potential failures?**
+![End-to-end architecture: cluster telemetry, offline research pipeline and live monitoring platform](docs/readme/system_architecture.png)
 
-The project explores the relationship between monitoring data, workload behaviour, anomaly detection, and failure prediction within an HPC environment.
+The work is organised in three layers:
 
-## 3. Project Objectives
+1. **Cluster and telemetry.** Node Exporter on every node is scraped by Prometheus on the head node every 15 s. Workloads and controlled fault-injection experiments are submitted through Slurm, so their effects show up in the same telemetry.
+2. **Research pipeline (offline).**
+   - History is extracted through the Prometheus HTTP API.
+   - It is cleaned and featurised in DuckDB.
+   - Models are trained on chronological splits and evaluated at row, event and alert-episode level.
+3. **Live monitoring platform (online).**
+   - A FastAPI backend computes the same rolling features on live data.
+   - It polls the deployed Isolation Forest (V7) and LSTM (V8) services.
+   - It raises grouped alerts and serves a React dashboard over an authenticated WebSocket.
 
-The primary objectives are to:
+---
 
-1. **Collect and understand monitoring data** from available historical Prometheus metrics and other suitable data sources.
-2. **Prepare the data** through cleaning, timestamp alignment, missing-value handling, and the identification of unreliable observation periods.
-3. **Engineer relevant features** that capture resource utilisation, variability, trends, and changes in system behaviour.
-4. **Develop analytical baselines** using statistical methods and suitable machine learning algorithms.
-5. **Investigate failure prediction** by relating historical system behaviour to appropriately defined future failure windows, where reliable labels are available.
-6. **Evaluate model performance** using suitable metrics, including precision, recall, F1-score, and precision-recall analysis.
-7. **Integrate monitoring insights** with Prometheus and Grafana where supported by the available environment.
-8. **Develop a monitoring dashboard** that communicates system behaviour, anomaly scores, model outputs, and relevant alerts.
+## 3. The cluster and the data
 
-## 4. Proposed System Architecture
+### 3.1 Experimental cluster
 
-The proposed workflow separates data collection, processing, analysis, and presentation into distinct stages.
+| Node | Role | Notes |
+|---|---|---|
+| `headnode` | Management | Slurm controller, Prometheus, Grafana, NFS `/scratch` |
+| `compute001` | Compute | 8 vCPU, KVM guest |
+| `compute002` | Compute | 8 vCPU, KVM guest |
+| `compute003` | Compute | 8 vCPU, KVM guest |
 
-```text
-HPC Cluster / Historical Metrics
-              |
-              v
-     Prometheus Data Source
-              |
-              v
-      Data Extraction
-              |
-              v
-  Data Cleaning and Validation
-              |
-              v
-       Feature Engineering
-              |
-              v
-  Statistical and ML Analysis
-              |
-              v
-   Anomaly Scores / Predictions
-              |
-              v
-  Evaluation, Dashboard and Alerts
-              |
-              v
-       Grafana Visualisation
-```
+![Cluster topology as shown in the dashboard](docs/readme/dashboard_topology.jpg)
 
-The architecture is a proposed workflow. Individual components will be implemented and evaluated as the project progresses.
+### 3.2 Datasets
 
-### Pipeline components
+| Dataset | Source | Size | Used for |
+|---|---|---|---|
+| **Real cluster telemetry** | Prometheus on our cluster, 18–31 Oct 2026, 15 s scrape | 49,616,574 raw samples → 80,640 one-minute rows × 28 features | Isolation Forest V6/V7, LSTM V8, ARIMA, algorithm benchmark |
+| **SCC synthetic dataset** | Supplied 12-node dataset, Jul–Sep, 5-min readings (`data/scc_synthetic_data/`) | 317,952 readings × 13 features, 474 labelled events | Controlled comparison of six detectors with complete failure ground truth |
+| **Fault-injection runs** | Our own experiments, 2–11 Nov 2026 | 9 fault types + workload profiles | Characterising fault signatures and validating detections |
 
-| Component | Responsibility |
+**Metric domains collected:** CPU (utilisation, iowait, run queue, context switches), memory and swap, disk I/O, network and TCP, filesystem capacity (local root and NFS `/scratch`) and node/collector availability.
+
+Full details are in [System Information/HPC_Data_Collection_Methodology_v1.md](System%20Information/HPC_Data_Collection_Methodology_v1.md).
+
+---
+
+## 4. Models
+
+| Model | Type | What it does | Where |
+|---|---|---|---|
+| **Isolation Forest V6** | Unsupervised anomaly detector | Global model and global threshold on 28 real-cluster features | [`models/V7 model 1/`](models/V7%20model%201/) |
+| **Isolation Forest V7** | Unsupervised anomaly detector | Same model with **per-node thresholds** (q99 of each node's clean training scores) | [`models/V7 model 1/Isolation Forest.ipynb`](models/V7%20model%201/Isolation%20Forest.ipynb) |
+| **LSTM V8** | Multi-horizon forecaster | Forecasts each node's telemetry; large forecast errors become warning scores | [`models/V7 model 1/LTSM.ipynb`](models/V7%20model%201/LTSM.ipynb) |
+| **ARIMA(2,1,1)** | Time-series model | Forecasts the hourly cluster anomaly score | Real-cluster findings report |
+| **Isolation Forest (synthetic)** | Unsupervised anomaly detector | 150 trees, trained on July normal data, threshold frozen on August | [`models/V5 model/`](models/V5%20model/) notebooks 01–04 |
+| **LSTM forecaster (synthetic)** | Next-step forecaster | Predicts the next 5-min reading of all 13 features; the forecast error is the anomaly score | [`models/V5 model/05_lstm_and_model_comparison.ipynb`](models/V5%20model/05_lstm_and_model_comparison.ipynb) |
+| **Baselines** | Rules and statistics | CPU threshold rules, health-threshold rules, robust IQR, telemetry-loss rule | Notebooks 02 and 05 |
+
+**Design principles used throughout:**
+- train only on clean-normal data;
+- calibrate thresholds on a separate validation period;
+- evaluate once on a held-out period that no model or threshold has seen;
+- report results at three levels: per row, per incident, and per alert notification an administrator would actually receive.
+
+---
+
+## 5. Results — real cluster
+
+### 5.1 Pipeline
+
+![Real-cluster data and analysis pipeline](docs/readme/real_pipeline.png)
+
+### 5.2 Anomaly separation
+
+The Isolation Forest score separates benchmark workloads and broad anomalies from normal operation on the held-out test period. On the compute nodes it reaches ROC-AUC **0.879** for workload anomalies.
+
+![ROC curves of the Isolation Forest score on the held-out test period](docs/readme/real_roc.png)
+
+### 5.3 Test-period behaviour per node
+
+Per-node thresholds (dashed lines) adapt to each node's own baseline.
+
+The model also found an **unregistered incident** on its own. After the exporter restarts on 31 October, two compute nodes showed:
+- two lost collectors;
+- about 7× more runnable processes;
+- about 3× longer scrape times.
+
+![Per-node anomaly scores during the test period](docs/readme/real_test_timeline.png)
+
+### 5.4 Choosing the algorithm
+
+Six unsupervised algorithms were trained on the same features. The Isolation Forest was the most stable when the data shifted between validation and test: it flagged **6.7 %** of test minutes, while the alternatives flagged about **25 %**.
+
+![Alert-rate stability of six unsupervised detectors](docs/readme/real_algorithm_benchmark.png)
+
+### 5.5 Summary
+
+| Finding | Result |
 |---|---|
-| Data collection | Obtain historical monitoring metrics and, where available, associated operational events. |
-| Data preprocessing | Validate timestamps, handle missing observations, identify gaps, and prepare consistent time-series data. |
-| Feature engineering | Calculate rolling statistics, variability, trends, and other useful indicators of system behaviour. |
-| Statistical analysis | Establish baseline behaviour and identify deviations from expected patterns. |
-| Machine learning | Apply suitable algorithms to identify anomalies and investigate predictive signals. |
-| Evaluation | Measure detection quality, false alarms, missed events, and predictive usefulness. |
-| Visualisation | Present metrics, model outputs, and monitoring insights through dashboards. |
+| Class separation vs idle | ROC-AUC 0.83–0.95, Mann–Whitney p < 10⁻²⁷ |
+| Registered event windows with an alert | 7 / 7, first alert at or about 1 min before recorded onset |
+| Verified scientific-workload runs with an alert | 29 / 29 |
+| Per-node vs global thresholds | Event sensitivity 0.17 → 0.58; balanced accuracy 0.54 → 0.72 |
+| LSTM residual detector | Balanced accuracy 0.95, Cohen's κ 0.46 |
+| LSTM forecast skill, 60-min horizon | Up to 44 % (network), 33 % (CPU), 27 % (load) better than persistence |
+| ARIMA(2,1,1), hourly anomaly score | One-step MAPE 5.1 %, white-noise residuals (Ljung–Box p = 0.18) |
 
-## 5. Technologies and Tools
+Full study: [reports/Findings/HPC_Real_Cluster_Findings_Report_v2_embedded.md](reports/Findings/HPC_Real_Cluster_Findings_Report_v2_embedded.md)
 
-The project uses, or plans to evaluate, the following technologies according to the requirements of each stage.
+---
 
-| Technology | Intended use |
+## 6. Results — SCC synthetic dataset
+
+The synthetic dataset has complete ground truth: every fault has a recorded start, failure time and recovery. This allows exact measurement of detection, false alarms and warning time. Models were trained on **July**, thresholds were set on **August**, and everything was evaluated once on **September**.
+
+### 6.1 Six detectors compared
+
+![Detection performance and false alarms of six detectors on September](docs/readme/synthetic_model_comparison.png)
+
+| Detector | Precision | Recall | F1 | False alarms / day (12 nodes, k = 2) |
+|---|---:|---:|---:|---:|
+| **Isolation Forest** | 0.836 | 0.848 | **0.842** | 4.1 |
+| Isolation Forest + LSTM | 0.745 | 0.852 | 0.795 | 5.0 |
+| Health-threshold rules | 0.999 | 0.597 | 0.748 | 0.03 |
+| LSTM forecaster | 0.752 | 0.499 | 0.600 | **0.73** |
+| Robust IQR baseline | 0.709 | 0.397 | 0.509 | 2.5 |
+| CPU-threshold rules (CPU ≥ 90 %) | 0.191 | 0.621 | 0.292 | 29.3 |
+
+### 6.2 Early warning before failure
+
+The Isolation Forest warned of **all 36** gradually developing September failures, from **115 to 495 minutes** ahead. Every warning exceeds the 60-minute target. The example below shows a disk failure on `compute-01`:
+
+![Early-warning timeline for a disk failure on compute-01](docs/readme/synthetic_early_warning_disk.png)
+
+![Administrator response time before each failure, by detector](docs/readme/synthetic_response_times.png)
+
+### 6.3 Busy is not broken
+
+A CPU-utilisation rule alerts on **35 %** of healthy, heavily loaded readings. The machine-learning detectors alert on **at most 0.11 %** of the same readings, so busy nodes no longer generate noise.
+
+![Alert rate during healthy busy workloads](docs/readme/synthetic_healthy_busy.png)
+
+### 6.4 What an administrator would receive
+
+The alerting design has three parts:
+- an alert needs **3 consecutive flagged readings**;
+- repeat alerts on the same node within **30 minutes** are grouped into one notification;
+- a separate **telemetry-loss rule** catches nodes that stop reporting, such as the six rack power losses.
+
+With this design the 12-node cluster would generate about **5.5 notifications per day**, of which **1.7 are false**.
+
+![Notifications per day by detector and persistence rule](docs/readme/synthetic_alerts_per_day.png)
+
+Full study: [reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md](reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md)
+
+---
+
+## 7. Fault-injection experiments
+
+To learn what real faults look like in our telemetry, we injected controlled faults into the cluster through Slurm jobs and recorded their onset, impact and recovery.
+
+![Overview of the fault and stress scenarios](Fault%20Injections/images/00_visual_overview.png)
+
+| Category | Scenarios |
 |---|---|
-| Python | Data processing, experimentation, and model development. |
-| Prometheus | Collection and querying of time-series monitoring metrics. |
-| Grafana | Dashboard development and visualisation of monitoring results. |
-| pandas | Data manipulation, cleaning, and time-series analysis. |
-| NumPy | Numerical computation and feature calculations. |
-| scikit-learn | Statistical preprocessing, anomaly detection, and machine learning experiments. |
-| Jupyter Notebook | Interactive analysis, experimentation, and documentation of findings. |
-| Parquet | Efficient storage of structured datasets and engineered features. |
-| Git and GitHub | Version control, project documentation, and development tracking. |
+| Compute | CPU contention and starvation |
+| Memory | Memory pressure, progressive memory leak, cgroup out-of-memory termination |
+| Storage | Disk I/O pressure, filesystem capacity, NFS metadata pressure |
+| Network / runtime | Network grey failure, file-descriptor exhaustion, MPI stall, SIGSEGV |
 
-The availability and integration of individual tools depend on the development environment and the data sources accessible to the project.
+Scripts are in [`Fault Injections/scripts/`](Fault%20Injections/scripts/). The full write-up is [Fault Injections/README.md](Fault%20Injections/README.md).
 
-## 6. Monitoring Metrics
+---
 
-The selection of metrics will depend on data availability, sampling frequency, and their relevance to the research objectives.
+## 8. Monitoring dashboard
 
-Potential metric categories include:
+The dashboard brings telemetry, model outputs, incidents and Slurm context together in one place for cluster administrators.
 
-- **CPU:** Utilisation, load, and changes in processor activity.
-- **Memory:** Memory utilisation, available memory, and pressure indicators where available.
-- **Storage:** Disk utilisation, I/O activity, and throughput where available.
-- **Network:** Traffic volume, throughput, and communication-related indicators.
-- **Hardware health:** Temperature, fan measurements, ECC errors, and EDAC events where exposed by the monitoring environment.
-- **Workload behaviour:** Queue lengths, job activity, and scheduling-related information where available.
+**Live deployment:** <https://spu-a-hpc-dashboard.duckdns.org/>. Access is restricted to invited, authorised users.
 
-Metrics should be interpreted in context. High resource utilisation alone does not necessarily indicate a fault; its significance depends on workload characteristics, historical behaviour, and other available evidence.
+### Overview
 
-## 7. Data Processing and Feature Engineering
+Cluster health score, node status, live CPU and memory, integration status and recent alerts.
 
-Raw monitoring metrics may contain missing observations, irregular sampling intervals, duplicated timestamps, hardware-specific differences, and periods affected by maintenance or unavailable nodes.
+![Dashboard overview](docs/readme/dashboard_overview.jpg)
 
-The preprocessing stage will aim to produce reliable datasets for model development and evaluation.
+### Live telemetry
 
-Planned processing activities include:
+Per-node CPU, iowait, memory, swap, filesystem, disk and network throughput, Linux pressure-stall information and collector health. Data can be exported as CSV.
 
-1. Validate metric names, data types, timestamps, and observation ranges.
-2. Identify missing data, duplicated records, and significant sampling gaps.
-3. Separate invalid or unreliable observation periods from usable data.
-4. Align relevant metrics to a consistent time resolution where appropriate.
-5. Calculate features such as rolling means, standard deviations, minimums, maximums, and rates of change.
-6. Preserve temporal ordering when creating training, validation, and test datasets.
-7. Document assumptions and preprocessing decisions to support reproducibility.
+![Live telemetry](docs/readme/dashboard_live_telemetry.jpg)
 
-Derived datasets may be stored separately from raw observations to preserve traceability and allow experiments to be repeated.
+### Alerts and incidents
 
-## 8. Analytical and Machine Learning Approaches
+Each alert shows:
+- the **node**, **time**, **severity** and **reason**;
+- the supporting telemetry and model evidence;
+- a **recommended diagnostic command**.
 
-The project will investigate a range of approaches, beginning with simpler baselines before considering more complex models.
+Administrators can acknowledge, silence for 30 minutes, resolve or drain the node.
 
-### Statistical baselines
+![Alerts and incidents](docs/readme/dashboard_alerts_incidents.jpg)
 
-Statistical methods, including z-scores and exponentially weighted moving averages (EWMA), can help identify observations or trends that deviate from established behaviour.
+### AI assistant
 
-These methods provide interpretable baselines against which machine learning approaches can be compared.
+An evidence-grounded assistant answers questions about the current cluster state. It uses a live context snapshot: online nodes, incidents, V7 anomalies, LSTM warnings and running Slurm jobs. Its answers are advisory.
 
-### Unsupervised anomaly detection
+![AI assistant](docs/readme/dashboard_ai_assistant.jpg)
 
-Potential algorithms include:
+### Performance analytics and reports
 
-- **Isolation Forest:** Identifies observations that are easier to isolate from the broader dataset.
-- **Local Outlier Factor (LOF):** Identifies observations with substantially different local density from their neighbours.
-- **One-Class Support Vector Machine:** Learns a boundary around data considered representative of normal behaviour.
+Shows historical utilisation, a node-to-node comparison and bottleneck analysis. Reports can be exported as CSV, PDF or a diagnostic ZIP.
 
-These methods can help identify unusual patterns without requiring every observation to have a failure label. However, an anomaly is not automatically evidence of an impending failure.
+![Performance analytics](docs/readme/dashboard_performance.jpg)
 
-### Failure prediction
+![Reports](docs/readme/dashboard_reports.jpg)
 
-Where sufficiently reliable historical event labels are available, supervised or time-window-based experiments may investigate whether monitoring features contain useful information about future failures.
+**Platform features**
+- Invitation-only accounts with email one-time-code sign-in.
+- Roles `super_admin`, `admin` and `viewer`, with an authentication audit trail.
+- A Models Centre with model health and freshness.
+- Slurm workload intelligence.
+- Node logs and diagnostics.
+- A policy-controlled operations terminal.
 
-A prediction task requires an explicit target definition, a prediction horizon, and appropriate handling of class imbalance. The project will assess whether predictive signals provide useful warning beyond the anomaly-detection baseline.
+Technical documentation:
+- [dashboard/dashboard_README.md](dashboard/dashboard_README.md)
+- [dashboard/docs/SYSTEM_OVERVIEW_REQUIREMENTS.md](dashboard/docs/SYSTEM_OVERVIEW_REQUIREMENTS.md)
+- [dashboard/docs/DEPLOYMENT.md](dashboard/docs/DEPLOYMENT.md)
 
-No particular model will be assumed to be the best before experimental evaluation.
+---
 
-## 9. Evaluation Methodology
-
-Evaluation will consider both the technical performance of the models and their potential usefulness in an operational monitoring context.
-
-Relevant metrics include:
-
-| Metric | Purpose |
-|---|---|
-| Precision | Measures the proportion of predicted positive events that are correct. |
-| Recall | Measures the proportion of actual positive events successfully identified. |
-| F1-score | Balances precision and recall. |
-| Precision-Recall AUC | Assesses the precision-recall trade-off across thresholds, particularly for imbalanced labels. |
-| False-positive rate | Helps assess how frequently normal behaviour generates incorrect alerts. |
-| Detection lead time | Measures how long before an event a useful warning is generated, where event timestamps support this calculation. |
-
-Evaluation will distinguish between point-level anomaly detection and event-level failure prediction. These tasks have different targets and should not be compared as though they were equivalent.
-
-For predictive experiments, future observations must not leak into training features. Time-based data splits and suitable event-level evaluation will be used where applicable.
-
-Results will be documented alongside the experimental configuration, assumptions, limitations, and baseline comparisons.
-
-## 10. Repository Structure
-
-The repository is organised to separate data, documentation, machine learning artefacts, experiments, and reusable scripts.
+## 9. Repository structure
 
 ```text
 HPC-Predictive-Monitoring/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── features/
-├── notebooks/
-├── scripts/
 ├── README.md
-└── .gitignore
+├── docs/readme/                      # Figures and screenshots used in this README
+├── System Information/               # Cluster inventory and data-collection methodology
+├── data/
+│   └── scc_synthetic_data/           # SCC synthetic dataset (metrics, labels, events, nodes)
+├── models/
+│   ├── V5 model/                     # Synthetic-dataset pipeline: notebooks 01–05
+│   └── V7 model 1/                   # Real-cluster models
+│       ├── Feature engineering/      # DuckDB feature pipeline (V6)
+│       ├── feature_engineering_duckdb_v6/   # Engineered features, labels, diagnostics
+│       ├── Isolation Forest.ipynb    # Isolation Forest V6 / V7
+│       └── LTSM.ipynb                # LSTM V8 forecaster
+├── notebooks/                        # Exploratory analysis and earlier model notebooks
+├── Fault Injections/                 # Fault-injection report, figures and Slurm scripts
+├── dashboard/
+│   ├── backend/                      # FastAPI app, alert engine, model clients, tests
+│   ├── frontend/                     # React + Vite dashboard
+│   ├── grafana/                      # Grafana dashboard JSON and scrape config
+│   └── docs/                         # Deployment guide, requirements, screenshots
+└── reports/
+    ├── Findings/                     # Real-cluster and synthetic findings reports
+    └── images/                       # Report figures
 ```
-
-This structure represents the intended organisation and can be expanded as implementation requirements become clearer.
-
-| Directory | Intended contents |
-|---|---|
-| `data/` | Raw, cleaned, and feature-engineered datasets, subject to data-access and storage restrictions. |
-| `notebooks/` | Exploratory analysis, feature engineering experiments, and model evaluation. |
-| `scripts/` | Reusable scripts for extraction, preprocessing, training, evaluation, and integration. |
-
-Empty directories can be retained in Git using `.gitkeep` placeholder files. The exact directory layout may evolve as the implementation develops.
-
-## 11. Development Workflow
-
-The project follows an incremental workflow:
-
-1. **Environment and data discovery:** Confirm access to the development environment, historical metrics, and relevant monitoring sources.
-2. **Data exploration:** Examine data coverage, metric quality, workload variation, and available event labels.
-3. **Preprocessing:** Develop repeatable procedures for cleaning and preparing time-series data.
-4. **Baseline development:** Implement statistical methods and establish reference performance.
-5. **Model experimentation:** Evaluate suitable anomaly-detection and failure-prediction approaches.
-6. **Evaluation:** Compare results using consistent splits, metrics, and documented assumptions.
-7. **Monitoring integration:** Connect selected outputs to the monitoring and visualisation pipeline where feasible.
-8. **Documentation:** Record results, limitations, implementation decisions, and directions for further work.
-
-## 12. Current Project Status
-
-The repository provides the foundation for organising the HPC predictive monitoring work.
-
-The project is intended to progress through data preparation, model development, evaluation, and monitoring integration. The completion status of each component must be established from the implementation and experimental results.
-
-| Area | Status |
-|---|---|
-| Repository structure | Created |
-| Data-source validation | To be documented |
-| Preprocessing pipeline | To be implemented and evaluated |
-| Statistical baselines | To be implemented and evaluated |
-| Machine learning experiments | To be implemented and evaluated |
-| Model evaluation | Pending experimental results |
-| Prometheus/Grafana integration | Planned and subject to environment validation |
-| Monitoring dashboard | Planned |
-
-This table should be updated as features are implemented and verified. No model accuracy, failure-prediction capability, or operational integration should be claimed without supporting evidence.
-
-## 13. Reproducibility and Data Management
-
-Reproducibility is an important consideration when evaluating monitoring and machine learning methods.
-
-Experiments should record relevant parameters, feature definitions, preprocessing decisions, data splits, random seeds where applicable, model configurations, and evaluation results.
-
-The repository should not contain credentials, private keys, access tokens, or restricted infrastructure information. Large datasets, raw operational metrics, and generated model artefacts should be managed according to applicable access restrictions and storage requirements.
-
-Where datasets cannot be shared, documentation should describe their origin, structure, preparation, and access limitations without exposing sensitive information.
-
-## 14. Limitations and Research Considerations
-
-Predictive monitoring presents several challenges:
-
-- Historical failures may be rare or incompletely labelled.
-- Normal workload variation can resemble abnormal behaviour.
-- Monitoring gaps may obscure the sequence of events preceding a failure.
-- Hardware and workload differences can affect model generalisation.
-- False alarms can reduce the practical value of a monitoring system.
-- Correlation between metrics and failures does not, by itself, establish causation.
-- Models evaluated on synthetic data may not generalise to real operational failures.
-
-These limitations will inform the experimental design and interpretation of results. Any claims about early warning or failure prediction must be supported by appropriately designed experiments.
-
-## 15. Future Directions
-
-Potential extensions include:
-
-- Evaluating models across different node types and workload classes.
-- Comparing threshold-based alerts with statistical and machine learning approaches.
-- Investigating feature importance and the interpretability of anomaly scores.
-- Exploring event-based alert aggregation to reduce repetitive notifications.
-- Integrating selected model outputs into Grafana dashboards.
-- Evaluating prediction horizons and warning lead time using reliable historical events.
-- Investigating model drift as workloads and infrastructure change.
-
-These are potential research directions rather than confirmed deliverables.
-
-## 16. Contributing and Discussions
-
-Questions, technical discussions, methodology suggestions, and evidence-based improvements are welcome.
-
-Use GitHub Issues to report reproducible problems or track proposed implementation changes, and GitHub Discussions to ask questions, exchange ideas, and share experimental observations.
-
-When contributing, include sufficient context to explain the problem, the proposed change, and its expected benefit. Keep discussions constructive and avoid publishing confidential monitoring data or credentials.
-
-## 17. Research Goal
-
-The broader goal of this project is to investigate whether machine learning can improve the interpretation of HPC monitoring data and provide useful, measurable indications of abnormal behaviour or potential failures.
-
-By combining systematic data preparation, interpretable baselines, model evaluation, and monitoring visualisation, the project aims to establish an evidence-based foundation for predictive monitoring in HPC environments.
 
 ---
 
-**Project:** HPC Predictive Monitoring Using Machine Learning  
-**Focus:** System monitoring, anomaly detection, and failure-prediction research  
-**Repository:** HPC-Predictive-Monitoring
+## 10. Reproducing the work
+
+### 10.1 Synthetic-dataset models
+
+```bash
+cd "models/V5 model"
+python -m pip install -r requirements.txt
+# copy metrics.csv, labels.csv, events.csv, nodes.csv from data/scc_synthetic_data/ into this folder
+jupyter notebook
+```
+
+Run the notebooks in order:
+
+| # | Notebook | Output |
+|---|---|---|
+| 01 | `01_data_audit_and_preparation.ipynb` | Validated, prepared dataset |
+| 02 | `02_train_and_compare_models.ipynb` | Isolation Forest and IQR baseline |
+| 03 | `03_threshold_and_test_evaluation.ipynb` | Thresholds frozen on August, September evaluation |
+| 04 | `04_episode_and_lead_time_evaluation.ipynb` | Alert episodes and lead times |
+| 05 | `05_lstm_and_model_comparison.ipynb` | LSTM forecaster, six-detector comparison, alerts per day, early-warning tables |
+
+### 10.2 Real-cluster models
+
+1. Run `models/V7 model 1/Feature engineering/HPC_Feature_Engineering_DuckDB_v6.ipynb`. It builds the features in `feature_engineering_duckdb_v6/`.
+2. Run `Isolation Forest.ipynb` for V6/V7 and `LTSM.ipynb` for the LSTM.
+
+Raw cluster exports are excluded from Git; the engineered parquet files are included.
+
+### 10.3 Dashboard (local development)
+
+```bash
+# backend
+cd dashboard/backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # fill in values locally; never commit secrets
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+# frontend (second terminal)
+cd dashboard/frontend
+npm install
+npm run dev                 # http://localhost:5173
+```
+
+---
+
+## 11. Reports and documentation
+
+| Document | Description |
+|---|---|
+| [Real-Cluster Findings Report (v2)](reports/Findings/HPC_Real_Cluster_Findings_Report_v2_embedded.md) | Full research study on our own cluster: Isolation Forest, LSTM, ARIMA, algorithm benchmark |
+| [Synthetic Dataset Findings Report](reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md) | Six-detector comparison, early warning, alerts per day, model contributions |
+| [Fault-Injection Report](Fault%20Injections/README.md) | Nine fault types: aims, method, expected signatures, interpretation |
+| [Benchmark & Workload Characterisation](reports/HPC_Benchmark_and_Workload_Characterisation_v4_embedded.md) | How scientific workloads and benchmarks appear in the telemetry |
+| [ML Model Research](reports/HPC_Machine_Learning_Model_Research_v2_embedded.md) | Literature and rationale for the model choices |
+| [Research Report](reports/HPC_Research_Report%20%282%29.md) | Background research for the project |
+| [Data-Collection Methodology](System%20Information/HPC_Data_Collection_Methodology_v1.md) | Prometheus configuration, metric families, extraction procedure |
+| [Dashboard README](dashboard/dashboard_README.md) | Dashboard architecture, security model, configuration |
+
+---
+
+## 12. Scope and next steps
+
+**Scope**
+- **Two separate datasets.** Real-cluster results and synthetic-dataset results come from different data and are reported separately.
+- **Multi-hour warnings are a synthetic-data result.** In the synthetic data, failures build up over 2–9 hours; on the real cluster the evidence so far covers anomaly detection and forecasting skill.
+- **No hardware sensors.** The cluster's virtual machines do not expose temperature, fan or power sensors (`hwmon`), so models use only operating-system telemetry. On the synthetic data, removing temperature reduced Isolation Forest F1 only slightly, from 0.842 to 0.824.
+
+**Next steps**
+- Evaluate early warning on fresh, labelled fault-injection runs on the real cluster.
+- Report the first warning, failure time and administrator response time for each run.
+- Connect the dashboard's Model Evaluation page to those labelled experiments, so detection and false-alarm rates update automatically.
+- Retrain periodically as workloads change, with model versioning.
+
+---
+
+## 13. Acknowledgements
+
+- The **CSIR** and the **Student Cluster Competition (SCC)** programme, for the synthetic dataset, project guidance and feedback.
+- **Sol Plaatje University**, for the computing environment.
+
+Questions and suggestions are welcome through GitHub Issues and Discussions. Please do not post credentials, private addresses or confidential monitoring data.
+
+---
+
+<div align="center">
+
+**HPC Predictive Monitoring Using Machine Learning** · Sol Plaatje A · 2026
+
+*Monitor · Detect · Predict · Respond*
+
+</div>
