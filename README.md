@@ -10,7 +10,7 @@
 Kamogelo Macena
 Lethabo Mafoko
 Lehlogonolo Phomane 
-Mamela Patric Abbi
+Mamela Patrick Abbi
 
 ## 1. Overview
 
