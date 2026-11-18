@@ -10,7 +10,7 @@ Dataset provenance: Prometheus telemetry collected from the project’s KVM-host
 
 **Context.** HPC environments are dynamic systems in which scheduler activity, scientific workloads, shared services and infrastructure behaviour jointly shape node-level telemetry. A central monitoring challenge is distinguishing expected workload-related variation from behaviour that warrants investigation. This study develops and evaluates a machine-learning monitoring pipeline using telemetry collected from the researchers’ own real, operational virtualised HPC cluster. The platform comprised one Slurm head node and three 8-vCPU compute nodes hosted on KVM. The dataset is not the SCC synthetic dataset.
 
-**Data and pipeline.** OThe observation window covered 18–31 October 2026 (14 calendar days). Prometheus collected 49,616,574 raw samples across 27 distinct metrics. A DuckDB-based quality-control and feature-engineering pipeline handled counter resets and scrape gaps, audited collector coverage, separated NFS-mounted storage from local root storage, and aggregated the data into 80,640 one-minute observations across four nodes. Twenty-eight engineered features represented resource utilisation, system activity, monitoring health, short-term changes and cross-node context.
+**Data and pipeline.** The observation window covered 18–31 October 2026 (14 calendar days). Prometheus collected 49,616,574 raw samples across 27 distinct metrics. A DuckDB-based quality-control and feature-engineering pipeline handled counter resets and scrape gaps, audited collector coverage, separated NFS-mounted storage from local root storage, and aggregated the data into 80,640 one-minute observations across four nodes. Twenty-eight engineered features represented resource utilisation, system activity, monitoring health, short-term changes and cross-node context.
 
 **Models.** Four model families were developed and compared:
 1. a global Isolation Forest with one threshold for the whole cluster (V6);
@@ -22,7 +22,7 @@ An ARIMA model of the cluster's hourly anomaly score was also fitted. All models
 
 **Results.**
 - **Separation.** The Isolation Forest separates every anomalous operating class from idle operation with high discrimination: ROC-AUC 0.83–0.95 against idle minutes, Mann–Whitney p < 10⁻²⁷.
-- **Detection.** It detected all seven registered operational events within one minute of onset and flagged all 29 verified scientific-workload executions.
+- **Detection.** It generated at least one alert in each of seven registered event windows, with first alerts at or approximately one minute before the recorded onset. The register includes three planned stress tests, three service events and one monitoring event; this is not evidence of seven independently verified failures. It also generated at least one alert during each of 29 verified scientific-workload runs.
 - **Test-period ranking.** On the test period it reached ROC-AUC 0.879 for workload anomalies on the compute nodes.
 - **Per-node calibration.** Node-specific thresholds raised event-window sensitivity from 0.17 to 0.58 and balanced accuracy from 0.54 to 0.72.
 - **Unregistered incident.** The detector independently identified an unregistered, persistent monitoring-stack degradation on two compute nodes after the 31 October exporter-restart incident: two collectors lost, runnable processes up about 7×, scrape time up 3×.
@@ -30,7 +30,7 @@ An ARIMA model of the cluster's hourly anomaly score was also fitted. All models
 - **LSTM.** The LSTM residual detector identified workload anomalies with balanced accuracy 0.95 and Cohen's κ 0.46. At the 60-minute horizon the forecaster improved on persistence by up to 44 % for network, 33 % for CPU and 27 % for load.
 - **ARIMA.** ARIMA(2,1,1) forecast the hourly cluster anomaly score with a one-step error of 5.1 % MAPE, and its residuals were white noise (Ljung–Box p = 0.18).
 
-**Conclusion.** he findings demonstrate that unsupervised models trained on a curated subset of real cluster telemetry can identify departures associated with workload activity, registered service/monitoring events and a persistent post-restart monitoring-state change. The LSTM also demonstrates forecasting skill for selected telemetry variables. The evidence establishes a research baseline for anomaly monitoring and telemetry forecasting; it does not yet establish a validated one-hour-ahead failure predictor.
+**Conclusion.** The findings demonstrate that unsupervised models trained on a curated subset of real cluster telemetry can identify departures associated with workload activity, registered service/monitoring events and a persistent post-restart monitoring-state change. The LSTM also demonstrates forecasting skill for selected telemetry variables. The evidence establishes a research baseline for anomaly monitoring and telemetry forecasting; it does not yet establish a validated one-hour-ahead failure predictor or a three-to-six-hour warning capability.
 
 **Keywords:** high-performance computing; anomaly detection; Isolation Forest; LSTM; ARIMA; Prometheus; failure prediction; virtualisation.
 
@@ -438,7 +438,7 @@ The LSTM ROC-AUC is not reported because the notebook saved only thresholded fla
 | EVT003 exporter failure | compute002 | 13 of 18 | 0 min | 0.753 / 0.535 |
 | EVT004 monitoring failure | compute003 | 13 of 17 | −1 min | 0.786 / 0.522 |
 
-**Finding 5 – All seven registered events were detected (7/7), each within one minute of onset.**
+**Finding 5 – V7 generated at least one alert in each of the seven registered event windows (7/7), with first alerts at or approximately one minute before the recorded onset.** The register contains three planned stress tests, three service events and one monitoring event; these are not seven independently verified failures.
 - Peak scores were 24–51 % above the node thresholds.
 - On the three held-out test events, V7 raised more in-window alerts than the global threshold (31 against 9).
 - Event detection was retained under every persistence rule tested (k = 1–5 consecutive minutes; Figure 5.11).
@@ -557,7 +557,7 @@ Figure 5.12. The algorithm benchmark compares six unsupervised methods trained u
 - **60-minute horizon.** The forecaster improved on the persistence baseline for network receive (32–44 % lower MAE), load per core (7–27 %) and CPU utilisation (2–33 %) on the compute nodes. On the head node it improved disk read (24 %), disk write (34 %), iowait (22 %) and network transmit (43 %).
 - **Very short horizons.** Persistence remains the stronger 1-minute forecaster, as is typical of telemetry that changes in steps (Braei & Wagner, 2020).
 
-The 60-minute skill is the foundation for the one-hour early-warning capability targeted by the project.
+The 60-minute metric-forecasting skill is a prerequisite for further investigation, but it does not itself demonstrate one-hour-ahead failure warning. A separate failure-onset target and held-out event evaluation are required.
 
 ![Figure 5.13 LSTM skill](../images/findings-v2-figure-21.png)
 
@@ -640,7 +640,7 @@ This extends the system from performance monitoring to security monitoring of th
 - monitoring-infrastructure faults;
 - security events on the head node.
 
-**Reliability.** Separation from idle operation is strong for every class (ROC-AUC 0.83–0.95). Every registered event and every verified workload was detected.
+**Detection evidence.** Labelled operating classes are separated from idle operation (ROC-AUC 0.83–0.95). At least one alert occurred in each registered event window and each verified workload run. Because workload activity and planned stress tests are not necessarily failures, these results should not be interpreted as proof of failure detection.
 
 **The discovered fault.** The most significant demonstration of operational value is the post-restart degradation on compute002 and compute003. It was found by the model, not recorded by operators, and it represents the silent loss of part of the cluster's own monitoring coverage. Detecting faults in the monitoring layer itself matters because every other monitoring function depends on it.
 
@@ -734,15 +734,15 @@ The following inconsistencies or ambiguities should be checked against the origi
 This study designed, implemented and evaluated a machine-learning monitoring system for a real virtualised HPC cluster.
 
 **Answers to the research questions.**
-- **RQ1.** Yes. An Isolation Forest trained only on normal telemetry separates every anomalous operating class from idle operation (ROC-AUC 0.83–0.95). It detected all registered events within one minute of onset and all 29 verified workload runs.
+- **RQ1.** The Isolation Forest separates the labelled operating classes from idle observations (ROC-AUC 0.83–0.95). It generated at least one alert in each of seven registered event windows and in each of 29 verified workload runs. These results demonstrate anomaly sensitivity to the labelled intervals; they do not establish seven failures or distinguish healthy workloads from harmful conditions.
 - **RQ2.** Yes. Node-specific calibration accounts for the head node's distinct baseline, roughly doubles sensitivity and raises balanced accuracy from about 0.55 to above 0.70.
 - **RQ3.** The Isolation Forest was the most robust of six unsupervised algorithms: 6.7 % versus about 25 % test alert rate. It is also among the fastest to train.
-- **RQ4.** Yes. ARIMA(2,1,1) forecasts the cluster's hourly anomaly level with 5.1 % error. The LSTM improves 60-minute forecasts of network, CPU and load by up to 44 % and, as a residual detector, achieves balanced accuracy 0.95 on workload anomalies.
-- **RQ5.** The head node needs its own threshold and role-specific monitoring. With these, the system detected every SSH brute-force minute.
+- **RQ4.** ARIMA(2,1,1) provides a modest one-step forecast improvement over persistence for the hourly anomaly score (MAPE 5.05% versus 5.16%); its 51-hour multi-step MAPE is 10.61%. The LSTM improves selected 60-minute telemetry forecasts and its residual detector achieves balanced accuracy 0.95 on workload labels. Neither result is a validated failure-prediction result.
+- **RQ5.** The head node has a distinct baseline and requires role-specific monitoring. The exploratory security-label results indicate sensitivity to some labelled SSH activity, but the small sample and low precision do not establish a validated security detector.
 
 **Main contribution.** Beyond the registered events, the system independently discovered a real monitoring-infrastructure degradation that persisted for more than 13 hours. This shows the practical value of machine-learning monitoring for HPC operations.
 
-**Outlook.** The pipeline, the calibrated models and the forecasting results together provide a validated foundation for the project's next goal: one-hour-ahead failure prediction.
+**Outlook.** The pipeline, calibrated models and telemetry-forecasting results provide a research baseline for further validation. One-hour-ahead failure prediction remains a separate objective requiring a defined failure target and evaluation on a later held-out campaign.
 
 ---
 
@@ -774,3 +774,204 @@ This study designed, implemented and evaluated a machine-learning monitoring sys
 | V7 Isolation Forest | `Isolation Forest.ipynb`; reproduced exactly (scikit-learn 1.9.1) |
 | V8 LSTM | `LTSM.ipynb` (PyTorch); results from the saved notebook outputs |
 | Supplementary analyses | `analysis/repro_v7.py`, `analysis/analyse.py`, `analysis/ts.py` (ADF, ACF/PACF, ARIMA, classification table, class separation), `analysis/figs.py`, `analysis/figs2.py` |
+
+
+---
+
+## 9. Supervisor-Directed Validation Extension
+
+### 9.1 Purpose and relationship to the October study
+
+The October experiment establishes a baseline for real-cluster anomaly detection and telemetry forecasting. The supervisor's review identifies a further requirement: demonstrate that alerts provide useful operational warning, remain quiet during healthy but demanding workloads, generalise to controlled faults not used during model development, and can be acted on through the dashboard.
+
+This section separates completed October findings from the additional validation required. The November fault-injection campaign is treated as a later experimental campaign. Its records must not be merged into the October results as though they had already been evaluated by the October models.
+
+The validation questions are:
+
+1. Does any model provide a warning sufficiently before a separately defined failure onset to give an administrator time to respond?
+2. How often does the system alert during successful, healthy HPC workloads?
+3. Does detection generalise to November interventions that were not used to fit models or tune thresholds?
+4. Does a simple operational threshold baseline provide comparable detection with fewer false alerts?
+5. Does the dashboard turn a model output into an actionable, secure and appropriately rate-limited notification?
+
+### 9.2 Early-warning claims and lead-time definition
+
+The October results do not substantiate a three-to-six-hour warning claim. Table 5.4 reports first alerts at the recorded event onset minute or approximately one minute before it. The events include planned stress tests and service/monitoring incidents, and the event windows are not a collection of independently verified node failures.
+
+The LSTM's 60-minute horizon refers to forecasts of telemetry values. It is not a claim that the system predicted a failure one hour in advance. The same distinction applies to the ARIMA forecast of the hourly aggregate anomaly score.
+
+For a future failure-prediction evaluation, define a qualifying failure event before fitting or threshold tuning. For each event, record:
+
+- event identifier and failure class;
+- affected node, service or application;
+- independently verified failure-onset timestamp;
+- first qualifying model warning timestamp;
+- warning lead time, calculated as failure onset minus first warning;
+- whether the warning met the minimum actionable lead-time requirement;
+- whether the warning persisted, cleared or recurred before the event; and
+- evidence source used to establish onset and impact.
+
+A warning is a true early warning only when it precedes the independently established onset by a positive, operationally meaningful interval. Alerts at onset or after onset are detection results, not early-warning results. Report the distribution of lead times across events, including missed events; do not report only the earliest or best example. If no qualifying pre-onset warning is observed, state that no early-warning lead time was demonstrated.
+
+**Current evidence status:** no verified real-cluster example with a three-to-six-hour warning, failure-onset timestamp and administrator response interval is documented in the October findings. This claim remains unvalidated.
+
+### 9.3 Healthy-workload false-alarm evaluation
+
+The October workload analysis shows that V7 generated at least one alert in all 29 verified workload runs and flagged 139 of 205 workload minutes (68%). This establishes that successful application execution is detectable in host telemetry. It does not establish that those alerts are failures, nor does it establish that the detector can distinguish healthy computation from harmful contention.
+
+The next evaluation must use Slurm job state and exit status, application output and, where available, benchmark validation to classify workload runs. A workload should be called healthy only when its successful completion is supported by execution evidence; a high CPU or memory reading alone is not a failure label.
+
+For each successful workload run, calculate:
+
+- number of alert minutes overlapping the run;
+- number of distinct alert episodes;
+- alert episodes per workload-hour;
+- fraction of workload time flagged;
+- whether the job completed successfully;
+- whether performance or application correctness was measurably degraded; and
+- whether an administrator notification would have been generated after persistence, grouping and cooldown rules.
+
+Report the alert burden in both node-hours and cluster-days. A cluster-day count must be calculated after grouping simultaneous node alerts into the notifications an administrator would actually receive. Do not convert point-level alert counts directly into notification counts.
+
+The October report already gives a persistence analysis: 0.94 alert episodes per node-hour at three consecutive flagged minutes, compared with 2.68 at the base setting. This is an alert-episode rate, not a false-alarm rate. It must be paired with healthy-period labels and missed-event/detection-latency results before it can be interpreted as an operational false-alarm rate.
+
+**Current evidence status:** healthy-workload overlap is partially characterised, but a validated false-alarm-per-day figure for successful workloads is not yet available.
+
+### 9.4 November controlled fault-injection campaign
+
+The November campaign provides a later set of controlled interventions. The available experiment records identify three 11 November Slurm experiments. They are listed below with the level of evidence currently documented.
+
+| ID | Date and target | Intervention and execution record | Evidence currently established | Outstanding evaluation |
+|---|---|---|---|---|
+| FI-01 | 11 Nov; `compute001`; Slurm step `185.1` within HPCC Job `185` (`hpcc-night`) | `stress-ng`; two CPU workers; 70% requested load per worker; 120 s; 07:38:21–07:40:22 UTC | Stress-ng ran for 120.04 s, completed with exit code 0 and reported 113,715 bogo operations | Quantify telemetry response, HPCC performance impact, first detector alert, and recovery to baseline |
+| FI-02 | 11 Nov; `compute002`; Slurm Job `192` | Two CPU workers; 70% requested load each; 120 s; recorded interval 12:46:27–12:48:27 UTC | Supplemental experiment record reports the run as passed | Verify original job/step accounting and command output; quantify telemetry response, detector result and recovery |
+| FI-03 | 11 Nov; `compute001` and `compute003`; Slurm Job `196` | Memory-pressure injection; 8 GiB per node; 120 s; recorded interval 16:59:05–17:01:06 UTC | Supplemental experiment record reports the run as passed | Verify original job/step accounting and command output; quantify memory response, process/application impact and recovery |
+
+The FI-01 stress process ran concurrently with the HPCC parent job. The HPCC workload and the stress-ng child step must therefore be represented as separate, overlapping activities. A successful stress-ng exit confirms completion of the injection process; it does not independently establish HPCC degradation or a node failure.
+
+The current records do not provide a complete, independently verified telemetry-impact and recovery analysis for FI-01 to FI-03. The start/end values above describe the recorded intervention interval, not necessarily the full duration of system impact. Recovery must be measured from the telemetry and relevant system/application logs.
+
+#### 9.4.1 Event annotation schema
+
+Each November event should be represented with at least these fields:
+
+| Field | Meaning |
+|---|---|
+| `experiment_id` | Stable identifier, e.g. FI-01 |
+| `fault_class` | CPU contention, memory pressure, network impairment, etc. |
+| `target_nodes` | Exact affected node list |
+| `intervention_start_utc` | Start recorded by the experiment log |
+| `intervention_end_utc` | End recorded by the experiment log |
+| `impact_start_utc` | First independently observed system/application impact, if established |
+| `impact_end_utc` | End of the observed impact, if established |
+| `recovery_utc` | Time at which relevant indicators return to the defined baseline |
+| `slurm_job_id` / `step_id` | Scheduler context |
+| `concurrent_workload` | Workload running during the intervention |
+| `execution_evidence` | Paths or identifiers for script output and Slurm accounting |
+| `system_evidence` | Kernel, service, process or application logs |
+| `telemetry_evidence` | Dataset partition, query and time interval |
+| `evidence_status` | Confirmed, partially verified, report-described or unresolved |
+| `model_split` | Training, validation, development or untouched test |
+
+Keep intervention time, observed impact time and recovery time separate. Where an exact impact boundary cannot be established, retain an uncertainty interval rather than inventing a timestamp.
+
+#### 9.4.2 Held-out evaluation protocol
+
+The October V6/V7 models and thresholds were developed using the October dataset. The November campaign should be used as a later evaluation period only after the October model bundle, feature transformations, imputation values and thresholds have been frozen.
+
+The evaluation must:
+
+1. preserve the October-trained model and thresholds without refitting on November labels;
+2. apply the frozen preprocessing and feature schema to November telemetry;
+3. verify that the required metrics and features are available and semantically consistent;
+4. align intervention, Slurm, system-log and Prometheus timestamps in UTC;
+5. evaluate each experiment separately and then report aggregate results;
+6. report event-level detection, first-alert latency, false alerts outside injection windows, missed events and recovery behaviour; and
+7. disclose any experiment that overlaps training, threshold selection or model-development decisions.
+
+If a November experiment has already influenced model tuning, it is not an untouched test case. It must be classified as development evidence, and a later experiment or campaign must be reserved for independent testing.
+
+**Current evidence status:** FI-01 to FI-03 have execution records, but the November telemetry has not yet been shown in this report as a frozen-model, held-out evaluation. No November model-detection performance is claimed here.
+
+### 9.5 Static threshold baseline and model contribution
+
+The October comparison includes global and node-calibrated Isolation Forest, five alternative unsupervised methods, and the LSTM residual detector. It does not contain a completed, common-metric comparison against a simple static resource-threshold baseline.
+
+A transparent threshold baseline should be implemented using metrics that are actually available and sufficiently reliable in the real-cluster dataset. Candidate rules may include CPU utilisation, memory utilisation, load per core, disk I/O or combinations of these signals. Threshold values must be selected using training/validation data or justified operational limits, then frozen before the held-out test.
+
+A fair comparison should use the same timestamps, nodes, labels, persistence policy and notification grouping for all methods. Report:
+
+- precision, recall, F1 and balanced accuracy;
+- event/run-level detection and first-alert latency;
+- false alert episodes per node-hour and cluster-day;
+- alert minutes during verified healthy workloads;
+- missed events and missed workload degradation; and
+- computational cost and operational interpretability.
+
+The three approaches have different intended roles:
+
+- **Static thresholds** provide a transparent, deterministic baseline for known resource limits. They are easy to explain but may be insensitive to node roles, temporal context and combinations of moderate changes.
+- **Isolation Forest** scores unusual combinations of engineered features relative to the learned reference distribution. V7 adds node-specific decision thresholds to account for role differences.
+- **LSTM residual detection** identifies deviations between observed telemetry and a learned temporal forecast. Its strong October workload-label results do not transfer automatically to registered service-event or failure prediction.
+
+The October LSTM results and Isolation Forest results are not a complete apples-to-apples comparison for every target. The LSTM ROC-AUC is unavailable because continuous residual scores were not retained in the saved output. The static threshold baseline is also absent from the October result tables.
+
+**Current evidence status:** the model contributions can be described from the October results, but a three-way static-threshold/Isolation-Forest/LSTM comparison has not yet been completed.
+
+### 9.6 Dashboard operational validation
+
+The research report describes the Prometheus-based telemetry and model pipeline. It does not, by itself, verify that every operational dashboard feature requested by the supervisor has been implemented and tested. The dashboard should be evaluated as an operator-facing system, separately from offline model metrics.
+
+The minimum alert record should display:
+
+- affected node and, where relevant, Slurm job/application;
+- first detection timestamp and most recent update;
+- alert severity and current state;
+- model/rule that generated the alert;
+- concise reason, including the contributing metrics and observed values;
+- whether the condition is new, ongoing, recovered or suppressed by cooldown;
+- relevant telemetry freshness and collector health; and
+- a suggested first investigation step.
+
+For external notification, implement and test one channel initially. Group related alerts by node, incident or job context and apply a documented cooldown. Record both the underlying alert episodes and the notifications actually sent so that notification volume can be evaluated independently of raw model flags.
+
+Authentication and access control should be tested for authorised and unauthorised users. Missing, delayed or stale telemetry must be shown as a monitoring-health condition rather than silently interpreted as normal behaviour. A node with missing data must not be displayed as healthy merely because no anomaly score was generated.
+
+A dashboard test matrix should record each feature, test case, expected behaviour, observed result, evidence reference and implementation status. Screenshots alone are insufficient for notification delivery or access-control claims; retain delivery logs and access-test results where applicable.
+
+**Current evidence status:** the report does not contain sufficient implementation/test evidence to claim that notification, cooldown, authentication and stale-telemetry requirements are complete. These items remain to be demonstrated from the running dashboard.
+
+### 9.7 Hardware-sensor availability and measurement limitations
+
+The cluster nodes are KVM virtual machines. The October dataset contains guest-visible operating-system and resource telemetry, but the KVM guests do not expose all physical-host hardware sensors. In particular, unavailable temperature and other hardware-specific measurements cannot be used as model inputs or as independent evidence of thermal or physical-component degradation.
+
+The study should therefore limit its empirical claims to conditions observable through the collected telemetry and corroborating logs, such as CPU scheduling activity, memory pressure, filesystem usage, network counters, process state, scrape health and Slurm/application outcomes. It must not claim to detect physical temperature excursions, DIMM faults, SMART-device failures or other hardware conditions that were not measured.
+
+For each unavailable sensor, document the metric name, whether it is absent at the guest or exporter layer, whether an alternative measurement exists, and the consequence for the fault classes that can be evaluated.
+
+### 9.8 Consolidated status against supervisor feedback
+
+| Supervisor request | Evidence in the current study | Status |
+|---|---|---|
+| Separate synthetic and real-cluster results; show real warning lead time | October report identifies the real-cluster dataset and gives event-relative first-alert times, but no validated multi-hour warning example | Partially addressed; early-warning claim not demonstrated |
+| Reduce false alarms during healthy workloads and report administrator alerts/day | 29 workload runs and persistence-based alert-episode rates are reported; healthy-vs-unhealthy classification and cluster-day notification count are not | Further evaluation required |
+| Include November fault experiments and test on fresh experiments | FI-01 to FI-03 have supplemental execution records; telemetry impact, recovery and frozen-model test results are not reported | Execution documented; model evaluation pending |
+| Compare LSTM, Isolation Forest and static thresholds | October IF/LSTM comparison exists; simple static-threshold result table is absent | Partially addressed |
+| Complete dashboard alert, notification, authentication and telemetry-freshness workflow | Not established by the findings report | Dashboard evidence required |
+| Document unavailable temperature/hardware sensors | KVM guest sensor limitation is stated | Addressed at a high level; sensor inventory should be explicit |
+
+### 9.9 Required next analyses before claiming completion
+
+The following analyses are required to close the outstanding gaps:
+
+1. Build a UTC-aligned November event table from the FI-01 to FI-03 execution logs, Slurm accounting, system logs and Prometheus telemetry.
+2. Measure pre-injection baseline, injection response, application impact and post-injection recovery for each target node.
+3. Freeze the October V7 and V8 artefacts and evaluate them on November data without refitting or threshold changes.
+4. Add a simple static-threshold baseline and compare all methods on identical held-out intervals.
+5. Reclassify verified successful workload intervals and calculate false alert episodes and grouped administrator notifications per cluster-day.
+6. Define qualifying failure outcomes and evaluate warning lead time separately from current anomaly detection and metric forecasting.
+7. Test dashboard alert explanations, one external notification channel, grouping/cooldown, authentication and stale-data handling.
+8. Add a sensor-availability inventory and explicitly restrict claims to measured guest-visible conditions.
+
+Until these analyses are complete, the October study should be presented as a real-cluster anomaly-detection and telemetry-forecasting baseline, not as a validated multi-hour failure early-warning system.
+
