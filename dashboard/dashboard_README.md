@@ -5,7 +5,8 @@
 A web-based monitoring and operational support platform developed for the Sol Plaatje University HPC development cluster. It brings together infrastructure telemetry, cluster topology, Slurm workload visibility, node diagnostics, incident management, model integrations, analytics, reporting, and evidence-grounded AI assistance.
 
 > **Release documentation baseline:** 18 November 2026. The feature names, role identifiers, authentication workflow, and demonstration terminology in this README follow the latest dashboard update guide supplied for that release. Repository source and deployed-release alignment should be checked before reproducing a production deployment from a clean checkout.
-
+Live Link to the dashboard: https://spu-a-hpc-dashboard.duckdns.org/
+> Note: The dashboard is deployed and accessible through the link above. However, access is currently restricted to authorised users. A valid account and appropriate permissions are required to sign in. Public visitors may therefore be unable to access the dashboard.
 ## Contents
 
 - [Project purpose](#project-purpose)
