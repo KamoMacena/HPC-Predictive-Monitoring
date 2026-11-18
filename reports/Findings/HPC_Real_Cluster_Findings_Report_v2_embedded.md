@@ -960,18 +960,3 @@ For each unavailable sensor, document the metric name, whether it is absent at t
 | Complete dashboard alert, notification, authentication and telemetry-freshness workflow | Not established by the findings report | Dashboard evidence required |
 | Document unavailable temperature/hardware sensors | KVM guest sensor limitation is stated | Addressed at a high level; sensor inventory should be explicit |
 
-### 9.9 Required next analyses before claiming completion
-
-The following analyses are required to close the outstanding gaps:
-
-1. Build a UTC-aligned November event table from the FI-01 to FI-03 execution logs, Slurm accounting, system logs and Prometheus telemetry.
-2. Measure pre-injection baseline, injection response, application impact and post-injection recovery for each target node.
-3. Freeze the October V7 and V8 artefacts and evaluate them on November data without refitting or threshold changes.
-4. Add a simple static-threshold baseline and compare all methods on identical held-out intervals.
-5. Reclassify verified successful workload intervals and calculate false alert episodes and grouped administrator notifications per cluster-day.
-6. Define qualifying failure outcomes and evaluate warning lead time separately from current anomaly detection and metric forecasting.
-7. Test dashboard alert explanations, one external notification channel, grouping/cooldown, authentication and stale-data handling.
-8. Add a sensor-availability inventory and explicitly restrict claims to measured guest-visible conditions.
-
-Until these analyses are complete, the October study should be presented as a real-cluster anomaly-detection and telemetry-forecasting baseline, not as a validated multi-hour failure early-warning system.
-
