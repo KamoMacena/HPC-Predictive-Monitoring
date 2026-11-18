@@ -1,0 +1,69 @@
+file,column,data_type,unit,description,missing_values
+metrics.csv,timestamp_utc,datetime,UTC,"Sample timestamp, ISO 8601 with Z; join with node_id.",Not missing.
+metrics.csv,node_id,string,identifier,Compute node identifier; join to nodes.csv.,Not missing.
+metrics.csv,up,integer,0/1,Exporter scrape succeeded. Zero for unavailable nodes and monitoring gaps.,Not missing.
+metrics.csv,cpu_utilization_percent,float,percent,"Active CPU time excluding idle and iowait, averaged across logical cores; 0–100.",Blank when up=0.
+metrics.csv,cpu_iowait_percent,float,percent,"CPU time waiting on I/O, averaged across logical cores; 0–100. Together with active CPU cannot exceed 100.",Blank when up=0.
+metrics.csv,memory_used_percent,float,percent,100 × (1 - available memory / total memory). Available memory includes reclaimable memory.,Blank when up=0.
+metrics.csv,memory_available_bytes,float,bytes,Memory available to workloads; derived from total RAM and used percentage.,Blank when up=0.
+metrics.csv,load1,float,tasks,Synthetic 1-minute load proxy: runnable and uninterruptible tasks. May exceed CPU core count.,Blank when up=0.
+metrics.csv,load5,float,tasks,"Exponentially smoothed load1, approximate 5-minute time constant.",Blank when up=0.
+metrics.csv,load15,float,tasks,"Exponentially smoothed load1, approximate 15-minute time constant.",Blank when up=0.
+metrics.csv,scratch_used_percent,float,percent,Used fraction of the single 2 TiB scratch filesystem; periodic cleanup.,Blank when up=0.
+metrics.csv,disk_read_bytes_per_second,float,bytes/second,Simulated five-minute average read throughput for one scratch device.,Blank when up=0.
+metrics.csv,disk_write_bytes_per_second,float,bytes/second,Simulated five-minute average write throughput for one scratch device.,Blank when up=0.
+metrics.csv,disk_io_utilization_percent,float,percent,Fraction of interval with device I/O active; not fraction of throughput capacity.,Blank when up=0.
+metrics.csv,network_receive_bytes_per_second,float,bytes/second,Five-minute average received traffic on the node network link.,Blank when up=0.
+metrics.csv,network_transmit_bytes_per_second,float,bytes/second,Five-minute average transmitted traffic on the node network link.,Blank when up=0.
+metrics.csv,network_errors_per_second,float,errors/second,Combined receive/transmit error rate over a five-minute interval; can be fractional.,Blank when up=0.
+metrics.csv,cpu_temperature_celsius,float,degrees C,One synthetic CPU package sensor. Missing during scrape failure or isolated sensor gaps.,Blank when up=0. Also blank for isolated sensor gaps.
+metrics.csv,node_uptime_seconds,float,seconds,Time since boot. Zero on first post-reboot sample; monitoring-only gaps do not reset uptime.,Blank when up=0.
+labels.csv,timestamp_utc,datetime,UTC,"Sample timestamp, ISO 8601 with Z; join with node_id.",Not missing.
+labels.csv,node_id,string,identifier,Compute node identifier; join to nodes.csv.,Not missing.
+labels.csv,split,string,category,"July=train; August=validation; September=test. Partition selector, never a feature.",Not missing.
+labels.csv,event_id,string,identifier,Unique node-event ID linking events.csv; blank for normal rows.,See definition.
+labels.csv,event_class,string,category,"normal, thermal_shutdown, memory_exhaustion, disk_failure, cpu_contention, io_congestion, network_degradation, power_loss, planned_maintenance, scrape_gap.",Not missing.
+labels.csv,event_phase,string,category,"normal, precursor, anomaly, failure, maintenance or recovery. Event end is exclusive.",Not missing.
+labels.csv,is_anomaly,integer,0/1,One throughout unplanned incidents including recovery and monitoring gaps. Zero for normal and planned maintenance.,Not missing.
+labels.csv,is_failure,integer,0/1,In labels: currently in an unplanned outage. In events: this event contains an unplanned outage.,Not missing.
+labels.csv,planned_maintenance,integer,0/1,One during planned maintenance outage and its recovery.,Not missing.
+labels.csv,node_available,integer,0/1,"Simulator truth: zero during physical node outage, including maintenance; one during scrape gaps. Never a feature.",Not missing.
+labels.csv,temperature_sensor_missing,integer,0/1,One only for an isolated missing sensor sample with up=1. Does not flag all missing temperature values.,Not missing.
+labels.csv,failure_within_1h,nullable integer,0/1,"New unplanned outage onset in (t,t+1h]. Blank if unavailable, planned maintenance/recovery, or full horizon crosses split boundary.",See definition.
+labels.csv,failure_within_6h,nullable integer,0/1,"New unplanned outage onset in (t,t+6h]. Same eligibility rules as one-hour target.",See definition.
+events.csv,event_id,string,identifier,Unique node-event ID linking events.csv; blank for normal rows.,See definition.
+events.csv,node_id,string,identifier,Compute node identifier; join to nodes.csv.,Not missing.
+events.csv,event_class,string,category,"normal, thermal_shutdown, memory_exhaustion, disk_failure, cpu_contention, io_congestion, network_degradation, power_loss, planned_maintenance, scrape_gap.",Not missing.
+events.csv,start_utc,datetime,UTC,Inclusive start of the event/precursor.,Not missing.
+events.csv,failure_start_utc,nullable datetime,UTC,First unavailable sample for an unplanned failure; blank for other events.,See definition.
+events.csv,unavailable_start_utc,nullable datetime,UTC,"First unavailable sample, including maintenance; blank for non-outage events.",See definition.
+events.csv,recovery_start_utc,datetime,UTC,First post-outage or post-anomaly sample. Equals end for scrape gaps with no recovery phase.,Not missing.
+events.csv,end_utc,datetime,UTC,Exclusive end of event recovery; normal operation resumes at this timestamp.,Not missing.
+events.csv,is_failure,integer,0/1,In labels: currently in an unplanned outage. In events: this event contains an unplanned outage.,Not missing.
+events.csv,planned,integer,0/1,Event was scheduled maintenance.,Not missing.
+events.csv,group_id,nullable string,identifier,M01 links shared maintenance; P01 links rack power loss. Blank for independent events.,See definition.
+nodes.csv,node_id,string,identifier,Compute node identifier; join to nodes.csv.,Not missing.
+nodes.csv,rack_id,string,identifier,Six nodes per rack; rack-1 has the shared power event.,Not missing.
+nodes.csv,cpu_logical_cores,integer,cores,32 for nodes 01–06; 64 for nodes 07–12.,Not missing.
+nodes.csv,memory_total_bytes,integer,bytes,128 GiB or 256 GiB. One GiB = 2^30 bytes.,Not missing.
+nodes.csv,scratch_total_bytes,integer,bytes,2 TiB per node. One TiB = 2^40 bytes.,Not missing.
+nodes.csv,network_link_bits_per_second,integer,bits/second,"25,000,000,000 per direction. Divide by 8 for bytes/second.",Not missing.
+sample_first_day.csv,timestamp_utc,datetime,UTC,"Sample timestamp, ISO 8601 with Z; join with node_id.",Not missing.
+sample_first_day.csv,node_id,string,identifier,Compute node identifier; join to nodes.csv.,Not missing.
+sample_first_day.csv,up,integer,0/1,Exporter scrape succeeded. Zero for unavailable nodes and monitoring gaps.,Not missing.
+sample_first_day.csv,cpu_utilization_percent,float,percent,"Active CPU time excluding idle and iowait, averaged across logical cores; 0–100.",Blank when up=0.
+sample_first_day.csv,cpu_iowait_percent,float,percent,"CPU time waiting on I/O, averaged across logical cores; 0–100. Together with active CPU cannot exceed 100.",Blank when up=0.
+sample_first_day.csv,memory_used_percent,float,percent,100 × (1 - available memory / total memory). Available memory includes reclaimable memory.,Blank when up=0.
+sample_first_day.csv,memory_available_bytes,float,bytes,Memory available to workloads; derived from total RAM and used percentage.,Blank when up=0.
+sample_first_day.csv,load1,float,tasks,Synthetic 1-minute load proxy: runnable and uninterruptible tasks. May exceed CPU core count.,Blank when up=0.
+sample_first_day.csv,load5,float,tasks,"Exponentially smoothed load1, approximate 5-minute time constant.",Blank when up=0.
+sample_first_day.csv,load15,float,tasks,"Exponentially smoothed load1, approximate 15-minute time constant.",Blank when up=0.
+sample_first_day.csv,scratch_used_percent,float,percent,Used fraction of the single 2 TiB scratch filesystem; periodic cleanup.,Blank when up=0.
+sample_first_day.csv,disk_read_bytes_per_second,float,bytes/second,Simulated five-minute average read throughput for one scratch device.,Blank when up=0.
+sample_first_day.csv,disk_write_bytes_per_second,float,bytes/second,Simulated five-minute average write throughput for one scratch device.,Blank when up=0.
+sample_first_day.csv,disk_io_utilization_percent,float,percent,Fraction of interval with device I/O active; not fraction of throughput capacity.,Blank when up=0.
+sample_first_day.csv,network_receive_bytes_per_second,float,bytes/second,Five-minute average received traffic on the node network link.,Blank when up=0.
+sample_first_day.csv,network_transmit_bytes_per_second,float,bytes/second,Five-minute average transmitted traffic on the node network link.,Blank when up=0.
+sample_first_day.csv,network_errors_per_second,float,errors/second,Combined receive/transmit error rate over a five-minute interval; can be fractional.,Blank when up=0.
+sample_first_day.csv,cpu_temperature_celsius,float,degrees C,One synthetic CPU package sensor. Missing during scrape failure or isolated sensor gaps.,Blank when up=0. Also blank for isolated sensor gaps.
+sample_first_day.csv,node_uptime_seconds,float,seconds,Time since boot. Zero on first post-reboot sample; monitoring-only gaps do not reset uptime.,Blank when up=0.
