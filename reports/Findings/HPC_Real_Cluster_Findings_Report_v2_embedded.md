@@ -448,13 +448,12 @@ The LSTM ROC-AUC is not reported because the notebook saved only thresholded fla
 | Minutes flagged by V7, compute002 | 4.3 % | 54.1 % |
 | Minutes flagged by V7, compute003 | 5.0 % | 74.5 % |
 
-**Finding 7 – The detector identified and tracked an unregistered monitoring-infrastructure degradation for more than 13 hours.**
-- **What it represents.** Two monitoring collectors were silently lost on two nodes. Process load increased about seven-fold and scrape latency tripled: a fault that would otherwise have gone unnoticed by operators.
-- **Score separation.** Scores in this state are clearly separated from idle operation (ROC-AUC 0.940; Table 5.2).
-- **Driving feature.** Per-alert feature attribution identifies runnable processes (`node_procs_running`) as the dominant signal in 65–68 % of these alerts (Figure 5.10).
-- **Effect on the metrics.** The registered-event label covers only the first 15 minutes of the incident, so the alerts after that are counted as false positives in the strict metrics of Table 5.3.
-
-**Sensitivity analysis.** Table 5.7 shows how the compute-node results change when this state is counted as part of the incident.
+**Finding 7 – The detector highlighted a persistent post-restart monitoring-state change on compute002 and compute003.
+- What the telemetry shows. The post-restart period contains two fewer reporting collectors, substantially higher runnable-process counts and longer scrape durations on compute002 and compute003. These correlated changes are consistent with a persistent monitoring-stack or node-operating-state degradation. The analysis supports identifying an unregistered state change; attributing its root cause specifically to the exporter restart requires corroboration from service logs, process inventories and collector-level diagnostics.
+- Score separation. Scores in this state are clearly separated from idle operation (ROC-AUC 0.940; Table 5.2).
+- Driving feature. Per-alert feature attribution identifies runnable processes (node_procs_running) as the dominant signal in 65–68 % of these alerts (Figure 5.10).
+- Effect on the metrics. The registered-event label covers only the first 15 minutes of the incident, so the alerts after that are counted as false positives in the strict metrics of Table 5.3.
+Sensitivity analysis. Table 5.7 shows how the compute-node results change when this state is counted as part of the incident.
 
 **Table 5.7 – Compute-node V7 performance by label scope**
 
@@ -502,12 +501,11 @@ All three test events were still detected at every setting. This gives operators
 | Gaussian mixture | 4.05 | 1.94 % | 25.39 % |
 | Autoencoder (PyTorch) | 30.28 | 1.75 % | 25.87 % |
 
-**Finding 9 – The Isolation Forest is the most robust detector and among the fastest to train.**
+**Finding 9 – The Isolation Forest had the lowest test alert rate among the six evaluated detectors under the selected calibration procedure.
 - All six detectors were calibrated to a 1 % design rate and met it on validation (0.9–2.0 %).
-- During the workload-heavy test period, the Isolation Forest's alert rate rose to 6.7 %, against about 25 % for every alternative: almost four times less sensitive to the regime change.
+- During the workload-heavy test period, the Isolation Forest's alert rate rose to 6.74%, compared with approximately 25% for each alternative. This indicates lower alert proliferation under this particular test-period distribution shift. A lower alert rate is not, by itself, proof of higher detection accuracy or robustness: it must be considered alongside recall, precision, event coverage and missed detections.
 - It also trains in 2.5 seconds, 12 times faster than the autoencoder.
-
-These results support choosing the Isolation Forest as the primary detector, in line with evidence that simpler models are often as effective as deep ones (Sarfraz et al., 2024).
+These results support retaining the Isolation Forest as a practical baseline because it combines low training cost with a lower test alert rate in this experiment. They do not establish universal superiority: the comparison uses one feature set, one calibration approach and a short test period, and the supplied table reports alert rates rather than a complete set of label-based metrics for all six alternatives.
 
 ![Figure 5.12 Algorithm benchmark](../images/findings-v2-figure-20.png)
 
@@ -610,7 +608,7 @@ This extends the system from performance monitoring to security monitoring of th
 - **V7** introduced per-node calibration, which roughly doubled sensitivity and balanced alerting across roles.
 - **V8** added temporal modelling, giving the most accurate workload detector and the first useful 60-minute forecasts.
 
-**Algorithm choice.** The comparison of six algorithms showed that the Isolation Forest is the most robust choice under changing workloads, which confirms the design decision.
+**Algorithm choice.** Under the chosen feature set and threshold calibration, the Isolation Forest produced substantially fewer test alerts than the five alternatives. This makes it the most operationally economical candidate in the reported comparison. The term most robust should be used cautiously because the supplied comparative table does not provide a full common set of precision, recall, event-detection and calibration metrics for every detector.
 
 ### 6.3 Relation to published work
 
@@ -651,6 +649,44 @@ This was achieved on a much smaller system and observation window.
 4. **A fused Isolation Forest + LSTM detector** with Slurm context, evaluated in a live deployment.
 
 ---
+## 8. Interpretation, Validity and Outstanding Result Checks
+
+### 8.1 What the models have demonstrated
+The results support three defensible conclusions. First, the Isolation Forest score ranks workload, stress-test, service/monitoring and high-activity intervals above idle intervals in this dataset. Second, node-specific threshold calibration improves the sensitivity of the thresholded detector for the registered-event and workload labels, at the cost of a lower overall accuracy and a higher alert rate. Third, the LSTM forecasts selected telemetry variables at multiple horizons and its residuals provide a useful signal for identifying workload-associated changes on the compute nodes.
+
+The class-separation results are ranking results; event-window results indicate whether at least one alert occurred in a registered interval; workload-run results indicate whether an alert overlapped a verified application execution; and LSTM forecast errors measure numerical accuracy for future metric values. Each evaluates a different property.
+
+### 8.2 Interpreting the operating regime
+The clean-training CPU medians are extremely low on the compute nodes. This means the training distribution is dominated by quiet operating periods. Scientific workloads therefore produce a strong departure from the baseline, even when they are functioning correctly. In this setting, an elevated anomaly score is best interpreted as “unusual relative to the learned baseline”, not “harmful” or “failed”.
+
+The post-restart state on compute002 and compute003 illustrates a second kind of distribution change. The reported collector count, runnable-process count and scrape-duration changes persist beyond the short registered event windows. This creates a label-scope problem: alerts can be counted as false positives by the strict event labels even when they correspond to a persistent operational change. The expanded-label analysis is informative as a sensitivity analysis, but the additional positive interval should be confirmed independently before it is adopted as definitive ground truth.
+
+### 8.3 Threshold calibration and alert burden
+V6 applies one 99th-percentile threshold to all nodes. V7 retains the same Isolation Forest model but calibrates the threshold separately for each node. This addresses the fact that the head node has a different operational role and a higher clean-training score distribution. The increase in event-window sensitivity from 0.170 to 0.585 and the increase in balanced accuracy from 0.538 to 0.715 show that calibration materially changes the operating point.
+
+The trade-off is visible in the reduction in overall accuracy and the modest precision and κ values for some targets. Therefore, V7 should not be described as an unconditional improvement on every metric. It improves recall and balanced accuracy for the registered-event target, while the resulting alert burden and low precision still require operational tuning. A persistence rule can reduce alert episodes, but its effect should be reported together with any change in detection latency and missed-event count.
+
+### 8.4 LSTM forecasting is not failure prediction
+The LSTM uses a 60-minute input sequence and forecasts eight metrics at 1-, 15-, 30- and 60-minute horizons. Its 60-minute skill is metric-dependent: selected network, load and CPU forecasts improve on persistence, while persistence remains stronger at the one-minute horizon. This is consistent with the fact that many host metrics change in steps when jobs start or stop.
+
+The residual detector is a separate use of the same forecasting model. It compares an observed value with the model's expected value and flags large standardised residuals. Its strong workload-label performance indicates sensitivity to changes in telemetry dynamics. Its weaker registered-event sensitivity demonstrates that this advantage does not transfer uniformly to service/monitoring events.
+
+For the project's intended failure-prediction objective, the next evaluation must define an outcome variable. For example, for each minute t, a positive target could indicate that a qualifying failure begins in the interval (t, t + 60 minutes]. The qualifying failure types, event onset rules, overlapping-event treatment and uncertain labels must be specified before model fitting. Evaluation should then report event-level recall, false alarms per node-day, precision/average precision, lead-time distribution and missed events on a chronologically later test campaign.
+
+### 8.5 Limitations affecting interpretation
+The study covers four virtual machines over 14 days. The results are valuable as a real-cluster case study but do not establish generalisation to larger systems, different scheduler configurations, different hardware, or longer seasonal cycles. Because the nodes are KVM guests, the data do not directly expose all physical-host or hardware-sensor conditions. The event catalogue is also small and contains service/monitoring incidents and planned stress tests rather than a broad collection of verified hardware failures.
+
+The fixed −5/+10-minute event windows may not represent the full duration of an incident's consequences. The post-restart sensitivity analysis shows that label duration materially affects precision and F1. The small number of positive events also means that event-level estimates are uncertain. Confidence intervals, repeated-seed variation and evaluation on a later campaign should be added where possible.
+
+### 8.6 Result-audit items to resolve before final submission
+The following inconsistencies or ambiguities should be checked against the original notebooks, label-builder outputs and exported CSVs:
+1. Unregistered-activity count: Table 3.4 reports 1,110 training-period minutes, while Table 5.2 reports 1,056 unregistered high-activity minutes. Confirm whether one count is a mutually exclusive class after overlap resolution or whether the definitions differ.
+2. Application inventory: Section 4.1 reports 44 node-level runs across six applications, while Table 5.5 itemises five workload categories. Name the sixth application and clarify whether it is among the 29 verified runs.
+3. Event-window totals: Table 3.4 reports 183 registered-event minutes; Table 5.2 partitions 85 service/monitoring minutes and 98 planned-stress minutes. Confirm the overlap policy and explain whether the class-separation categories are mutually exclusive.
+4. Alert-count scope: The report cites 1,902 V7 test alerts, 1,653 compute-node alerts and 1,136 alerts in the node/global-threshold discussion. State explicitly which nodes, model variant, threshold and counting unit apply to each figure.
+5. ARIMA baseline: One-step ARIMA improves only modestly on persistence (MAPE 5.05% versus 5.16%), while the 51-hour multi-step forecast is worse (10.61%). Preserve both findings in the abstract and discussion.
+6. Post-restart diagnosis: Correlate the collector, runnable-process and scrape-duration changes with exporter logs, systemd records, process inventories and Prometheus target-health evidence before making a causal claim about the restart.
+7. Head-node security labels: The security-event sample is small and rule-generated. Validate it against independent authentication/security logs and a larger benign-activity sample before presenting it as a validated security detector.
 
 ## 8. Conclusion
 
