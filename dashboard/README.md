@@ -89,8 +89,21 @@ Prometheus provides metrics collection and querying capabilities. Node Exporter 
 
 **SQLite**
 
-SQLite provides lightweight persistent storage for application settings, telemetry history, alert episodes, audit records, and authentication data. It complements Prometheus rather than replacing it as the primary metrics collection system.
+### Database Selection: SQLite
 
+**Selected technology:** SQLite
+
+**Purpose:** Persistent storage of application-level information, including authentication records, audit trails, alert episodes, model observations, conversations and application settings.
+
+**Alternatives considered:** PostgreSQL and MySQL.
+
+**Justification:** SQLite was selected because it provides lightweight relational data persistence without requiring a separately managed database server. This makes it suitable for the dashboard's current development and deployment environment while supporting structured data, SQL queries and transactional operations.
+
+**Trade-offs and future considerations:** Through our research, we identified that SQLite has concurrency and scalability limitations compared with dedicated database management systems. As the dashboard evolves, increased concurrent access, data volume and operational requirements may make PostgreSQL a more appropriate solution.
+
+**Future direction:** PostgreSQL is therefore identified as a potential future database migration target. Such a migration would be evaluated against actual workload requirements, data integrity, concurrent access, backup and recovery requirements, and deployment complexity.
+
+**Current decision:** Retain SQLite for the existing implementation while keeping the database access layer sufficiently modular to support a future transition to PostgreSQL.
 **WebSockets**
 
 WebSockets allow the backend to distribute live monitoring updates to connected frontend clients.
