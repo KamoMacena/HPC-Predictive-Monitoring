@@ -2,16 +2,15 @@
 
 **Predictive HPC Cluster Monitoring Using Machine Learning: Research Findings Report**
 
-**Version:** 2.0, 18 November 2026
-**Study:** real-cluster experiment, model generations V6 to V8
+Dataset provenance: Prometheus telemetry collected from the project’s KVM-hosted Slurm cluster, 18–31 October 2026
 
 ---
 
 ## Abstract
 
-**Context.** High-performance computing (HPC) clusters generate continuous telemetry, but recorded faults are rare. This makes unsupervised learning the practical route to automated monitoring. This study designed, built and evaluated an end-to-end machine-learning monitoring system on a real virtualised HPC cluster: one Slurm head node and three 8-vCPU compute nodes on KVM.
+**Context.** HPC environments are dynamic systems in which scheduler activity, scientific workloads, shared services and infrastructure behaviour jointly shape node-level telemetry. A central monitoring challenge is distinguishing expected workload-related variation from behaviour that warrants investigation. This study develops and evaluates a machine-learning monitoring pipeline using telemetry collected from the researchers’ own real, operational virtualised HPC cluster. The platform comprised one Slurm head node and three 8-vCPU compute nodes hosted on KVM. The dataset is not the SCC synthetic dataset.
 
-**Data and pipeline.** Over 14 days the cluster produced 49.6 million Prometheus samples. A quality-controlled DuckDB pipeline converted them into 80,640 node-minute observations with 28 engineered features.
+**Data and pipeline.** OThe observation window covered 18–31 October 2026 (14 calendar days). Prometheus collected 49,616,574 raw samples across 27 distinct metrics. A DuckDB-based quality-control and feature-engineering pipeline handled counter resets and scrape gaps, audited collector coverage, separated NFS-mounted storage from local root storage, and aggregated the data into 80,640 one-minute observations across four nodes. Twenty-eight engineered features represented resource utilisation, system activity, monitoring health, short-term changes and cross-node context.
 
 **Models.** Four model families were developed and compared:
 1. a global Isolation Forest with one threshold for the whole cluster (V6);
@@ -31,7 +30,7 @@ An ARIMA model of the cluster's hourly anomaly score was also fitted. All models
 - **LSTM.** The LSTM residual detector identified workload anomalies with balanced accuracy 0.95 and Cohen's κ 0.46. At the 60-minute horizon the forecaster improved on persistence by up to 44 % for network, 33 % for CPU and 27 % for load.
 - **ARIMA.** ARIMA(2,1,1) forecast the hourly cluster anomaly score with a one-step error of 5.1 % MAPE, and its residuals were white noise (Ljung–Box p = 0.18).
 
-**Conclusion.** The findings show that machine-learning monitoring trained only on normal telemetry can detect workloads, service incidents and monitoring-infrastructure faults on a real cluster. They establish a validated baseline for predictive maintenance.
+**Conclusion.** he findings demonstrate that unsupervised models trained on a curated subset of real cluster telemetry can identify departures associated with workload activity, registered service/monitoring events and a persistent post-restart monitoring-state change. The LSTM also demonstrates forecasting skill for selected telemetry variables. The evidence establishes a research baseline for anomaly monitoring and telemetry forecasting; it does not yet establish a validated one-hour-ahead failure predictor.
 
 **Keywords:** high-performance computing; anomaly detection; Isolation Forest; LSTM; ARIMA; Prometheus; failure prediction; virtualisation.
 
@@ -43,19 +42,19 @@ An ARIMA model of the cluster's hourly anomaly score was also fitted. All models
 
 **The monitoring problem.** As HPC and cloud-hosted clusters grow, failures and performance anomalies become more costly. Proactive monitoring therefore becomes essential to fault-tolerance management (Mohammed et al., 2019).
 
-**Unsupervised approaches.** In production systems, labelled failures are scarce. Timestamps associated with faulty events make up only a small fraction of monitoring data (Molan et al., 2023). Research has therefore moved to unsupervised models trained on normal behaviour:
+Unsupervised approaches. In production systems, labelled failures are scarce. Timestamps associated with faulty events make up only a small fraction of monitoring data (Molan et al., 2023). Research has therefore moved to unsupervised models trained on normal behaviour:
 - autoencoders (Borghesi et al., 2019);
 - recurrent autoencoders (RUAD; Molan et al., 2023);
 - variational autoencoders deployed on production systems (Prodigy; Aksar et al., 2023).
-
-**Time-series analysis.** Time-series analysis complements these detectors. Mohammed et al. (2019) combined ARIMA modelling of failure frequency with a comparison of machine-learning classifiers on a virtualised HPC system. This study follows the same two-part structure:
+Time-series analysis. Time-series analysis complements these detectors. Mohammed et al. (2019) combined ARIMA modelling of failure frequency with a comparison of machine-learning classifiers on a virtualised HPC system. This study follows the same two-part structure:
 1. time-series characterisation and forecasting of the cluster's behaviour;
 2. machine-learning detection with a comparative evaluation of algorithms.
 
 ### 1.2 Research objective and questions
 
-**Objective.** To design, implement and evaluate a machine-learning monitoring system that detects anomalous behaviour on a real virtualised HPC cluster, and to establish the forecasting basis for failure prediction.
+**Objective.** To design, implement and evaluate a machine-learning monitoring system that detects anomalous behaviour in telemetry collected from the project’s real virtualised HPC cluster, and to establish a forecasting basis for subsequent failure-prediction research. The present evaluation focuses on anomaly detection and telemetry forecasting; failure prediction remains a distinct downstream objective.
 
+|---|---|
 | ID | Research question |
 |---|---|
 | RQ1 | Can an unsupervised model trained only on normal telemetry distinguish anomalous operating states from normal operation on a real cluster? |
@@ -72,20 +71,37 @@ An ARIMA model of the cluster's hourly anomaly score was also fitted. All models
 4. **A time-series characterisation** of the cluster: stationarity testing, correlograms, seasonal decomposition and ARIMA forecasting.
 5. **An empirical demonstration** that the detector identifies a real, unregistered monitoring-infrastructure fault.
 
+
+### 1.4 Study boundary and terminology
+This report uses anomaly to mean an observation or interval whose measured behaviour differs materially from the learned or specified reference behaviour. An anomaly is not automatically a fault, and a fault is not automatically a failure. In an HPC environment, high CPU utilisation, network traffic or disk activity may be legitimate consequences of a scientific workload. The operational meaning of a detector alert therefore depends on workload context, event records and supporting system evidence.
+
+The study contains three related but distinct analytical tasks:
+1. Anomaly detection: identify unusual current or recent telemetry relative to a model of expected behaviour.
+2. Telemetry forecasting: estimate future values of selected metrics or an aggregate anomaly score from preceding observations.
+3. Failure prediction: estimate whether a separately defined failure event will begin within a future prediction horizon.
+The supplied V6–V8 results provide evidence for the first two tasks. They do not yet provide a complete labelled evaluation of the third task. A 60-minute-ahead forecast of CPU utilisation, network traffic or load is not equivalent to predicting a node, service or application failure within 60 minutes.
+
+The term real-cluster dataset refers to Prometheus-derived telemetry collected from the project’s KVM-hosted Slurm cluster during the stated observation period. It does not imply that every labelled interval represents a naturally occurring hardware failure. The evaluation labels include registered service/monitoring events, planned stress tests, verified benchmark activity and rule-defined high-activity intervals. These categories must remain distinct when interpreting model performance.
+
 ---
 
 ## 2. Related Work and Reporting Approach
 
 ### 2.1 Related work
 
-**Unsupervised HPC detectors.**
-- RUAD (Molan et al., 2023) used an LSTM autoencoder on ten months of Marconi100 telemetry and reported a test AUC of 0.767.
-- Prodigy (Aksar et al., 2023) achieved an F1-score of 0.95 on production telemetry with a variational autoencoder and described a deployed implementation.
-- Refine (Sencan et al., 2025) showed that training-set contamination degrades unsupervised HPC detectors, and proposed iterative removal of anomalous training samples.
+Unsupervised anomaly detection in HPC. A recurring challenge in production HPC monitoring is the scarcity of accurately labelled failures. Monitoring systems may collect millions of measurements while only a small number of intervals can be tied confidently to a failure cause and onset. This limits the practicality of fully supervised learning and motivates methods that learn a representation of nominal behaviour from largely unlabelled telemetry.
 
-**Fault injection.** Netti et al. (2020) generated a fault-injection dataset on an in-house HPC system to train and evaluate online fault classifiers.
+Molan et al. (2023) proposed RUAD, a recurrent unsupervised anomaly detector that uses LSTM cells to represent temporal dependencies in node-level telemetry. Their evaluation used ten months of data from Marconi100, a 980-node Tier-0 system, and reported an unsupervised AUC of 0.767. The relevance to the present study is methodological: both approaches recognise that the temporal evolution of node measurements can contain information not represented by isolated samples. The scale and duration of the RUAD study are substantially larger, so its reported AUC is contextual evidence rather than a directly comparable benchmark.
 
-**Spacecraft telemetry.** Hundman et al. (2018) applied LSTM forecasting with dynamic thresholding to spacecraft telemetry. This is the design followed by the LSTM component here.
+Aksar et al. (2023) introduced Prodigy, a variational-autoencoder-based framework designed with production deployment in mind. In addition to reporting detection performance, the work discusses integration with monitoring infrastructure and job-/node-level explanations. This is relevant to the present project because a useful detector must do more than produce a score: it must be reproducible, operate against real monitoring data and provide evidence that administrators can interpret.
+
+Sencan et al. (2025) addressed contamination in nominal training data. In operational environments, a period selected as “normal” may contain unrecognised contention, software faults or degraded services. A detector trained on such data can learn abnormal behaviour as part of its baseline. Refine uses iterative filtering to reduce the influence of high-error training samples. This motivates the present study’s clean-training selection and also identifies a limitation: the V6/V7 approach relies on the quality of the curated clean subset and should be tested against deliberate training-set contamination.
+
+HPC fault-injection and failure modelling. Netti et al. (2020) used fault-injection experiments to create labelled conditions for online fault classification in HPC systems. Fault injection and operational telemetry analysis address related but different questions. Controlled injection can provide known intervention times and reproducible conditions, while passive telemetry captures naturally occurring operating regimes but may have uncertain labels. The present report primarily evaluates models on the Prometheus-derived real-cluster dataset; it should not imply that every labelled operating interval is a fault-injection event or a confirmed failure.
+
+Forecasting-based anomaly detection. Hundman et al. (2018) demonstrated an LSTM forecasting approach with dynamic thresholding for spacecraft telemetry. The general principle is to forecast expected future measurements and use deviations between forecasts and observations as anomaly evidence. The present V8 design applies a related forecasting-and-residual concept to HPC host telemetry. The transfer is methodological rather than domain-equivalent: spacecraft telemetry and HPC node telemetry have different operating cycles, event definitions and failure mechanisms.
+
+Evaluation methodology. Kim et al. (2022) showed that point-adjustment protocols can overstate time-series anomaly-detection performance. Tatbul et al. (2018) developed precision and recall formulations for time-series events, highlighting that event duration and detection overlap matter. Saito and Rehmsmeier (2015) explain why precision–recall analysis is especially informative when positive examples are rare. These works support reporting point-level, event-level and alert-burden measures separately rather than relying on a single accuracy or F1 score.
 
 ### 2.2 Reporting approach
 
@@ -93,12 +109,7 @@ The report follows the structure of comparable studies:
 - a system model;
 - an exploratory time-series analysis (distribution tests, transformations, correlograms, decomposition, forecast);
 - a comparative machine-learning evaluation using accuracy, Cohen's κ, ROC-AUC, sensitivity and specificity (Mohammed et al., 2019).
-
-Following methodological guidance for time-series anomaly detection, it also:
-- reports metrics without point adjustment (Kim et al., 2022);
-- compares against simple baselines (Sarfraz et al., 2024);
-- benchmarks forecasts against the persistence forecast (Braei & Wagner, 2020);
-- complements point metrics with event-level results (Tatbul et al., 2018).
+Following methodological guidance for time-series anomaly detection, the study reports point-level metrics and event-window results separately, compares forecasts against persistence, and treats alert burden as an operational metric. Evaluation protocols that adjust predictions across an entire labelled anomaly interval can inflate apparent performance; Kim et al. (2022) demonstrate why point-adjusted scores require caution. Precision–recall measures are particularly relevant where positive labels are rare (Saito & Rehmsmeier, 2015). ROC-AUC is retained for ranking analysis, but precision, recall, average precision, Cohen's κ and event/run coverage are also reported where the source outputs provide them. Missing metrics are not estimated or filled in.
 
 ---
 
@@ -113,6 +124,7 @@ Following methodological guidance for time-series anomaly detection, it also:
 | headnode | Slurm controller, NFS server, monitoring | 4 | — | KVM VM, Ubuntu 22.04.5 LTS |
 | compute001–003 | Slurm compute nodes | 8 (AMD EPYC-Rome) | 15.64 GiB | KVM VM, Ubuntu 22.04.5 LTS, 150 GB root disk |
 
+The head node performs several control-plane and shared-service functions: it hosts the Slurm controller, provides NFS services and participates in monitoring. The compute nodes execute scheduled workloads and mount the head node's /home/ubuntu and /shared exports over NFSv4. This role asymmetry matters when interpreting host-level telemetry. The head node may exhibit persistent CPU, process, filesystem and network activity even when no compute workload is running, whereas compute-node activity is more strongly affected by Slurm allocations and application execution. Prometheus node_exporter scraped every node at a nominal 15-second interval. The platform is virtualised on KVM; the measurements therefore describe guest-visible operating conditions and do not provide direct access to all physical-host or hardware-sensor states.
 The compute nodes mount the head node's `/home/ubuntu` and `/shared` exports over NFSv4. Prometheus `node_exporter` scraped every node every 15 seconds.
 
 ### 3.2 Proposed system model
@@ -178,7 +190,7 @@ Seven heavy-tailed features were `log1p`-transformed. A leakage guard prevents a
 
 ### 3.5 Partitioning
 
-The data were split chronologically by timestamp: 70 % training, 15 % validation and 15 % test. All nodes share the same boundaries.
+The data were split chronologically by timestamp: 70 % training, 15 % validation and 15 % test. All nodes share the same boundaries. A shared temporal boundary preserves the contemporaneous relationship between the head node and compute nodes and makes the test set a later operating period rather than a random sample of minutes. This is a stronger test of temporal generalisation than a random row split, although the short 14-day observation period limits the number of distinct regimes available for evaluation.
 
 **Table 3.6 – Chronological partitions**
 
