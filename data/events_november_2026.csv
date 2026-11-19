@@ -1,0 +1,16 @@
+event_id,node_id,event_class,start_utc,end_utc,observed_impact,recovery,verification_status,used_for_model_tuning
+INJ-001,compute003,cpu_stress,2026-11-02 17:33:59,2026-11-02 17:39:59,"stress-ng 2 CPU workers for 360 s; exit code 0","workload ended at 17:39:59",confirmed (Slurm job 35),no
+NOV-NET-01,compute001,network_grey_failure,2026-11-04 20:46,2026-11-04 20:48,"10% outgoing packet drop to headnode; NFS client retries, 5–9 s application pauses, 'nfs: server headnode not responding'","rule removed; communication resumed",report-described,no
+NOV-CPUMEM-01,unresolved,cpu_memory_starvation,2026-11-04 21:28,2026-11-04 21:38,"4 cores at 100%, ~90% of 16 GiB RAM","not recorded",report-described; target node unresolved,no
+NOV-FS-01,headnode,filesystem_capacity,2026-11-04 23:43,2026-11-04 23:45,"40 GB written to root filesystem; utilisation 53% → 94%","not recorded",report-described,no
+NOV-FD-01,compute003,fd_exhaustion,2026-11-05 15:42,2026-11-05 15:52,"file descriptor leak to ~1,022 open handles; process crashed","process terminated; node remained up",report-described,no
+NOV-OOM-01,compute002,cgroup_oom,2026-11-05 18:36,2026-11-05 18:42,"3 GB cgroup limit exceeded; process killed by kernel","process terminated",report-described,no
+NOV-MPI-01,compute001;compute002;compute003,mpi_stall,2026-11-05 20:31,2026-11-05 20:48,"rank on compute002 paused; CPU 100% on peers, network 0 bit/s; Slurm stayed RUNNING","manual scancel at 20:48",report-described,no
+NOV-MEMLEAK-01,compute003,memory_leak,2026-11-06 22:37,2026-11-06 22:40,"~200 MB allocated every 10 s up to ~3,000 MB; process killed","process terminated",report-described,no
+NOV-SEGV-01,compute002,application_crash,2026-11-06 23:42,2026-11-06 23:43,"10 MB writes to shared storage every 3 s, then SIGSEGV","process terminated",report-described,no
+NOV-CPUOVER-01,compute001,cpu_oversubscription,2026-11-06 23:00,2026-11-06 23:10,"16 workers on an 8-core allocation","workload ended",report-described,no
+NOV-NFS-01,compute001;compute002;compute003,nfs_metadata_storm,2026-11-06 23:59,,"metadata storm; >7.4 M packet segments in 2 min; processes in D state; cluster lock-up","end time not recorded",report-described,no
+FI-01,compute001,cpu_stress,2026-11-11 07:38:21,2026-11-11 07:40:22,"2 stress-ng workers at 70% for 120 s inside HPCC job 185","workload ended",confirmed (Slurm step 185.1),no
+FI-02,compute002,cpu_stress,2026-11-11 12:46:27,2026-11-11 12:48:27,"2 workers at 70% for 120 s","workload ended",supplemental record (job 192),no
+FI-03,compute001;compute003,memory_pressure,2026-11-11 16:59:05,2026-11-11 17:01:06,"one 8 GiB memory worker per node for 120 s","workload ended",supplemental record (job 196),no
+ANOM-01,compute002,cpu_burst_anomaly,2026-11-11 19:01:09,2026-11-11 19:03:20,"4 workers at 80% in two 20 s bursts","workload ended",supplemental record (job 198),no
