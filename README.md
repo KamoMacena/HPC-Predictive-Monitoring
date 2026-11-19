@@ -23,7 +23,7 @@ Team Mentor: MR Gift Nemakonde 202304063@SPU.AC.ZA
 
 ---
 
-## Team — Sol Plaatje A
+## Team - Sol Plaatje A
 
 | Member |
 |---|
@@ -40,8 +40,8 @@ Team Mentor: MR Gift Nemakonde 202304063@SPU.AC.ZA
 2. [System architecture](#2-system-architecture)
 3. [The cluster and the data](#3-the-cluster-and-the-data)
 4. [Models](#4-models)
-5. [Results — real cluster](#5-results--real-cluster)
-6. [Results — SCC synthetic dataset](#6-results--scc-synthetic-dataset)
+5. [Results - real cluster](#5-results--real-cluster)
+6. [Results - SCC synthetic dataset](#6-results--scc-synthetic-dataset)
 7. [Fault-injection experiments](#7-fault-injection-experiments)
 8. [Monitoring dashboard](#8-monitoring-dashboard)
 9. [Repository structure](#9-repository-structure)
