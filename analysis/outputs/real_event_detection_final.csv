@@ -1,0 +1,8 @@
+event,node,cls,start,win,rules_flag,if6_flag,v7_flag,ifwa_flag,lstm_flag
+EVT_STRESS_20261021_compute002,compute002,stress_test,2026-10-21 19:23:58,19:23-19:46,,-2.0,-2.0,-2.0,-2.0
+EVT_STRESS_20261021_compute003,compute003,stress_test,2026-10-21 19:34:23,19:34-19:46,,-0.4,-0.4,-0.4,-0.4
+EVT_STRESS_20261021_compute001,compute001,stress_test,2026-10-21 19:34:34,19:34-19:46,,-0.6,-0.6,-0.6,-0.6
+EVT001,compute001,service_failure,2026-10-26 13:18:55,13:18-13:33,,,-1.9,,14.1
+EVT002,compute001,service_failure,2026-10-31 10:03:32,10:03-10:04,,-0.5,-0.5,-0.5,-0.5
+EVT003,compute002,service_failure,2026-10-31 10:03:47,10:03-10:04,,-0.8,-0.8,-0.8,-0.8
+EVT004,compute003,monitoring_failure,2026-10-31 10:04:04,10:04-10:04,,-1.1,-1.1,-1.1,-1.1

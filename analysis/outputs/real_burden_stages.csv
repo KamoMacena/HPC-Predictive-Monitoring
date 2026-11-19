@@ -1,0 +1,6 @@
+detector,raw_flagged_min_per_day,confirmed_min_per_day,episodes_per_day,notifications_per_day,notifications_per_node_hour,persistence_reduction_pct,grouping_cooldown_reduction_pct
+Static thresholds,15.1,8.6,2.0,2.0,0.027,43.5,76.9
+Isolation Forest V6,219.3,149.5,42.8,21.7,0.302,31.8,85.5
+Isolation Forest V7 (per-node),277.9,191.6,45.4,25.7,0.357,31.0,86.6
+Isolation Forest (workload-aware),230.5,156.7,42.1,21.7,0.302,32.0,86.1
+LSTM residual detector (workload-aware),187.0,85.6,49.4,26.3,0.366,54.2,69.2

@@ -1,0 +1,11 @@
+scope,detector,positives,n,precision,recall,f1,pr_auc,roc_auc,prevalence
+test (all),Static thresholds,53,9072,0.011,0.019,0.014,,,0.0058
+test (all),Isolation Forest V6,53,9072,0.012,0.132,0.022,0.017,0.729,0.0058
+test (all),Isolation Forest V7 (per-node),53,9072,0.019,0.585,0.036,0.038,0.715,0.0058
+test (all),Isolation Forest (workload-aware),53,9072,0.011,0.132,0.02,0.015,0.717,0.0058
+test (all),LSTM residual detector (workload-aware),53,9072,0.023,0.208,0.041,0.017,0.695,0.0058
+"test, excluding post-restart regime",Static thresholds,53,6601,0.042,0.019,0.026,,,0.008
+"test, excluding post-restart regime",Isolation Forest V6,53,6601,0.021,0.132,0.036,0.033,0.799,0.008
+"test, excluding post-restart regime",Isolation Forest V7 (per-node),53,6601,0.068,0.585,0.122,0.067,0.804,0.008
+"test, excluding post-restart regime",Isolation Forest (workload-aware),53,6601,0.02,0.132,0.034,0.03,0.79,0.008
+"test, excluding post-restart regime",LSTM residual detector (workload-aware),53,6601,0.037,0.208,0.063,0.035,0.777,0.008

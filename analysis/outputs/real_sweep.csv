@@ -1,0 +1,19 @@
+model,quantile,threshold,k,typical_day_notifications,events_detected,median_first_alert_vs_start_min
+Isolation Forest (workload-aware),0.99,0.6392,2,17.8,6/7,-0.7
+Isolation Forest (workload-aware),0.99,0.6392,3,13.2,3/7,3.4
+Isolation Forest (workload-aware),0.99,0.6392,5,7.9,1/7,-2.0
+Isolation Forest (workload-aware),0.995,0.689,2,15.1,6/7,-0.7
+Isolation Forest (workload-aware),0.995,0.689,3,10.5,3/7,4.4
+Isolation Forest (workload-aware),0.995,0.689,5,7.9,0/7,
+Isolation Forest (workload-aware),0.999,0.7918,2,8.6,4/7,4.5
+Isolation Forest (workload-aware),0.999,0.7918,3,7.9,0/7,
+Isolation Forest (workload-aware),0.999,0.7918,5,2.6,0/7,
+LSTM forecaster (workload-aware),0.99,3.307,2,19.8,7/7,-0.6
+LSTM forecaster (workload-aware),0.99,3.307,3,8.6,6/7,-0.7
+LSTM forecaster (workload-aware),0.99,3.307,5,3.3,3/7,3.4
+LSTM forecaster (workload-aware),0.995,5.7647,2,12.5,7/7,-0.5
+LSTM forecaster (workload-aware),0.995,5.7647,3,5.9,5/7,-0.6
+LSTM forecaster (workload-aware),0.995,5.7647,5,0.7,1/7,3.4
+LSTM forecaster (workload-aware),0.999,10.5818,2,5.9,5/7,3.6
+LSTM forecaster (workload-aware),0.999,10.5818,3,4.0,3/7,3.6
+LSTM forecaster (workload-aware),0.999,10.5818,5,0.0,0/7,

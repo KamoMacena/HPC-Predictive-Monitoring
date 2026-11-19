@@ -282,47 +282,45 @@ SQLite is suitable for the current lightweight, single-instance application mode
 
 ## Repository layout
 
-The repository contains the application source, supporting model artefacts, and deployment/documentation material. The main development application directories are:
+The dashboard lives in the `dashboard/` folder of the [HPC-Predictive-Monitoring](https://github.com/KamoMacena/HPC-Predictive-Monitoring) repository:
 
 ```text
-.
+dashboard/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   ├── database.py
+│   │   ├── main.py                  # FastAPI application and routes
+│   │   ├── config.py                # Settings and alert policy
+│   │   ├── alert_engine.py          # Persistence, priorities, episodes, cooldown
+│   │   ├── database.py              # SQLite application store
 │   │   ├── cluster_connector.py
 │   │   ├── prometheus_service.py
 │   │   ├── feature_pipeline.py
-│   │   ├── v7_service.py
-│   │   ├── lstm_v8_service.py
+│   │   ├── v7_service.py / v7_client.py
+│   │   ├── lstm_v8_service.py / lstm_v8_client.py
 │   │   ├── slurm_service.py
-│   │   ├── auth_routes.py
-│   │   ├── auth_service.py
+│   │   ├── auth_routes.py / auth_service.py
 │   │   └── ...
-│   ├── models/
-│   ├── tests/
+│   ├── models/                      # Drop-in location for local model artefacts
+│   ├── tests/                       # pytest suite (20 tests)
+│   ├── bootstrap_admin.py
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
-│   ├── src/
+│   ├── src/                         # React pages and components
+│   ├── public/
 │   ├── package.json
 │   └── vite.config.js
-├── V7 model/
-│   ├── HPC_Anomaly_Detection_V7.ipynb
-│   └── ...
-├── dashboard/
-│   ├── backend/
-│   ├── frontend/
-│   ├── docs/
-│   └── deployment scripts
+├── grafana/                         # Grafana dashboard JSON and scrape snippet
 ├── docs/
 │   ├── SYSTEM_OVERVIEW_REQUIREMENTS.md
-│   └── DEPLOYMENT.md
-└── README.md
+│   ├── DEPLOYMENT.md
+│   └── screenshots/
+├── deploy-headnode.sh
+├── start-dashboard.ps1 / start-dashboard-22.ps1 / start-prometheus-tunnel.ps1
+└── dashboard_README.md
 ```
 
-The repository currently contains more than one application directory. Do not assume the root and nested `dashboard/` copies are interchangeable: compare their source and release state before using either as a deployment source. The root `backend/` and `frontend/` paths above describe the root development application.
+The model notebooks, datasets and reports are elsewhere in the repository (`models/`, `data/`, `reports/`).
 
 Do not commit live SQLite databases, user data, environment files, API credentials, email-provider keys, or private SSH keys.
 
@@ -339,14 +337,14 @@ Do not commit live SQLite databases, user data, environment files, API credentia
 ### Clone the repository
 
 ```bash
-git clone https://github.com/PatDevWorks/HPC-Cluster-Monitoring-Dashboard.git
-cd HPC-Cluster-Monitoring-Dashboard
+git clone https://github.com/KamoMacena/HPC-Predictive-Monitoring.git
+cd HPC-Predictive-Monitoring/dashboard
 ```
 
 ### Backend
 
 ```bash
-cd backend
+cd backend          # i.e. dashboard/backend
 python -m venv .venv
 ```
 
@@ -362,7 +360,7 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install dependencies and configure a local backend environment using `backend/.env.example` as the reference. Keep real credentials out of Git.
+Install dependencies and configure a local backend environment using `dashboard/backend/.env.example` as the reference. Keep real credentials out of Git.
 
 ```bash
 pip install -r requirements.txt
@@ -374,7 +372,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 In a second terminal:
 
 ```bash
-cd frontend
+cd frontend         # i.e. dashboard/frontend
 npm install
 npm run dev
 ```
@@ -385,7 +383,7 @@ FastAPI's interactive API documentation is normally available at `http://127.0.0
 
 ## Deployment and operations
 
-The repository includes deployment documentation and a head-node deployment script under the nested `dashboard/` application directory. The deployment guide describes a Linux/systemd baseline; it is not a complete production hardening solution.
+The repository includes deployment documentation and a head-node deployment script in the `dashboard/` directory. The deployment guide describes a Linux/systemd baseline; it is not a complete production hardening solution.
 
 Before deployment, review the exact application copy and commit being deployed, configure backend-only secrets, verify the service account and file permissions, and establish HTTPS/reverse-proxy, firewall, backup, restore, and log-review procedures. Do not expose the application port directly to untrusted networks.
 
@@ -421,26 +419,28 @@ These are release-snapshot results supplied for the deployed release, not a clai
 
 ## Demonstration screenshots
 
-The following screenshots are planned demonstration assets. Use fictional demonstration accounts and non-sensitive sample data. Redact OTPs, invitation links, API keys, private host addresses, and personal account information.
+Screenshots of the deployed dashboard connected to the cluster, captured on 18 November 2026.
 
-| Screen | Suggested file | Screenshot focus |
+| Screen | File | Shows |
 |---|---|---|
-| Dashboard Overview | `docs/screenshots/dashboard-overview.png` | Cluster status cards and grouped sidebar. |
-| Cluster Topology | `docs/screenshots/cluster-topology.png` | Head node, compute nodes, and node-state indicators. |
-| Live Telemetry | `docs/screenshots/live-telemetry.png` | Node metrics and telemetry/source status. |
-| Models Centre | `docs/screenshots/models-centre.png` | Registry cards and model health/freshness. |
-| AI Assistant | `docs/screenshots/ai-assistant.png` | Provider selector, conversation list, and evidence details. |
-| Incident Management | `docs/screenshots/incident-management.png` | Incident status, evidence summary, and triage controls. |
-| Workload Intelligence | `docs/screenshots/workload-intelligence.png` | Slurm job table with **Run date** visible. |
-| User Management | `docs/screenshots/user-management.png` | Invitation and account controls with fictional identities. |
-| Login verification email | `docs/screenshots/login-verification-email.png` | Branded email layout with the code redacted. |
-| Invitation email | `docs/screenshots/invitation-email.png` | Invitation, assigned role, and redacted link. |
+| Overview | [Screenshot 2026-11-18 072557.png](docs/screenshots/Screenshot%202026-11-18%20072557.png) | Cluster health score, node status, live CPU and memory, integration status, recent alerts |
+| Cluster topology | [Screenshot 2026-11-18 072613.png](docs/screenshots/Screenshot%202026-11-18%20072613.png) | Head node and compute nodes with node, Slurm and model state |
+| Live telemetry | [Screenshot 2026-11-18 072801.png](docs/screenshots/Screenshot%202026-11-18%20072801.png) | Per-node CPU, memory, disk, network, pressure-stall information, collector health |
+| Node logs and diagnostics | [Screenshot 2026-11-18 072822.png](docs/screenshots/Screenshot%202026-11-18%20072822.png) | Node log viewer and diagnostics |
+| Models Centre | [Screenshot 2026-11-18 072848.png](docs/screenshots/Screenshot%202026-11-18%20072848.png) | Isolation Forest V7 and LSTM V8 health and freshness |
+| AI assistant | [Screenshot 2026-11-18 072902.png](docs/screenshots/Screenshot%202026-11-18%20072902.png) | Evidence-grounded questions about the current cluster state |
+| Alerts and incidents | [Screenshot 2026-11-18 072921.png](docs/screenshots/Screenshot%202026-11-18%20072921.png) | Node, time, priority, reason, evidence, recommended diagnostic check, operator actions |
+| Workload intelligence (Slurm) | [Screenshot 2026-11-18 072935.png](docs/screenshots/Screenshot%202026-11-18%20072935.png) | Slurm jobs and node allocation |
+| Operations terminal | [Screenshot 2026-11-18 073004.png](docs/screenshots/Screenshot%202026-11-18%20073004.png) | Policy-controlled terminal |
+| Model evaluation | [Screenshot 2026-11-18 073032.png](docs/screenshots/Screenshot%202026-11-18%20073032.png) | Model evaluation page |
+| Performance analytics | [Screenshot 2026-11-18 073103.png](docs/screenshots/Screenshot%202026-11-18%20073103.png) | Historical utilisation, node comparison, bottleneck analysis |
+| Reports | [Screenshot 2026-11-18 073122.png](docs/screenshots/Screenshot%202026-11-18%20073122.png) | CSV, PDF and diagnostic ZIP exports |
 
-After adding an image, embed it in the relevant section using standard Markdown, for example:
+When adding screenshots, use demonstration accounts and redact one-time codes, invitation links, API keys, private addresses and personal account information.
 
-```markdown
-![Workload Intelligence showing Slurm job start dates](docs/screenshots/workload-intelligence.png)
-```
+![Dashboard overview](docs/screenshots/Screenshot%202026-11-18%20072557.png)
+
+![Alerts and incidents](docs/screenshots/Screenshot%202026-11-18%20072921.png)
 
 ---
 

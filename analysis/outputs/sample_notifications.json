@@ -1,0 +1,12 @@
+[
+ {
+  "text": "*[P2] compute-02: LSTM V8 warning score 3.8461 >= threshold 3.3070*\nLSTM V8 warning score 3.8461 >= threshold 3.3070 | Slurm: IDLE",
+  "priority": "P2",
+  "node_id": "compute-02"
+ },
+ {
+  "text": "*[P2] compute-01: V7 Isolation Forest anomaly score 0.7046 >= node threshold 0.6392*\nV7 Isolation Forest anomaly score 0.7046 >= node threshold 0.6392 | LSTM V8 warning score 8.1880 >= threshold 3.3070 | Slurm: IDLE",
+  "priority": "P2",
+  "node_id": "compute-01"
+ }
+]

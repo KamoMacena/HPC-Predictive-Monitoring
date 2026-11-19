@@ -1,0 +1,68 @@
+[
+ {
+  "cooldown_min": 0,
+  "ml_signals": true,
+  "minutes_with_evidence": 805,
+  "persistence_confirmed_minutes": 471,
+  "episodes": 192,
+  "episodes_per_day": 91.4,
+  "webhooks_sent": 192,
+  "webhooks_per_day": 91.4,
+  "episodes_by_source": {
+   "v7": 92,
+   "lstm_v8": 80,
+   "telemetry": 19,
+   "availability": 1
+  },
+  "mean_points_per_episode": 2.5
+ },
+ {
+  "cooldown_min": 30,
+  "ml_signals": true,
+  "minutes_with_evidence": 805,
+  "persistence_confirmed_minutes": 471,
+  "episodes": 192,
+  "episodes_per_day": 91.4,
+  "webhooks_sent": 72,
+  "webhooks_per_day": 34.3,
+  "episodes_by_source": {
+   "v7": 92,
+   "lstm_v8": 80,
+   "telemetry": 19,
+   "availability": 1
+  },
+  "mean_points_per_episode": 2.5
+ },
+ {
+  "cooldown_min": 60,
+  "ml_signals": true,
+  "minutes_with_evidence": 805,
+  "persistence_confirmed_minutes": 471,
+  "episodes": 192,
+  "episodes_per_day": 91.4,
+  "webhooks_sent": 55,
+  "webhooks_per_day": 26.2,
+  "episodes_by_source": {
+   "v7": 92,
+   "lstm_v8": 80,
+   "telemetry": 19,
+   "availability": 1
+  },
+  "mean_points_per_episode": 2.5
+ },
+ {
+  "cooldown_min": 30,
+  "ml_signals": false,
+  "minutes_with_evidence": 95,
+  "persistence_confirmed_minutes": 76,
+  "episodes": 13,
+  "episodes_per_day": 6.2,
+  "webhooks_sent": 13,
+  "webhooks_per_day": 6.2,
+  "episodes_by_source": {
+   "telemetry": 12,
+   "availability": 1
+  },
+  "mean_points_per_episode": 5.8
+ }
+]

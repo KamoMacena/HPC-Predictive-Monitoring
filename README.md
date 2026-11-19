@@ -19,6 +19,11 @@ Research Project Supervisor: Mr Shadley Wentzel SWentzel@csir.co.za
 
 Team Mentor: MR Gift Nemakonde 202304063@SPU.AC.ZA
 
+
+**📄 Final report: [reports/Research_Report.md](reports/Research_Report.md)**
+
+![Backend tests](https://github.com/KamoMacena/HPC-Predictive-Monitoring/actions/workflows/tests.yml/badge.svg)
+
 </div>
 
 ---
@@ -125,7 +130,7 @@ The work is organised in three layers:
 
 **Metric domains collected:** CPU (utilisation, iowait, run queue, context switches), memory and swap, disk I/O, network and TCP, filesystem capacity (local root and NFS `/scratch`) and node/collector availability.
 
-Full details are in [System Information/HPC_Data_Collection_Methodology_v1.md](System%20Information/HPC_Data_Collection_Methodology_v1.md).
+Full details are in [data/HPC_Data_Collection_Methodology_v1.md](data/HPC_Data_Collection_Methodology_v1.md).
 
 ---
 
@@ -135,7 +140,7 @@ Full details are in [System Information/HPC_Data_Collection_Methodology_v1.md](S
 |---|---|---|---|
 | **Isolation Forest V6** | Unsupervised anomaly detector | Global model and global threshold on 28 real-cluster features | [`models/V7 model 1/`](models/V7%20model%201/) |
 | **Isolation Forest V7** | Unsupervised anomaly detector | Same model with **per-node thresholds** (q99 of each node's clean training scores) | [`models/V7 model 1/Isolation Forest.ipynb`](models/V7%20model%201/Isolation%20Forest.ipynb) |
-| **LSTM V8** | Multi-horizon forecaster | Forecasts each node's telemetry; large forecast errors become warning scores | [`models/V7 model 1/LTSM.ipynb`](models/V7%20model%201/LTSM.ipynb) |
+| **LSTM V8** | Multi-horizon forecaster | Forecasts each node's telemetry; large forecast errors become warning scores | [`models/V7 model 1/LSTM.ipynb`](models/V7%20model%201/LSTM.ipynb) |
 | **ARIMA(2,1,1)** | Time-series model | Forecasts the hourly cluster anomaly score | Real-cluster findings report |
 | **Isolation Forest (synthetic)** | Unsupervised anomaly detector | 150 trees, trained on July normal data, threshold frozen on August | [`models/V5 model/`](models/V5%20model/) notebooks 01–04 |
 | **LSTM forecaster (synthetic)** | Next-step forecaster | Predicts the next 5-min reading of all 13 features; the forecast error is the anomaly score | [`models/V5 model/05_lstm_and_model_comparison.ipynb`](models/V5%20model/05_lstm_and_model_comparison.ipynb) |
@@ -321,18 +326,25 @@ Technical documentation:
 ```text
 HPC-Predictive-Monitoring/
 ├── README.md
-├── readme/                      # Figures and screenshots used in this README
-├── System Information/               # Cluster inventory and data-collection methodology
+├── LICENSE
+├── .github/workflows/tests.yml       # Runs the dashboard backend tests on every push
+├── readme/                           # Figures and screenshots used in this README
+├── System Information/               # Cluster inventory notebook and its README
 ├── data/
+│   ├── README.md                     # Dataset provenance, exclusions, how to regenerate
+│   ├── HPC_Data_Collection_Methodology_v1.md
+│   ├── events_november_2026.csv      # Labelled November fault-injection register
 │   └── scc_synthetic_data/           # SCC synthetic dataset (metrics, labels, events, nodes)
 ├── models/
+│   ├── HPC_Machine_Learning_Model_Research_v2_embedded.md
 │   ├── V5 model/                     # Synthetic-dataset pipeline: notebooks 01–05
 │   └── V7 model 1/                   # Real-cluster models
 │       ├── Feature engineering/      # DuckDB feature pipeline (V6)
 │       ├── feature_engineering_duckdb_v6/   # Engineered features, labels, diagnostics
 │       ├── Isolation Forest.ipynb    # Isolation Forest V6 / V7
-│       └── LTSM.ipynb                # LSTM V8 forecaster
-├── notebooks/                        # Exploratory analysis and earlier model notebooks
+│       └── LSTM.ipynb                # LSTM V8 forecaster
+├── analysis/                         # Scripts and outputs behind the final report's evaluation
+├── notebooks/                        # Exploratory telemetry analysis
 ├── Fault Injections/                 # Fault-injection report, figures and Slurm scripts
 ├── dashboard/
 │   ├── backend/                      # FastAPI app, alert engine, model clients, tests
@@ -340,8 +352,11 @@ HPC-Predictive-Monitoring/
 │   ├── grafana/                      # Grafana dashboard JSON and scrape config
 │   └── docs/                         # Deployment guide, requirements, screenshots
 └── reports/
-    ├── Findings/                     # Real-cluster and synthetic findings reports
-    └── images/                       # Report figures
+    ├── Research_Report.md            # Final research report
+    ├── research-report-embedded-images/
+    ├── HPC_Benchmark_and_Workload_Characterisation.md
+    ├── images/
+    └── Findings/                     # Real-cluster and synthetic findings reports
 ```
 
 ---
@@ -370,7 +385,7 @@ Run the notebooks in order:
 ### 10.2 Real-cluster models
 
 1. Run `models/V7 model 1/Feature engineering/HPC_Feature_Engineering_DuckDB_v6.ipynb`. It builds the features in `feature_engineering_duckdb_v6/`.
-2. Run `Isolation Forest.ipynb` for V6/V7 and `LTSM.ipynb` for the LSTM.
+2. Run `Isolation Forest.ipynb` for V6/V7 and `LSTM.ipynb` for the LSTM.
 
 Raw cluster exports are excluded from Git; the engineered parquet files are included.
 
@@ -396,13 +411,13 @@ npm run dev                 # http://localhost:5173
 
 | Document | Description |
 |---|---|
+| **[Final Research Report](reports/Research_Report.md)** | **The complete study: aim, methodology, dataset provenance, model history (V5–V8), three-model comparison, false-alarm analysis, early warning, operational evaluation, threats to validity** |
 | [Real-Cluster Findings Report (v2)](reports/Findings/HPC_Real_Cluster_Findings_Report_v2_embedded.md) | Full research study on our own cluster: Isolation Forest, LSTM, ARIMA, algorithm benchmark |
 | [Synthetic Dataset Findings Report](reports/Findings/Synthetic_Dataset_Findings_Report_embedded.md) | Six-detector comparison, early warning, alerts per day, model contributions |
 | [Fault-Injection Report](Fault%20Injections/README.md) | Nine fault types: aims, method, expected signatures, interpretation |
-| [Benchmark & Workload Characterisation](reports/HPC_Benchmark_and_Workload_Characterisation_v4_embedded.md) | How scientific workloads and benchmarks appear in the telemetry |
-| [ML Model Research](reports/HPC_Machine_Learning_Model_Research_v2_embedded.md) | Literature and rationale for the model choices |
-| [Research Report](reports/HPC_Research_Report%20%282%29.md) | Background research for the project |
-| [Data-Collection Methodology](System%20Information/HPC_Data_Collection_Methodology_v1.md) | Prometheus configuration, metric families, extraction procedure |
+| [Benchmark & Workload Characterisation](reports/HPC_Benchmark_and_Workload_Characterisation.md) | How scientific workloads and benchmarks appear in the telemetry |
+| [ML Model Research](models/HPC_Machine_Learning_Model_Research_v2_embedded.md) | Literature and rationale for the model choices |
+| [Data-Collection Methodology](data/HPC_Data_Collection_Methodology_v1.md) | Prometheus configuration, metric families, extraction procedure |
 | [Dashboard README](dashboard/dashboard_README.md) | Dashboard architecture, security model, configuration |
 
 ---
