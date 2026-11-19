@@ -90,6 +90,7 @@ Operations Terminal and System Configuration are administrator-only. User Manage
 
 - Incident status, supporting evidence, and triage workflows bring telemetry and configured model signals into an operational investigation view.
 - AI-generated investigation text is advisory and should be checked against the underlying evidence.
+- When critical events also referred as P1 alerts occur, the system automatically sends email alert to all the current dashboard administrators.
 
 **Workload Intelligence**
 
@@ -269,7 +270,23 @@ Use these role IDs exactly. `member` and `senior_admin` are legacy labels and ar
 The email sender display name is **Sol Plaatje A Dev Cluster Dashboard** (`BREVO_SENDER_NAME`). The verified sender mailbox is configured separately using `BREVO_SENDER_EMAIL`. A display name does not prove that a sender mailbox/domain has been verified.
 
 Integration availability depends on configuration, network access, provider limits, credentials, and upstream service health. The API health endpoint indicates API process health only; it does not validate every external integration.
+### Administrator email notifications
 
+- The dashboard supports automatic email notifications for **P1 (Critical) incidents** through the configured Brevo transactional email integration.
+- Email notifications are controlled through the existing **Email Admins on P1 Critical Incidents** setting in System Configuration. The setting is persisted by the backend, and changing it requires administrator access.
+- When email notifications are enabled, the monitoring backend checks active and acknowledged incidents and processes P1 incidents for email delivery.
+- Recipients are selected automatically from registered dashboard accounts. Eligible recipients must:
+  - Have the `admin` or `super_admin` role.
+  - Have an active account.
+  - Have a verified email address.
+  - Not have access revoked.
+- All eligible administrators, including the super administrator, are included. Duplicate email addresses are removed through case-insensitive matching.
+- Each incident-recipient combination is tracked in the SQLite `incident_email_deliveries` table. The unique incident and recipient constraint prevents duplicate delivery records.
+- The delivery workflow tracks `pending`, `sending`, `sent`, and `failed` states. It uses a maximum of three attempts, a five-minute retry interval, and a ten-minute stale-send threshold.
+- Emails contain the incident title, affected node, alert source, incident summary, and recommended diagnostic checks.
+- When Brevo accepts an email submission, the provider message identifier is recorded and the delivery is marked as sent. This confirms provider acceptance, not guaranteed inbox delivery.
+- **P2 (Warning)** and **P3 (Informational)** incidents remain visible in the dashboard and do not trigger email notifications through the current P1-only notification workflow.
+  
 ## Data storage and retention
 
 SQLite stores selected application data, including telemetry history, incidents, model observations and registry metadata, experiments, settings, AI conversations, reports, authentication records, and operational audit entries.
