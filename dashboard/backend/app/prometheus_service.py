@@ -319,7 +319,7 @@ def query_prometheus_range_history(
     inst_comma = f'{inst_selector},' if inst_selector else ""
 
     range_queries = {
-        "cpu": f'100 - (avg({inst_selector and "rate(node_cpu_seconds_total{" + inst_comma + "mode=\"idle\"}[1m])"}) * 100)',
+        "cpu": f'100 - (avg(rate(node_cpu_seconds_total{{{inst_comma}mode="idle"}}[1m])) * 100)',
         "iowait": f'avg(rate(node_cpu_seconds_total{{{inst_comma}mode="iowait"}}[1m])) * 100',
         "memory": f'avg((1 - (node_memory_MemAvailable_bytes{{{inst_selector}}} / clamp_min(node_memory_MemTotal_bytes{{{inst_selector}}}, 1))) * 100)',
         "swap": f'avg((1 - (node_memory_SwapFree_bytes{{{inst_selector}}} / clamp_min(node_memory_SwapTotal_bytes{{{inst_selector}}}, 1))) * 100)',
