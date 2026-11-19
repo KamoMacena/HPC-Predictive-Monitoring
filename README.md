@@ -60,8 +60,8 @@ The project develops two capabilities:
 
 | Capability | Goal | How we approached it |
 |---|---|---|
-| **A — Anomaly detection** | Flag abnormal node behaviour in real time without needing labelled failures | Isolation Forest trained on clean, normal telemetry, with node-specific alert thresholds |
-| **B — Failure early warning** | Warn administrators at least **60 minutes** before a node fails | LSTM forecaster of next-step telemetry, persistence rules and lead-time evaluation against recorded failures |
+| **A - Anomaly detection** | Flag abnormal node behaviour in real time without needing labelled failures | Isolation Forest trained on clean, normal telemetry, with node-specific alert thresholds |
+| **B - Failure early warning** | Warn administrators at least **60 minutes** before a node fails | LSTM forecaster of next-step telemetry, persistence rules and lead-time evaluation against recorded failures |
 
 **What we built and delivered**
 
