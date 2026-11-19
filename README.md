@@ -149,7 +149,7 @@ Full details are in [System Information/HPC_Data_Collection_Methodology_v1.md](S
 
 ---
 
-## 5. Results — real cluster
+## 5. Results - real cluster
 
 ### 5.1 Pipeline
 
@@ -194,7 +194,7 @@ Full study: [reports/Findings/HPC_Real_Cluster_Findings_Report_v2_embedded.md](r
 
 ---
 
-## 6. Results — SCC synthetic dataset
+## 6. Results - SCC synthetic dataset
 
 The synthetic dataset has complete ground truth: every fault has a recorded start, failure time and recovery. This allows exact measurement of detection, false alarms and warning time. Models were trained on **July**, thresholds were set on **August**, and everything was evaluated once on **September**.
 
@@ -261,7 +261,8 @@ Scripts are in [`Fault Injections/scripts/`](Fault%20Injections/scripts/). The f
 
 The dashboard brings telemetry, model outputs, incidents and Slurm context together in one place for cluster administrators.
 
-**Live deployment:** <https://spu-a-hpc-dashboard.duckdns.org/>. Access is restricted to invited, authorised users.
+**Live deployment:** <https://spu-a-hpc-dashboard.duckdns.org/>. 
+Access is restricted to invited, authorised users.
 
 ### Overview
 
