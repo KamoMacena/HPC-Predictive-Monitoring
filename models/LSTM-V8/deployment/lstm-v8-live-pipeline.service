@@ -1,0 +1,19 @@
+[Unit]
+Description=Prometheus to LSTM V8 live telemetry pipeline
+Wants=network-online.target
+After=network-online.target prometheus.service lstm-v8-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/lstm-v8-api
+EnvironmentFile=/etc/lstm-v8-live-pipeline.env
+ExecStart=/home/ubuntu/v7-v8-env/bin/python /home/ubuntu/lstm-v8-api/live_prometheus_pipeline.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
