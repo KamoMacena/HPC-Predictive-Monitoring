@@ -174,7 +174,7 @@ The model also found an **unregistered incident** on its own. After the exporter
 
 ### 5.4 Choosing the algorithm
 
-Six unsupervised algorithms were trained on the same features. The Isolation Forest was the most stable when the data shifted between validation and test: it flagged **6.7 %** of test minutes, while the alternatives flagged about **25 %**.
+Six unsupervised algorithms were trained on the same features. The Isolation Forest was the most stable when the data shifted between validation and test: it flagged **6.7 %** of test minutes, while the alternatives flagged about **25 %** and above.
 
 ![Alert-rate stability of six unsupervised detectors](readme/real_algorithm_benchmark.png)
 
