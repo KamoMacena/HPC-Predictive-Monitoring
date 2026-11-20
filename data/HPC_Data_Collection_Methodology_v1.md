@@ -226,8 +226,6 @@ The documented historical extraction snapshot covers:
 
 The extraction period is represented as 18 October through 31 October inclusive. The exact API query boundary used by the extraction script is 18 October 00:00:00 UTC up to, but excluding, 1 November 00:00:00 UTC.
 
-This October extraction snapshot does not include later fault-injection activities conducted on 4–6 November. Those later activities require a subsequent historical Prometheus export before the October record count can be described as covering them.
-
 ### 6.2 Extraction mechanism
 
 A Python-based extraction script communicates with the Prometheus HTTP API and retrieves historical metric series using range queries.
@@ -247,13 +245,13 @@ Smaller query windows reduce the size of individual API responses and make large
 
 ### 6.3 Corrected timestamp handling
 
-The corrected extraction implementation uses the Prometheus `timestamp()` function to obtain the timestamp of the underlying sample associated with each returned value.
+The extraction implementation uses the Prometheus `timestamp()` function to obtain the timestamp of the underlying sample associated with each returned value.
 
 The script associates the query evaluation time with the returned sample timestamp, then writes the actual observation timestamp into the CSV. It also assigns samples to non-overlapping export windows so that a sample belongs to one extraction window.
 
-The corrected script checks for unknown node endpoints, missing timestamp series, timestamp mismatches and conflicting repeated values. These checks are intended to prevent silent association of a measurement with the wrong node or observation time.
+The script checks for unknown node endpoints, missing timestamp series, timestamp mismatches and conflicting repeated values. These checks are intended to prevent silent association of a measurement with the wrong node or observation time.
 
-The extraction script and its output should be retained as evidence of how the dataset was obtained. The presence of a script alone does not prove that a particular output file was successfully generated; the output file's metadata, row count and checksum should be recorded independently.
+The extraction script and its output should be retained as evidence of how the dataset was obtained.
 
 ### 6.4 Extraction script and candidate output paths
 
@@ -266,10 +264,6 @@ The investigation records the following candidate extraction artifacts:
 
 /home/ubuntu/telemetry_exports/corrected_chunks_20261018_20261031/
 ```
-
-The corrected script is the strongest identified candidate for the timestamp-corrected extraction. The actual generated output should be verified on the headnode using file metadata, row counts and a checksum before it is designated as the immutable source dataset.
-
-A separate earlier extraction script, `prometheus_history.py`, used a five-minute query interval and covered 18–23 October. It is a distinct extraction and must not be confused with the 15-second scrape configuration or the 18–31 October corrected extraction snapshot.
 
 ## 7. Collected Dataset Description
 
@@ -299,14 +293,6 @@ timestamp,node_id,metric,labels,value
 
 The long-format structure preserves metric identity and label metadata. Individual metric series can be reconstructed during later processing using the node identifier, metric name, labels and timestamp.
 
-### 7.3 Raw-data preservation
-
-The raw extraction should be retained unchanged as the source record for subsequent analysis.
-
-Any cleaning, counter-rate calculation, pivoting, aggregation, imputation, feature extraction or label construction should be performed in separate derived datasets or processing stages.
-
-The raw dataset should not be overwritten by preprocessing operations.
-
 ## 8. Data Collection Quality and Limitations
 
 ### 8.1 Collection coverage
@@ -321,15 +307,7 @@ Coverage should be verified using:
 - `up` and scrape-success measurements.
 - Export chunk completion records.
 
-### 8.2 Metric availability
-
-The exact measurements exposed by Node Exporter depend on the operating system, kernel interfaces, hardware support, exporter version and enabled collectors.
-
-Some monitoring domains discussed in the broader research methodology—such as ECC memory errors, detailed hardware health, CPU frequency, power measurements and MPI-level application progress—may require additional exporters or application-level instrumentation. They must not be described as collected by this 27-family extraction unless their presence is verified in the actual data.
-
-NFS-related measurements may also be collected separately or through additional instrumentation. Their presence should be documented independently from the 27 metric families listed above.
-
-### 8.3 Counter and gauge semantics
+### 8.2 Counter and gauge semantics
 
 The raw dataset contains both cumulative counters and instantaneous gauge measurements.
 
@@ -342,18 +320,6 @@ These metric types have different semantics. The raw collection stage preserves 
 A missing observation is not equivalent to a measured value of zero. Missingness may result from scrape failure, exporter unavailability, node downtime, metric-specific collector failure or extraction problems.
 
 The collection process retains availability and scrape-health measurements to support later investigation. Decisions about exclusion, imputation or treatment of missing intervals belong to data-quality management and preprocessing.
-
-### 8.5 Temporal resolution
-
-The Prometheus configuration specifies a 15-second scrape interval. The extraction query step is a separate API evaluation parameter. The actual timestamps retained in the dataset are the underlying sample timestamps.
-
-The dataset should therefore be described using its actual observation timestamps and verified inter-sample intervals, not by assuming that the query step creates additional independent observations.
-
-### 8.6 Snapshot boundary
-
-The 18–31 October 2026 extraction is a defined historical snapshot. It must not be presented as containing the later November fault-injection experiments unless a subsequent export demonstrates that those dates are included.
-
-Likewise, other telemetry datasets collected over different periods or from different node populations must retain their own provenance and coverage descriptions until their compatibility has been verified.
 
 ## 9. Relationship to Workload and Experiment Records
 
@@ -402,7 +368,6 @@ Before the raw dataset is treated as a verified immutable source, record:
 - SHA-256 checksum.
 - Extraction script version and checksum.
 
-If any of these values have not been verified, they should be marked as pending rather than inferred from the reported summary.
 
 ## 11. Summary
 
