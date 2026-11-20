@@ -1,0 +1,18 @@
+======================================
+EVENT_ID=INJ-001
+EVENT_TYPE=CPU_STRESS
+NODE=compute003
+START_UTC=2026-11-02T17:33:59+00:00
+ALLOCATED_CPUS=2
+======================================
+srun: cluster configuration lacks support for cpu binding
+stress-ng: info:  [107071] setting to a 360 second (6 mins, 0.00 secs) run per stressor
+stress-ng: info:  [107071] dispatching hogs: 2 cpu
+stress-ng: info:  [107071] successful run completed in 360.00s (6 mins, 0.00 secs)
+stress-ng: info:  [107071] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: info:  [107071]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: info:  [107071] cpu              786019    360.00    719.94      0.00      2183.38        1091.78
+======================================
+END_UTC=2026-11-02T17:39:59+00:00
+EXIT_CODE=0
+======================================
