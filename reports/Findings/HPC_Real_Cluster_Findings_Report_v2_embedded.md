@@ -121,7 +121,7 @@ Following methodological guidance for time-series anomaly detection, the study r
 
 | Node | Role | vCPUs | Memory | Platform |
 |---|---|---|---|---|
-| headnode | Slurm controller, NFS server, monitoring | 4 | — | KVM VM, Ubuntu 22.04.5 LTS |
+| headnode | Slurm controller, NFS server, monitoring | 4 | 7.8 | KVM VM, Ubuntu 22.04.5 LTS |
 | compute001–003 | Slurm compute nodes | 8 (AMD EPYC-Rome) | 15.64 GiB | KVM VM, Ubuntu 22.04.5 LTS, 150 GB root disk |
 
 The head node performs several control-plane and shared-service functions: it hosts the Slurm controller, provides NFS services and participates in monitoring. The compute nodes execute scheduled workloads and mount the head node's /home/ubuntu and /shared exports over NFSv4. This role asymmetry matters when interpreting host-level telemetry. The head node may exhibit persistent CPU, process, filesystem and network activity even when no compute workload is running, whereas compute-node activity is more strongly affected by Slurm allocations and application execution. Prometheus node_exporter scraped every node at a nominal 15-second interval. The platform is virtualised on KVM; the measurements therefore describe guest-visible operating conditions and do not provide direct access to all physical-host or hardware-sensor states.
