@@ -782,7 +782,7 @@ This study designed, implemented and evaluated a machine-learning monitoring sys
 
 ### 9.1 Purpose and relationship to the October study
 
-The October experiment establishes a baseline for real-cluster anomaly detection and telemetry forecasting. The supervisor's review identifies a further requirement: demonstrate that alerts provide useful operational warning, remain quiet during healthy but demanding workloads, generalise to controlled faults not used during model development, and can be acted on through the dashboard.
+The October experiment establishes a baseline for real-cluster anomaly detection and telemetry forecasting. 
 
 This section separates completed October findings from the additional validation required. The November fault-injection campaign is treated as a later experimental campaign. Its records must not be merged into the October results as though they had already been evaluated by the October models.
 
@@ -872,91 +872,4 @@ Each November event should be represented with at least these fields:
 | `telemetry_evidence` | Dataset partition, query and time interval |
 | `evidence_status` | Confirmed, partially verified, report-described or unresolved |
 | `model_split` | Training, validation, development or untouched test |
-
-Keep intervention time, observed impact time and recovery time separate. Where an exact impact boundary cannot be established, retain an uncertainty interval rather than inventing a timestamp.
-
-#### 9.4.2 Held-out evaluation protocol
-
-The October V6/V7 models and thresholds were developed using the October dataset. The November campaign should be used as a later evaluation period only after the October model bundle, feature transformations, imputation values and thresholds have been frozen.
-
-The evaluation must:
-
-1. preserve the October-trained model and thresholds without refitting on November labels;
-2. apply the frozen preprocessing and feature schema to November telemetry;
-3. verify that the required metrics and features are available and semantically consistent;
-4. align intervention, Slurm, system-log and Prometheus timestamps in UTC;
-5. evaluate each experiment separately and then report aggregate results;
-6. report event-level detection, first-alert latency, false alerts outside injection windows, missed events and recovery behaviour; and
-7. disclose any experiment that overlaps training, threshold selection or model-development decisions.
-
-If a November experiment has already influenced model tuning, it is not an untouched test case. It must be classified as development evidence, and a later experiment or campaign must be reserved for independent testing.
-
-**Current evidence status:** FI-01 to FI-03 have execution records, but the November telemetry has not yet been shown in this report as a frozen-model, held-out evaluation. No November model-detection performance is claimed here.
-
-### 9.5 Static threshold baseline and model contribution
-
-The October comparison includes global and node-calibrated Isolation Forest, five alternative unsupervised methods, and the LSTM residual detector. It does not contain a completed, common-metric comparison against a simple static resource-threshold baseline.
-
-A transparent threshold baseline should be implemented using metrics that are actually available and sufficiently reliable in the real-cluster dataset. Candidate rules may include CPU utilisation, memory utilisation, load per core, disk I/O or combinations of these signals. Threshold values must be selected using training/validation data or justified operational limits, then frozen before the held-out test.
-
-A fair comparison should use the same timestamps, nodes, labels, persistence policy and notification grouping for all methods. Report:
-
-- precision, recall, F1 and balanced accuracy;
-- event/run-level detection and first-alert latency;
-- false alert episodes per node-hour and cluster-day;
-- alert minutes during verified healthy workloads;
-- missed events and missed workload degradation; and
-- computational cost and operational interpretability.
-
-The three approaches have different intended roles:
-
-- **Static thresholds** provide a transparent, deterministic baseline for known resource limits. They are easy to explain but may be insensitive to node roles, temporal context and combinations of moderate changes.
-- **Isolation Forest** scores unusual combinations of engineered features relative to the learned reference distribution. V7 adds node-specific decision thresholds to account for role differences.
-- **LSTM residual detection** identifies deviations between observed telemetry and a learned temporal forecast. Its strong October workload-label results do not transfer automatically to registered service-event or failure prediction.
-
-The October LSTM results and Isolation Forest results are not a complete apples-to-apples comparison for every target. The LSTM ROC-AUC is unavailable because continuous residual scores were not retained in the saved output. The static threshold baseline is also absent from the October result tables.
-
-**Current evidence status:** the model contributions can be described from the October results, but a three-way static-threshold/Isolation-Forest/LSTM comparison has not yet been completed.
-
-### 9.6 Dashboard operational validation
-
-The research report describes the Prometheus-based telemetry and model pipeline. It does not, by itself, verify that every operational dashboard feature requested by the supervisor has been implemented and tested. The dashboard should be evaluated as an operator-facing system, separately from offline model metrics.
-
-The minimum alert record should display:
-
-- affected node and, where relevant, Slurm job/application;
-- first detection timestamp and most recent update;
-- alert severity and current state;
-- model/rule that generated the alert;
-- concise reason, including the contributing metrics and observed values;
-- whether the condition is new, ongoing, recovered or suppressed by cooldown;
-- relevant telemetry freshness and collector health; and
-- a suggested first investigation step.
-
-For external notification, implement and test one channel initially. Group related alerts by node, incident or job context and apply a documented cooldown. Record both the underlying alert episodes and the notifications actually sent so that notification volume can be evaluated independently of raw model flags.
-
-Authentication and access control should be tested for authorised and unauthorised users. Missing, delayed or stale telemetry must be shown as a monitoring-health condition rather than silently interpreted as normal behaviour. A node with missing data must not be displayed as healthy merely because no anomaly score was generated.
-
-A dashboard test matrix should record each feature, test case, expected behaviour, observed result, evidence reference and implementation status. Screenshots alone are insufficient for notification delivery or access-control claims; retain delivery logs and access-test results where applicable.
-
-**Current evidence status:** the report does not contain sufficient implementation/test evidence to claim that notification, cooldown, authentication and stale-telemetry requirements are complete. These items remain to be demonstrated from the running dashboard.
-
-### 9.7 Hardware-sensor availability and measurement limitations
-
-The cluster nodes are KVM virtual machines. The October dataset contains guest-visible operating-system and resource telemetry, but the KVM guests do not expose all physical-host hardware sensors. In particular, unavailable temperature and other hardware-specific measurements cannot be used as model inputs or as independent evidence of thermal or physical-component degradation.
-
-The study should therefore limit its empirical claims to conditions observable through the collected telemetry and corroborating logs, such as CPU scheduling activity, memory pressure, filesystem usage, network counters, process state, scrape health and Slurm/application outcomes. It must not claim to detect physical temperature excursions, DIMM faults, SMART-device failures or other hardware conditions that were not measured.
-
-For each unavailable sensor, document the metric name, whether it is absent at the guest or exporter layer, whether an alternative measurement exists, and the consequence for the fault classes that can be evaluated.
-
-### 9.8 Consolidated status against supervisor feedback
-
-| Supervisor request | Evidence in the current study | Status |
-|---|---|---|
-| Separate synthetic and real-cluster results; show real warning lead time | October report identifies the real-cluster dataset and gives event-relative first-alert times, but no validated multi-hour warning example | Partially addressed; early-warning claim not demonstrated |
-| Reduce false alarms during healthy workloads and report administrator alerts/day | 29 workload runs and persistence-based alert-episode rates are reported; healthy-vs-unhealthy classification and cluster-day notification count are not | Further evaluation required |
-| Include November fault experiments and test on fresh experiments | FI-01 to FI-03 have supplemental execution records; telemetry impact, recovery and frozen-model test results are not reported | Execution documented; model evaluation pending |
-| Compare LSTM, Isolation Forest and static thresholds | October IF/LSTM comparison exists; simple static-threshold result table is absent | Partially addressed |
-| Complete dashboard alert, notification, authentication and telemetry-freshness workflow | Not established by the findings report | Dashboard evidence required |
-| Document unavailable temperature/hardware sensors | KVM guest sensor limitation is stated | Addressed at a high level; sensor inventory should be explicit |
 
