@@ -1,93 +1,468 @@
 # Deployment Guide
 
-This guide covers a restricted Linux deployment on an HPC head node or a host with controlled network access to the cluster. The included `deploy-headnode.sh` script builds the frontend, installs backend dependencies, and registers a systemd service. It is a deployment baseline; it does not configure HTTPS, a reverse proxy, firewall rules, backups, or production secrets.
+This guide documents the deployment of the **Sol Plaatje University HPC Predictive Monitoring Dashboard** on the Dev Cloud HPC cluster's headnode.
 
-## 1. Deployment layout
+Unlike a conventional cloud-hosted application, the dashboard was deployed directly within the HPC environment. This allowed the application to communicate with the cluster's Prometheus monitoring service, Slurm scheduler, compute nodes and supporting infrastructure.
 
-- The FastAPI application listens on port `8000`.
-- The production frontend is built into `frontend/dist` and served by FastAPI from the same origin when that directory exists.
-- SQLite data is stored in `backend/hpc_aiops.db`.
-- The backend loads `backend/.env` at startup. The systemd service created by the script uses `backend` as its working directory.
-- Prometheus, Slurm/SSH, optional model APIs, and optional AI or email providers must be reachable and configured separately.
+The deployment uses **FastAPI, Uvicorn, Nginx, DuckDNS, systemd and sslh** to provide application hosting, HTTPS access, service management and integration with the cluster's existing SSH access.
 
-For this reason, deploy on the HPC head node or a suitably controlled host. A general static frontend host cannot provide the backend's cluster integrations or SQLite persistence by itself.
+## 1. Deployment Architecture
 
-## 2. Host prerequisites
+The dashboard is hosted on the HPC headnode rather than an external static website hosting platform.
 
-Install and configure these on the deployment host before running the script:
+### Hosting environment
 
-- A supported Linux distribution with Python 3 and `venv` support.
-- Node.js and npm.
-- Git and access to this repository.
-- Network access to the intended Prometheus service and any configured integrations.
-- A dedicated, non-root service account with read access to the application and write access to `backend/` for the SQLite database.
-- A TLS reverse proxy and firewall policy appropriate to the institution's network.
+- **Deployment host:** HPC cluster headnode.
+- **Operating system:** Ubuntu 22.04.5 LTS.
+- **Deployment user:** `ubuntu`.
+- **Project directory:** `/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/dashboard`.
+- **Application backend:** FastAPI with Uvicorn.
+- **Frontend:** React 18 and Vite production build.
+- **Application database:** SQLite.
+- **Process management:** systemd.
+- **Web server and reverse proxy:** Nginx.
+- **Domain and DNS:** DuckDNS.
+- **Connection multiplexing:** sslh.
+- **Email delivery integration:** Brevo.
 
-The deployment script uses `npm install`, installs Python requirements, and creates `/etc/systemd/system/spu-hpc-aiops.service` with `sudo`. Review the script and its service user before running it on a production host.
+### Application architecture
 
-## 3. Configure secrets and integrations
+The deployed application follows this request flow:
 
-Create `backend/.env` from `backend/.env.example`. Keep it out of Git and restrict its file permissions to the service account and administrators. Configure at least:
+```text
+                  Dashboard Users
+                         |
+                         |
+             https://spu-a-hpc-dashboard.duckdns.org
+                         |
+                         |
+                  Public HTTPS :443
+                         |
+                         |
+                       sslh
+               (Connection Multiplexing)
+                         |
+                         |
+                  Nginx HTTPS :8443
+                  (Reverse Proxy)
+                         |
+                         |
+                 FastAPI / Uvicorn
+                    127.0.0.1:8000
+                         |
+              +----------+----------+
+              |                     |
+              |                     |
+        React Frontend         Backend API
+        frontend/dist          FastAPI Routes
+              |                     |
+              +----------+----------+
+                         |
+             +-----------+-----------+
+             |           |           |
+         Prometheus    Slurm/SSH   SQLite
+             |
+        HPC Cluster
+             |
+       +-----+------+------+
+       |            |      |
+    Headnode    Compute  Compute
+                001      002
+                           |
+                       Compute
+                         003
+```
+
+The frontend is built into `dashboard/frontend/dist`. FastAPI serves the compiled frontend and handles the API requests from the same application origin. Nginx provides the HTTPS reverse-proxy layer and forwards application traffic to FastAPI.
+
+The dashboard is therefore hosted within the cluster environment, allowing it to access the infrastructure services required for monitoring and predictive analysis.
+
+## 2. Hosting and Supporting Services
+
+The deployment uses the following services:
+
+| Service | Purpose |
+|---|---|
+| Ubuntu headnode | Hosts the dashboard application and its backend services |
+| FastAPI | Provides the backend API and serves the built frontend |
+| Uvicorn | Runs the FastAPI application |
+| systemd | Manages the backend service and automatically restarts it when required |
+| Nginx | Handles HTTPS requests and reverse-proxies traffic to FastAPI |
+| DuckDNS | Provides the dashboard's domain name |
+| sslh | Multiplexes incoming SSH and HTTPS connections on the public connection endpoint |
+| SQLite | Stores application data, accounts and other persistent application information |
+| Brevo | Provides email delivery for configured application notifications |
+
+### Domain and external access
+
+The dashboard uses the following DuckDNS hostname:
+
+`https://spu-a-hpc-dashboard.duckdns.org`
+
+DuckDNS provides the domain name used to access the dashboard without requiring users to remember the headnode's IP address.
+
+The deployment also uses sslh to support SSH and HTTPS traffic through the shared public connection endpoint. This allows the dashboard's HTTPS traffic to be routed to Nginx while preserving SSH access to the headnode.
+
+Nginx listens on the local HTTPS endpoint at `127.0.0.1:8443` and forwards application requests to the FastAPI backend at `127.0.0.1:8000`.
+
+The Nginx configuration also supports the dashboard's live WebSocket endpoint at `/ws/live`.
+
+## 3. Deployment Layout
+
+The deployed project is located at:
+
+```bash
+/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/dashboard
+```
+
+The application contains the following important directories:
+
+```text
+dashboard/
+|
++-- backend/
+|   +-- app/
+|   +-- .venv/
+|   +-- .env
+|   +-- hpc_aiops.db
+|
++-- frontend/
+|   +-- src/
+|   +-- dist/
+|
++-- docs/
+```
+
+The backend runs inside its own Python virtual environment, keeping application dependencies separate from the system Python installation.
+
+The production frontend is compiled into `frontend/dist`. FastAPI serves these built assets and provides the frontend's SPA fallback.
+
+The SQLite database is stored in the backend directory:
+
+```text
+backend/hpc_aiops.db
+```
+
+Application environment variables and integration credentials are configured through:
+
+```text
+backend/.env
+```
+
+This file is not committed to the public GitHub repository.
+
+## 4. Backend Service Configuration
+
+The FastAPI backend is managed by systemd through the following service:
+
+```text
+spu-hpc-aiops.service
+```
+
+The service runs under the `ubuntu` account and uses the backend directory as its working directory.
+
+The Uvicorn application is configured to listen locally:
+
+```bash
+.venv/bin/python -m uvicorn app.main:app \
+    --host 127.0.0.1 \
+    --port 8000 \
+    --workers 1
+```
+
+Binding to `127.0.0.1` means the backend is not directly exposed through its application port. Nginx communicates with it locally and handles incoming dashboard traffic.
+
+The systemd service is enabled to start automatically and is configured to restart if the application process fails.
+
+Useful service-management commands:
+
+```bash
+sudo systemctl status spu-hpc-aiops.service --no-pager
+```
+
+View recent application logs:
+
+```bash
+sudo journalctl -u spu-hpc-aiops.service -n 100 --no-pager
+```
+
+Follow application logs:
+
+```bash
+sudo journalctl -u spu-hpc-aiops.service -f
+```
+
+Restart the backend:
+
+```bash
+sudo systemctl restart spu-hpc-aiops.service
+```
+
+## 5. Nginx Reverse Proxy Configuration
+
+Nginx is used as the web server and reverse proxy in front of the FastAPI application.
+
+The dashboard's Nginx configuration is located at:
+
+```text
+/etc/nginx/sites-available/hpc-dashboard
+```
+
+The enabled site is available through:
+
+```text
+/etc/nginx/sites-enabled/hpc-dashboard
+```
+
+The Nginx configuration provides:
+
+- HTTPS handling for dashboard requests.
+- Reverse proxying to the FastAPI application.
+- Forwarding of normal HTTP requests.
+- WebSocket support for `/ws/live`.
+- Communication between the public dashboard endpoint and the locally running backend.
+
+The deployed Nginx HTTPS listener uses:
+
+```nginx
+listen 127.0.0.1:8443 ssl;
+server_name spu-a-hpc-dashboard.duckdns.org;
+```
+
+The application requests are forwarded to:
+
+```text
+http://127.0.0.1:8000
+```
+
+The Nginx configuration also references the TLS certificate and private key used for HTTPS.
+
+Before applying changes, validate the configuration:
+
+```bash
+sudo nginx -t
+```
+
+Reload Nginx after successful validation:
+
+```bash
+sudo systemctl reload nginx
+```
+
+Check the Nginx service:
+
+```bash
+sudo systemctl status nginx --no-pager
+```
+
+## 6. DuckDNS and sslh Configuration
+
+### DuckDNS
+
+DuckDNS provides the hostname:
+
+```text
+spu-a-hpc-dashboard.duckdns.org
+```
+
+This hostname is used by the dashboard's HTTPS endpoint and its application configuration.
+
+The backend environment configuration should use the dashboard's HTTPS address as its frontend base URL:
+
+```dotenv
+FRONTEND_BASE_URL=https://spu-a-hpc-dashboard.duckdns.org
+```
+
+### sslh
+
+The deployment uses sslh to multiplex incoming connections, allowing SSH and HTTPS traffic to share the public connection endpoint.
+
+The service identifies the incoming connection type and directs it to the appropriate local service.
+
+For the dashboard, HTTPS traffic is forwarded to the Nginx HTTPS listener. SSH traffic continues to the SSH service.
+
+This arrangement is particularly useful in the cluster environment, where SSH access is also required for administration and remote management.
+
+## 7. Environment Variables and Integrations
+
+The backend loads its configuration from:
+
+```text
+backend/.env
+```
+
+The environment file contains application configuration and the credentials required by enabled integrations.
+
+Important configuration examples include:
 
 ```dotenv
 AUTH_SECRET_KEY=<long-random-secret>
 AUTH_COOKIE_SECURE=true
-FRONTEND_BASE_URL=https://<dashboard-hostname>
+FRONTEND_BASE_URL=https://spu-a-hpc-dashboard.duckdns.org
 PROMETHEUS_URL=http://<reachable-prometheus-host>:9090
 ```
 
-Generate a high-entropy authentication secret on the host, for example with Python's `secrets.token_urlsafe(48)`, and place the result in the environment file without committing it. Set only the integration credentials and SSH settings required by the deployment. Confirm SSH uses a dedicated restricted key and the expected host keys.
+The Prometheus URL must point to the Prometheus service reachable from the headnode. It should not be assumed to be `localhost` unless Prometheus is actually running on the same host.
 
-The script writes `PROMETHEUS_URL=http://localhost:9090` into the systemd unit. `backend/.env` is loaded by the application and takes precedence only when the corresponding variable is not already set by the process environment. If Prometheus is not local, edit the service configuration or the script so its hard-coded value matches the intended endpoint.
+Other optional integration settings include:
 
-Create the initial administrator using the repository's bootstrap utility after dependencies and environment configuration are in place:
+- SSH connection details for cluster access.
+- Slurm integration configuration.
+- Machine-learning model service settings.
+- Gemini API configuration, where enabled.
+- Brevo email-delivery configuration.
+
+The Brevo integration is used for configured email communication and notifications. It is not responsible for hosting the dashboard itself.
+
+Protect the environment file:
+
+```bash
+chmod 600 backend/.env
+```
+
+Never commit application secrets, private SSH keys, email credentials or authentication secrets to GitHub.
+
+## 8. Initial Administrator and Authentication
+
+The application supports authenticated access and role-based authorization.
+
+The initial administrator account is created using the backend bootstrap utility:
 
 ```bash
 cd backend
 ./.venv/bin/python bootstrap_admin.py
 ```
 
-Run the command interactively on the host and follow its prompts. Do not put administrator passwords in shell history, source files, or Git.
+The administrator can then access the dashboard's user-management functionality according to the configured permissions.
 
-## 4. Build and install the service
+Authentication and account-management functionality includes:
 
-From the repository root, run the reviewed deployment script as an administrator with `sudo` available:
+- User authentication.
+- Email verification.
+- Session management.
+- Role-based access control.
+- Administrator-managed user access.
+- Audit-related account and administrative records.
 
-```bash
-./deploy-headnode.sh
-```
+Administrator credentials must be created and managed securely. Passwords and verification credentials should not be placed in source code or GitHub.
 
-The script binds Uvicorn to `0.0.0.0:8000`. Treat port 8000 as an internal application port: restrict it at the host/network firewall and expose the dashboard through a TLS reverse proxy. Configure the proxy to forward normal HTTP requests and WebSocket upgrades, including `/ws/live`, to the local application. Serve the frontend and API from one HTTPS origin where possible; this avoids having to add a production browser origin to the backend's current CORS allowlist.
+## 9. Production Deployment Verification
 
-The script's systemd unit runs as the invoking user (or `SUDO_USER`). Confirm that this is the intended non-root service account and that it owns or can write the database and any generated application files. Review the unit's filesystem, privilege, and restart settings against local operational policy before enabling it.
+After deployment, the following checks should be performed.
 
-Useful service commands:
+### Backend verification
 
 ```bash
 sudo systemctl status spu-hpc-aiops.service --no-pager
-sudo journalctl -u spu-hpc-aiops.service -n 100 --no-pager
-sudo systemctl restart spu-hpc-aiops.service
 ```
 
-The unauthenticated health endpoint is `https://<dashboard-hostname>/api/health`. It only reports API process health; it does not prove Prometheus, SSH, Slurm, or model services are available.
+Check the API health endpoint locally:
 
-## 5. Production checks
+```bash
+curl http://127.0.0.1:8000/api/health
+```
 
-Before inviting users:
+### Nginx verification
 
-1. Verify HTTPS and WebSocket connections through the reverse proxy.
-2. Confirm the secure session cookie is set and authentication, logout, and role permissions work.
-3. Confirm the initial administrator can sign in and create the intended user accounts.
-4. Verify live Prometheus telemetry and each required SSH, Slurm, diagnostics, email, and model integration from the service account.
-5. Confirm simulation or replay data is not being presented as live cluster data.
-6. Confirm the API port is not reachable from untrusted networks and administrative features are limited to authorized users.
-7. Establish SQLite backup retention and access controls. Test restoring a backup while the service is stopped, and include the database and required model/configuration artefacts in the recovery plan.
-8. Set up log review, disk-space monitoring, dependency update procedures, and an owner for service incidents.
+```bash
+sudo nginx -t
+sudo systemctl status nginx --no-pager
+```
 
-The application currently stores SQLite data in the repository's `backend/` directory. Protect that directory accordingly, and include it in backup and restore procedures. For a multi-instance deployment or substantial concurrent writes, reassess SQLite and the single-process background polling architecture before scaling out.
+### HTTPS verification
 
-## 6. Updating a deployment
+Verify that the dashboard can be accessed through:
 
-Use a reviewed commit or release as the deployment source. Back up the SQLite database, update the checkout, rebuild/install dependencies with the deployment procedure, and restart the systemd service. Check the service journal, health endpoint, authentication, and live integrations after each update. Keep a tested rollback point and a matching database backup.
+```text
+https://spu-a-hpc-dashboard.duckdns.org
+```
 
-Do not deploy an unreviewed working tree or copy `.env`, database files, private SSH keys, or model credentials into a public repository.
+Check that HTTPS requests are successfully forwarded through sslh and Nginx to the FastAPI application.
+
+### Application verification
+
+The following functionality should be checked after deployment:
+
+1. Dashboard frontend loads correctly.
+2. User authentication and session management work.
+3. Role-based access restrictions are enforced.
+4. Live cluster telemetry is retrieved from Prometheus.
+5. Cluster nodes and their monitoring information are displayed correctly.
+6. Slurm and SSH integrations work where configured.
+7. Machine-learning prediction services are reachable.
+8. Live dashboard updates and WebSocket connections function correctly.
+9. Email delivery works for the configured Brevo integration.
+10. Application logs and incident information are accessible to authorized users.
+
+The API health endpoint only verifies that the backend process responds. It does not independently prove that every external integration or cluster service is operational.
+
+## 10. Monitoring, Maintenance and Data Protection
+
+The dashboard is hosted on infrastructure shared with the HPC cluster. Its operation therefore depends on the availability of the headnode and the supporting services.
+
+Important maintenance considerations include:
+
+- Monitor the systemd backend service.
+- Monitor Nginx and sslh availability.
+- Review application logs for errors.
+- Ensure sufficient headnode disk space.
+- Maintain access controls for the application directory.
+- Protect the SQLite database and environment configuration.
+- Back up the application database and required model/configuration artefacts.
+- Test database restoration procedures.
+- Review dependencies and security updates.
+- Verify Prometheus and cluster connectivity after infrastructure changes.
+
+The application currently uses SQLite for persistent application data. Any future move to multiple application instances or substantially higher concurrent write activity should include a review of the database and background polling architecture.
+
+## 11. Updating the Deployment
+
+Updates should be performed using a reviewed version of the project repository.
+
+A typical update process involves:
+
+1. Back up the application database.
+2. Obtain the reviewed project changes.
+3. Update the application dependencies where necessary.
+4. Rebuild the React frontend.
+5. Apply any required backend configuration or database changes.
+6. Restart the systemd backend service.
+7. Validate Nginx and sslh availability.
+8. Test dashboard authentication and live cluster integrations.
+
+After an update, check the backend logs:
+
+```bash
+sudo journalctl -u spu-hpc-aiops.service -n 100 --no-pager
+```
+
+Verify that the dashboard is still accessible through its HTTPS hostname and that the live monitoring integrations are working.
+
+Keep a known-good deployment version and a matching database backup to support recovery if an update introduces problems.
+
+## 12. Deployment Limitations and Considerations
+
+The deployed architecture provides a working cluster-hosted dashboard, but it should not automatically be considered a fully hardened, institution-wide production service.
+
+The deployment depends on:
+
+- The availability of the HPC headnode.
+- The availability of the cluster monitoring services.
+- Network access to the required infrastructure endpoints.
+- Correct DNS and HTTPS configuration.
+- The continued operation of systemd, Nginx and sslh.
+- Proper management of authentication secrets and application data.
+
+The dashboard also depends on the hardware telemetry actually exposed by the cluster. For example, where Linux hardware-monitoring interfaces are unavailable, CPU temperature, fan speed, power consumption and energy measurements cannot be collected directly.
+
+Simulation and dataset-replay functionality must remain distinguishable from live cluster monitoring. Simulated or replayed results should not be presented as evidence of live infrastructure conditions.
+
+Future deployment improvements may include formal institutional DNS, institution-managed TLS certificates, centralized backup procedures, security reviews and a documented operational support arrangement.
+
+---
+
+**Deployment summary**
+
+The Predictive HPC Cluster Monitoring Dashboard was deployed directly on the Sol Plaatje University HPC cluster headnode using Ubuntu Linux. The React frontend was built for production and served by FastAPI, while Uvicorn ran the backend as a systemd-managed service. Nginx provided the reverse-proxy and HTTPS layer, DuckDNS supplied the dashboard hostname, and sslh supported shared SSH and HTTPS connectivity. SQLite provided application data persistence, while Brevo supported configured email delivery.
+
+This deployment allowed the dashboard to operate within the HPC environment and communicate with the cluster's monitoring and management services rather than relying on an external static website hosting platform.
