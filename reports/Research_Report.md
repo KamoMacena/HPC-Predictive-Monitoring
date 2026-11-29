@@ -4,7 +4,13 @@
 
 Team Sol Plaatje A, Sol Plaatje University, Northern Cape
 
-Kamogelo Macena · Lethabo Mafoko · Lehlogonolo Phomane · Mamela Patrick Abbi
+ ·Mamela Patrick Abbi
+ 
+·Kamogelo Macena 
+
+·Lethabo Mafoko 
+
+·Lehlogonolo Phomane ·
 
 Team Mentor: Mr Gift Nemakonde · Research Project Supervisor: Mr Shadley Wentzel (CSIR/CHPC)
 
@@ -25,7 +31,8 @@ November 2026
 - six unsupervised detectors, with Isolation Forest selected;
 - per-node threshold calibration (V7);
 - an LSTM forecaster and residual detector (V8);
-- an ARIMA trend model.
+- an ARIMA trend model;
+- the V14 detector deployed in the dashboard, which combines per-node rarity checks with explicit rules for resource limits, memory surges, pressure stalls, file-descriptor leaks and time-to-exhaustion forecasts, and is the only learned model allowed to open incidents.
 
 The supplied SCC synthetic dataset (12 nodes, three months, 474 labelled events) was used as a controlled benchmark because it records exact failure times.
 
@@ -49,15 +56,22 @@ The anomaly scores separate abnormal operating classes from idle operation (ROC-
 - The LSTM forecaster beat a persistence forecast at a 60-minute horizon by up to 44% (network), 33% (CPU) and 27% (load).
 - ARIMA forecast the hourly cluster anomaly score with 5.1% mean absolute percentage error.
 - On the synthetic dataset, Isolation Forest warned of all 36 gradual failures 1.9–8.3 hours ahead.
-- On the real cluster, all recorded events were abrupt and were detected at onset. Validated 60-minute-ahead failure prediction on real telemetry is therefore **not** claimed. The November fault-injection experiments are registered as a fresh evaluation set for that purpose.
+- On the real cluster, all October events were abrupt and were detected at onset. Validated 60-minute-ahead failure prediction on real telemetry is therefore **not** claimed.
 
-**Contribution.** The study delivers a reproducible telemetry-to-alert pipeline and an operational dashboard. Its evidence supports real-time anomaly detection and selected metric forecasting, and it states plainly what remains to be shown for failure prediction.
+**Findings: held-out validation of the deployed system (29 November 2026).** With every model fingerprinted and locked, a slow memory leak, a file-descriptor leak and a demanding healthy job were run on three nodes:
+
+- V14 warned **35.6 minutes** before the memory leak's out-of-memory kill, forecasting the time to 95% memory within 2 minutes, and **20.5 minutes** before the descriptor-leak crash. Static rules warned 1.6–4.6 minutes before the memory failure and missed the descriptor leak.
+- The dashboard showed the incident 34 minutes before the failure, but e-mail (sent for P1 incidents only) reached the administrator 2 minutes before it.
+- The healthy job raised no incident. Over a benchmark week, however, the administrator received about 14 dashboard incidents and 2.4 e-mailed incidents a day, and 73 of 90 incidents occurred during Slurm jobs.
+- Isolation Forest V7 and the LSTM warning score flagged most *idle* minutes on live data, so neither is used as an alarm.
+
+**Contribution.** The study delivers a reproducible telemetry-to-alert pipeline and an operational dashboard. Its evidence supports real-time anomaly detection, selected metric forecasting, and, for two injected gradual failures, a real-cluster early warning of 20–36 minutes. It states plainly what remains to be shown for general failure prediction.
 
 **Keywords:** high-performance computing; anomaly detection; Isolation Forest; LSTM; forecasting; failure prediction; alert fatigue; Prometheus.
 
 # 1. Introduction
 ## 1.1 Background
-High-Performance Computing, known as HPC, is the practice of combining computing resources - such as multiple servers, CPUs, RAM and storage - to solve complex problems that would otherwise be hard to solve when using a standard desktop computer. Over the past few years, HPC has evolved significantly. In the past, it would require custom-built machines that only a few institutions could afford, In today’s era, commercially available computers can be connected to ultra-fast networks.(Almeida 2018) HPC is applied in computationally intensive research. Scientists use it for climate modeling to predict the weather, molecular dynamics which help them discover new medicine and aerospace engineering to simulate airflow over airplanes. While continuous monitoring of resources such as CPU, memory, storage and network metrics is important to ensure stability, traditional monitoring systems only warn engineers after the system has crashed. To solve this problem, our research project proposes a predictive monitoring platform that uses Prometheus to gather real-time data, Scikit-Learn machine learning algorithms to identify anomaly patterns before the system crashes and Grafana to help us visualize what is happening in the system.(Wentzel 2026) This framework will be implemented in our four-node OpenStack environment, providing us a realistic test environment to simulate if the proposed model can identify failures in an HPC environment before the failure occurs. (Fruboes et al.2025)(Research Lifestyle Group 2025)
+High-Performance Computing, known as HPC, is the practice of combining computing resources - such as multiple servers, CPUs, RAM and storage - to solve complex problems that would otherwise be hard to solve when using a standard desktop computer. Over the past few years, HPC has evolved significantly. In the past, it would require custom-built machines that only a few institutions could afford, In today’s era, commercially available computers can be connected to ultra-fast networks.(Almeida 2018) HPC is applied in computationally intensive research. Scientists use it for climate modeling to predict the weather, molecular dynamics which help them discover new medicine and aerospace engineering to simulate airflow over airplanes. While continuous monitoring of resources such as CPU, memory, storage and network metrics is important to ensure stability, traditional monitoring systems only warn engineers after the system has crashed. To address this problem, this project built a predictive monitoring platform that uses Prometheus to gather real-time data, machine-learning models (scikit-learn and PyTorch) to identify anomaly patterns before the system fails, and Grafana and a purpose-built dashboard to show what is happening in the system.(Wentzel 2026) The framework was implemented on a four-node OpenStack environment, which provided a realistic test environment for testing whether the models can identify failures in an HPC environment before the failure occurs. (Fruboes et al.2025)(Research Lifestyle Group 2025)
 
 ## 1.2 Problem Statement
 
@@ -65,7 +79,7 @@ The main problem that is faced in High-Performance Computing centers is the diff
 
 ## 1.3 Research Motivation
 
-The motivation for this research stands from the growing importance of reliable HPC infrastructure in driving modern scientific breakthroughs, making system uptime and stability more critical than ever. As these computational environments continue to scale, improving monitoring systems and deepening operational awareness is vital to prevent costly disruptions to complex simulation workloads, which can ruin months of valuable work. Modern clusters generate massive streams of performance telemetry every second. Machine learning has great potential to read through this mountain of information and identify complex patterns that human engineers could never spot on their own. (Operational Data Analytics Institute 2025).This project provides a unique opportunity to build a practical monitoring pipeline by combining industry-standard open-source tools like Prometheus and Grafana with Scikit-Learn machine learning models. (Wentzel 2026) By deploying this framework inside a virtualized, four-node OpenStack environment, we create a safe testbed where we can intentionally inject faults, simulate resource bottlenecks, and analyse exactly how systems behave right before they fail. Ultimately, there is immense scientific and practical value in testing and comparing different machine learning approaches against one another. This comparison will help the tech and DevOps industries discover which specific algorithms are best suited for predicting failures, while simultaneously bridging the skills gap between artificial intelligence and high-performance infrastructure operations.
+The motivation for this research stands from the growing importance of reliable HPC infrastructure in driving modern scientific breakthroughs, making system uptime and stability more critical than ever. As these computational environments continue to scale, improving monitoring systems and deepening operational awareness is vital to prevent costly disruptions to complex simulation workloads, which can ruin months of valuable work. Modern clusters generate massive streams of performance telemetry every second. Machine learning has great potential to read through this mountain of information and identify complex patterns that human engineers could never spot on their own. (Operational Data Analytics Institute 2025).This project provides a unique opportunity to build a practical monitoring pipeline by combining industry-standard open-source tools like Prometheus and Grafana with Scikit-Learn machine learning models. (Wentzel 2026) By deploying this framework inside a virtualised, four-node OpenStack environment, the project created a safe testbed in which faults were intentionally injected, resource bottlenecks were simulated, and the behaviour of the systems right before they failed was analysed. Ultimately, there is immense scientific and practical value in testing and comparing different machine learning approaches against one another. This comparison helps the tech and DevOps industries discover which specific algorithms are best suited for predicting failures, while simultaneously bridging the skills gap between artificial intelligence and high-performance infrastructure operations.
 
 ## 1.4 Research Objectives
 
@@ -81,9 +95,9 @@ The motivation for this research stands from the growing importance of reliable 
 
 ## 1.5 Research Aim
 
-The aim of this research project is to design, implement and evaluate our predictive monitoring platform that uses machine learning to identify and catch failures before they occur within tour system environment and impacts the user. For us to reach our goal, we will implement a data pipeline using Prometheus to collect live performance metrics from multiple nodes and store this data in a central repository. The core focus of the study is to investigate how different machine-learning algorithms behave when analyzing data, training them to successfully distinguish between normal system workloads and abnormal behavior. This framework will be deployed in a 4-node cluster on OpenStack environment where it would consist of 1 headnode and 3 compute nodes. This framework would help us create a safe, realistic testbed where we can intentionally injection faults in our system such as – memory leaks, resource starvation and network bottlenecks – to test the accuracy and reliability of our trained models. 
+The aim of this research project was to design, implement and evaluate a predictive monitoring platform that uses machine learning to identify and catch failures before they occur in the system environment and affect the user. To reach this goal, the team implemented a data pipeline using Prometheus to collect live performance metrics from multiple nodes and store them in a central repository. The core focus of the study was to investigate how different machine-learning algorithms behave when analysing the data, training them to distinguish normal system workloads from abnormal behaviour. The framework was deployed on a four-node OpenStack cluster consisting of one head node and three compute nodes. This provided a safe, realistic testbed in which faults such as memory leaks, file-descriptor leaks, resource starvation and network degradation were intentionally injected to test the accuracy and reliability of the trained models. 
 
-At the end, the intended outcome of this research is the creation of a functional, real-time early warning system that helps HPC administrators visualize the health score and failure probabilities in the system to enable preventative maintenance. Another important outcome would be a detailed analysis of which specific machine learning algorithm are most accurate at predicting failures while minimizing the number of false alarms, providing valuable data for broader tech and DevOps industries.
+The outcomes of this research are a functional, real-time early-warning system that helps HPC administrators see the health of each node and act before a failure, and a detailed analysis of which machine-learning approaches detect and warn of failures most usefully while minimising the number of false alarms, providing evidence for the broader HPC and DevOps community.
 
 ## 1.6 Capabilities Studied
 
@@ -93,7 +107,7 @@ The project title refers to *predictive* monitoring, so this report separates th
 | --- | --- | --- | --- |
 | Anomaly detection | Is this node behaving unusually *now*? | Scores and alerts compared with labelled events and healthy workloads | Demonstrated on real telemetry |
 | Metric forecasting | What will CPU, load or network be in the next minutes or hour? | Forecast error compared with a naive baseline | Demonstrated for selected metrics |
-| Failure prediction | Will a defined failure occur within the next *H* minutes? | First warning before a recorded failure, over many failures | Demonstrated on the synthetic dataset only; not yet validated on real telemetry |
+| Failure prediction | Will a defined failure occur within the next *H* minutes? | First warning before a recorded failure, over many failures | Hours ahead on the synthetic dataset; 20–36 minutes ahead for two held-out injected failures on the real cluster (Section 7.9); not yet validated over many real failures |
 
 Keeping these apart avoids claiming more than the evidence supports. A model that flags a stress test as it starts is a good detector, but it has not predicted a failure.
 
@@ -105,10 +119,11 @@ Keeping these apart avoids claiming more than the evidence supports. A model tha
 - **RQ4.** How do a static-threshold baseline, Isolation Forest and an LSTM residual detector compare on identical test data, in event detection, alerts during healthy workloads and alert burden?
 - **RQ5.** How do persistence, episode grouping and cooldown turn model scores into a manageable stream of operator notifications?
 - **RQ6.** How far ahead can the system warn, and how does this differ between the synthetic benchmark and the real cluster?
+- **RQ7.** With all models locked, does the deployed system warn before a real failure on fresh experiments, how much time does an administrator have to act, and how many alerts does an administrator receive per day?
 
 ## 1.8 Scope and Delimitations
 
-The investigation is confined to a three-compute-node virtualised cluster observed over fourteen days. Findings therefore describe the behaviour of this environment and should not be generalised to production systems of different scale, hardware or workload mix without further evidence. The head node is excluded from modelling because its monitoring and management workload differs from that of compute nodes. Workload annotations (the stress activity and the benchmark runs) are used as context, never as fault labels. Thermal and other hardware-sensor telemetry is outside the model's feature set, because the virtual machines do not expose it. The supplied SCC synthetic dataset is used as a separate controlled benchmark; its results are never pooled with real-cluster results.
+The investigation is confined to a three-compute-node virtualised cluster: fourteen days of October telemetry for model development, and the live system from 6 to 29 November 2026 for the held-out evaluation. Findings therefore describe the behaviour of this environment and should not be generalised to production systems of different scale, hardware or workload mix without further evidence. The head node is excluded from modelling because its monitoring and management workload differs from that of compute nodes. Workload annotations (the stress activity and the benchmark runs) are used as context, never as fault labels. Thermal and other hardware-sensor telemetry is outside the model's feature set, because the virtual machines do not expose it. The supplied SCC synthetic dataset is used as a separate controlled benchmark; its results are never pooled with real-cluster results.
 
 ## 1.9 Contributions
 
@@ -427,7 +442,8 @@ Every result in this report comes from one of the datasets below. They are never
 | Event register | `events.csv`: operator records and telemetry checks | 7 events: 3 stress-test spikes (21 Oct), 1 journald watchdog failure (26 Oct), 3 exporter failures (31 Oct) | Event class, start, recovery, verification status | Event-level evaluation |
 | Workload labels | Slurm benchmark markers (ASCOT5, DFTB+, HPCC, HemeLB, MPI diagnostics) and an activity-burst heuristic | 205 benchmark minutes; 968 burst minutes | `labels_1min_v6.parquet` | Healthy-workload analysis |
 | SCC synthetic dataset | Supplied by the SCC/CSIR programme | 12 nodes, Jul–Sep, 5-min readings; 317,952 rows; 474 events | Exact start, failure and recovery times | Controlled benchmark of detection and early warning |
-| November fault-injection register | Fault-injection report and Slurm records | 2–11 Nov 2026; 15 experiments | Nodes, start, end, impact, recovery | Fresh evaluation set (telemetry export pending) |
+| November fault-injection register | Fault-injection report, Slurm records and experiment logs | 2–11 Nov 2026 (15 experiments) and 29 Nov 2026 (3 held-out experiments) | Nodes, start, end, failure time, impact, recovery | Held-out evaluation (Section 7.9) |
+| Live system exports | Prometheus (1-minute queries), V14 and V7 live score databases, dashboard incident and e-mail logs | 6 Nov–29 Nov 2026 (V14 scores from 22 Nov, incidents from 23 Nov) | Experiment and kernel logs; Slurm accounting | Held-out evaluation and live alert burden (Section 7.9) |
 
 ## 4.3 Data Processing Methodology
 
@@ -697,6 +713,7 @@ The models evolved over the project. Each version is named consistently througho
 | V8 | Real cluster | LSTM multi-horizon forecaster and residual warning score | Per-node warning threshold | Integrated in the dashboard (LSTM V8 API) |
 | ARIMA(2,1,1) | Real cluster | Model of the hourly cluster anomaly score | — | Analysis only |
 | Evaluation re-implementation | Real cluster | One-step LSTM residual detector on the 17 V6 features, trained on the workload-aware baseline | 99th percentile of fitted residual scores (3.307) | Used for the identical-data comparison |
+| V14 | Real cluster | Detector built from the V13 bundle: per-node rarity checks plus explicit rules (resource limits, memory surge, pressure-stall information, file-descriptor leak, time-to-exhaustion forecasts) with a stated reason and suggested check for every alert | Health score ÷ per-check limit; anomalous when ≥ 1 (Section 5.10) | Deployed (`v14-live`, port 8103); since 23 Nov the only learned model that opens incidents |
 
 ## 5.2 Static-Threshold Baseline
 
@@ -793,6 +810,17 @@ The final system uses three detectors with deliberately different roles:
 | LSTM forecaster | Adds the temporal view that Isolation Forest lacks: it models how metrics evolve, not just their current values. | Detected all 7 registered events on the real cluster with the fewest workload false alarms; tolerates predictable workloads better; the quietest detector on the synthetic dataset (0.73 false alarms/day). | Weaker on slow drifts it can learn to predict (missed synthetic thermal faults); needs 30 minutes of continuous history. |
 
 The models were **not** chosen by "fewest alerts". Each was compared on detection *and* false alarms on identical test data (Sections 7.5–7.8), and the dashboard shows each signal separately rather than merging them into a single consensus score.
+
+**Deployed roles since 23 November 2026.** The comparison above showed that every learned detector, used as an alarm, either missed events or sent 18–26 notifications a day. The deployed system therefore gives each model one job (`reports/Model_Roles_and_Complementarity.md`):
+
+| Component | Question it answers | Raises incidents? |
+| --- | --- | --- |
+| V14 detector (Section 5.10) | Is something wrong on this node now, or about to run out, and why? | Yes; the only learned model that does |
+| LSTM V8 | Where will CPU, memory, network, disk and load be in 1, 15, 30 and 60 minutes? | No; forecasts shown as context |
+| Isolation Forest V7 | Has the node's normal behaviour drifted from training? | No; experimental drift indicator |
+| Static and availability rules | Has a hard limit been crossed, or has telemetry stopped? | Yes |
+
+The held-out validation (Section 7.9) tests this division of roles on the live system.
 
 ## 5.7 Threshold Selection
 
@@ -926,20 +954,58 @@ The separation of /health and /ready endpoints follows the health-check pattern 
 
 The /model/reload endpoint provides operational flexibility by permitting model artefact updates without requiring a full service restart and the consequent loss of accumulated observation histories. When a retrained model is deployed to the models/ directory, an authenticated POST to this endpoint causes the service to load the updated artefact and threshold, after which subsequent observations are scored using the new model.
 
-The current service deployment binds Uvicorn to `127.0.0.1:8100`. Direct network access from compute nodes is therefore not provided by this binding. A Prometheus-to-API ingestion client, reverse proxy, message queue or other intermediary that submits observations from remote nodes is not established by the deployment description above and should not be described as completed integration unless separately verified.
+The service binds Uvicorn to `127.0.0.1:8100`, so compute nodes cannot reach it directly. This is by design: in the deployed system, feeder processes on the head node read Prometheus and submit observations to each model service locally (V7 runner, `lstm-v8-live-pipeline`, and the V14 runner; Section 5.10), and the dashboard backend polls the services over the loopback interface.
 
+
+
+## 5.10 V14 Detector: the Deployed Alerting Model
+
+V14 is the model that opens incidents in the deployed dashboard. It was built after the October evaluation (Sections 7.5–7.7) showed that score-only detectors could not tell an administrator *why* a minute was unusual, and that they alerted on healthy jobs. V14 therefore combines learned per-node rarity checks with explicit rules for failure modes that can be observed on this cluster, and every alert states its reason.
+
+**Lineage.** V14 is built from the V13 bundle (`make_bundle_v14.py` copies the V13 model bundle and adds the list of active collectors). The rarity checks come from the V10/V13 fault-detector line developed on the October telemetry. The deployed bundle is `~/v14-live/hpc_anomaly_detector_v14.joblib`, and its fingerprint is recorded in `analysis/inputs/holdout_2026-11-29/FROZEN_MODELS.txt`.
+
+**Scoring cycle.** A systemd timer runs `v14_runner.py` every minute. Each run:
+
+1. fetches raw 15-second samples from Prometheus, keeping the real scrape timestamps, and caches the last 7 hours;
+2. turns them into one-minute features with the same column names as the V6 pipeline (`live_features.v6_minutes`). Only collectors that succeeded in at least 95% of scrapes over 24 hours count as expected, and network traffic is summed over all non-virtual interfaces rather than one hard-coded interface;
+3. adds pressure-stall information (CPU, I/O and memory stall rates) and allocated file descriptors (`v14_rules.psi_minutes`). Every node gets a row every minute, so a silent node shows zero scrapes instead of disappearing;
+4. scores every node-minute (`v14_model.classify_v14`) after a 60-minute warm-up, and stores new minutes in a SQLite database kept for 30 days.
+
+A separate API (`app.py`, port 8103) reads that database and serves `/scores/latest`, `/alerts` and `/history` to the dashboard.
+
+**Checks and rules.** For each node-minute V14 evaluates, in priority order:
+
+| Check | What it detects | Example alert reason |
+| --- | --- | --- |
+| Rarity (from V10/V13) | A metric far outside that node's normal range | "stalled_io_10m 0.153" with a suggested check for hung processes |
+| Resource limits | Memory, disk or CPU close to capacity | "RESOURCE OVERLOAD: memory_used_pct_mean" |
+| Memory surge | Memory rising fast while the node is not computing | "rise of 19.0 points (limit 10): memory rising fast with no job computing" |
+| Left job | Activity that continues on a node after its Slurm job has ended | — |
+| Time-to-exhaustion | Linear projection of memory or disk to a limit, over horizons of 30 min (3-minute idle trend), 60 min, or 24 h (disk) | "memory_used_pct_mean reaches 95% in ~29 min (+2.41/min)" |
+| Pressure stall (PSI) | Processes stalled on CPU, I/O or memory | "CPU CONTENTION: psi_cpu" |
+| File-descriptor leak | Allocated descriptors rising steadily | "fd_alloc (file-descriptor leak) 15808" |
+| Monitoring health | Missing collectors or scrapes | "failed_collectors 2" |
+
+The first check that fires becomes the alert type; all checks that fired are listed in `rules_fired`. The stored `anomaly_score` is the health score divided by the check's limit, so a minute is anomalous when any score reaches 1.0. Each alert carries a `suggested_check`, for example `ps aux --sort=-rss | head` for a memory surge.
+
+**Known limits** (from the code, confirmed on live data in Section 7.9):
+
+- the file-descriptor *exhaustion* forecast cannot fire, because `node_filefd_maximum` is not fetched; only the leak-slope rule works;
+- one pressure-stall limit (0.10) applies to every node, although a per-node fitting function (`fit_psi_limits()`) exists, which produces persistent I/O-stall flags on compute001;
+- "not computing" means CPU busy (excluding I/O wait) below 20%, so a light job counts as idle for the memory-surge and forecast rules;
+- the expected-collector list must be rebuilt after any node_exporter change, or V14 reports missing collectors (the constant "failed_collectors 2" on the head node).
 
 # 6. Experimental Setup
 
 ## 6.1 Experimental Design
 
-This study adopts a staged experimental design to investigate the suitability of machine-learning-based anomaly detection for monitoring resource behaviour in a High-Performance Computing (HPC) environment. The experimental approach combines retrospective analysis of collected cluster telemetry, comparative evaluation of unsupervised anomaly-detection algorithms and planned operational validation of the deployed inference service.
+This study adopts a staged experimental design to investigate the suitability of machine-learning-based anomaly detection for monitoring resource behaviour in a High-Performance Computing (HPC) environment. The experimental approach combines retrospective analysis of collected cluster telemetry, comparative evaluation of unsupervised anomaly-detection algorithms and operational validation of the deployed monitoring system.
 
-The first component involves a retrospective comparative experiment using the prepared one-minute telemetry dataset collected from the three compute nodes. Six unsupervised anomaly-detection algorithms are trained using a chronological training partition and evaluated against subsequent validation and testing observations. The algorithms are assessed using a consistent feature representation and training protocol. Their computational training times and the proportions of observations designated as potential anomalies are examined to support an initial comparison of their suitability for the monitoring application.
+The first component involves a retrospective comparative experiment using the prepared one-minute telemetry dataset collected from the three compute nodes. Six unsupervised anomaly-detection algorithms were trained on a chronological training partition and evaluated against subsequent validation and testing observations, using a consistent feature representation and training protocol. Their training times and the proportions of observations designated as potential anomalies were examined to support an initial comparison of their suitability for the monitoring application.
 
-The second component examines resource behaviour under different workload conditions recorded during the monitoring period. These conditions include extended low-activity periods, a user-confirmed stress-test activity on 21 October 2026, and benchmark executions involving ASCOT5, DFTB+, HPCC and HemelB between 28 and 31 October 2026. This analysis provides workload context for interpreting the anomaly scores generated by the candidate models. These workload annotations are not treated as verified hardware-failure labels.
+The second component examined resource behaviour under the workload conditions recorded during the monitoring period. These conditions include extended low-activity periods, a user-confirmed stress-test activity on 21 October 2026, and benchmark executions involving ASCOT5, DFTB+, HPCC and HemelB between 28 and 31 October 2026. This analysis provides workload context for interpreting the anomaly scores generated by the candidate models. These workload annotations are not treated as verified hardware-failure labels.
 
-The third component concerns the operational validation of the selected Isolation Forest inference service. This component is designed to examine the behaviour of the deployed service during normal workload activity and controlled resource-stress scenarios. The proposed validation includes CPU contention, memory pressure, disk I/O congestion, network degradation and elevated CPU temperature. The objective is to investigate whether the inference service identifies unusual resource behaviour while minimising unnecessary anomaly designations during legitimate workloads.
+The third component was the operational validation of the deployed monitoring system during normal workloads and controlled resource-stress scenarios: CPU contention, memory pressure and leaks, file-descriptor exhaustion, disk filling, network degradation and MPI stalls (Sections 6.6, 6.7 and 7.9). Elevated CPU temperature could not be tested, because the virtual machines expose no temperature sensors. The objective was to establish whether the system identifies abnormal behaviour, and warns before failures, while minimising alerts during legitimate workloads.
 
 The comparative model experiment, the historical workload analysis and a retrospective evaluation against the seven registered cluster events were completed:
 
@@ -949,9 +1015,9 @@ The comparative model experiment, the historical workload analysis and a retrosp
 
 Alongside them, the static-threshold policy, Isolation Forest and an LSTM forecaster were compared on identical held-out test minutes, and the dashboard's alert engine was replayed on the same period to validate grouping and cooldown (Chapters 7 and 8).
 
-The November fault-injection experiments (2–11 November 2026) were run on the cluster and are now recorded in a labelled event register (Section 6.7). Because no model or threshold was tuned on them, they form a fresh evaluation set. Their telemetry lies outside the exported 18–31 October window, so scoring them is the next step and no November detection results are claimed in this report.
+The November fault-injection experiments (2–11 November 2026) were run on the cluster and are recorded in a labelled event register (Section 6.7). Three further held-out experiments were run on 29 November 2026 against the deployed system with every model locked; their protocol and results are in Section 7.9.
 
-The evaluation distinguishes between anomaly designation and verified anomaly detection. An observation receiving an anomaly flag indicates that its resource measurements deviate from the patterns learned during training; it does not, by itself, establish that a hardware failure has occurred. Precision, recall, F1-score and false-positive rate require observations with reliable ground-truth labels. Where such labels are available from controlled experiments, they will be used to evaluate detection performance alongside operational measures such as detection latency and alert frequency.
+The evaluation distinguishes between anomaly designation and verified anomaly detection. An observation receiving an anomaly flag indicates that its resource measurements deviate from the patterns learned during training; it does not, by itself, establish that a hardware failure has occurred. Precision, recall, F1-score and false-positive rate require observations with reliable ground-truth labels. Where such labels were available from controlled experiments, they were used to evaluate detection alongside operational measures: detection latency, warning time before failure and alert frequency.
 
 This staged design allows the study to examine both the statistical behaviour of candidate anomaly-detection algorithms and the practical requirements of operating an inference service within an HPC monitoring environment.
 
@@ -1000,27 +1066,35 @@ The testing partition was examined during the model-selection process. It was th
 
 ## 6.5 Normal-Workload Validation
 
-Normal-workload validation is intended to examine whether the deployed model produces stable anomaly scores during routine operation and legitimate computational workloads. The validation conditions include low-activity periods and benchmark executions with different resource-use profiles. This is important because intensive CPU, memory, disk or network activity is not necessarily evidence of a system fault; legitimate applications may produce resource patterns that differ substantially from the low-activity training baseline.
+Normal-workload validation examined whether the models stay quiet during routine operation and legitimate, demanding workloads. This matters because intensive CPU, memory, disk or network activity is not evidence of a fault: legitimate applications produce resource patterns that differ substantially from the low-activity training baseline.
 
-The evaluation should record the workload or benchmark, participating compute nodes, job start and completion times, resource allocation, telemetry observations, anomaly scores and resulting flags. Workload annotations should be aligned with telemetry using the recorded execution intervals. A benchmark annotation is workload context and must not be treated as a hardware-failure label.
+Two sets of healthy workloads were used:
+
+- **October benchmark runs** (ASCOT5, DFTB+, HPCC, HemeLB and MPI diagnostics, 28–31 October), aligned with telemetry through their Slurm execution intervals and used in the offline comparison (Sections 7.5–7.6);
+- **a held-out demanding job** (`HO-HEALTHY-01`, 29 November): 8 CPU workers, 2 memory workers using 40% of RAM and 1 disk worker for 40 minutes, run as Slurm job 670 while the deployed system was live and locked (Section 7.9).
+
+For each run, the workload, nodes, job start and end, telemetry, model scores, flags, incidents and notifications were recorded. Benchmark annotations are workload context and are never used as failure labels; any alert raised during a run that completed successfully is counted as a false alarm.
 
 ## 6.6 Controlled Anomaly Injection
 
-Controlled anomaly injection is intended to evaluate whether the monitoring and inference pipeline responds to specific resource-stress conditions. Each scenario should be executed separately, with a documented baseline period, injection interval and post-injection recovery period. The injected condition, target compute node, start and end timestamps, resource measurements and inference-service outputs should be recorded to establish a traceable experimental record.
+Controlled injections tested whether the monitoring pipeline responds to specific resource-stress and failure conditions. Each experiment was recorded with its target node, start and end times, failure time where a failure occurred, observed impact and recovery (Section 6.7). For the held-out experiments, the models were fingerprinted before the injections and the experiments were run on separate nodes, so that every alert could be attributed to one injection.
 
-**Table 6.1: Proposed controlled anomaly-injection scenarios.**
+**Table 6.1: Controlled anomaly-injection scenarios and the experiments that covered them.**
 
-| Scenario | Intended condition | Relevant telemetry indicators | Implementation consideration |
+| Scenario | Condition created | Relevant telemetry | Experiments (Table 6.2) |
 | --- | --- | --- | --- |
-| CPU contention | Artificially sustained processor demand | CPU utilisation, CPU busy time, load average, running processes | Control the requested CPU load and record the target node and duration |
-| Memory exhaustion / pressure | Progressive or sustained memory consumption | Memory used percentage, memory available, memory change over one hour | Use controlled allocation and establish a safe stop condition |
-| Disk I/O congestion | Increased disk reads/writes or outstanding I/O | Disk read/write throughput, disk I/O time, outstanding I/O, I/O wait, blocked processes | Use a controlled test file and avoid stressing the shared system filesystem |
-| Network degradation | Increased retransmissions, errors or constrained throughput | Network receive/transmit rates, TCP retransmissions and interface error/drop counters | Use a controlled network test and verify that the selected interface is monitored |
-| High CPU temperature | Elevated thermal readings under workload | CPU temperature and related hardware sensor telemetry | Temperature is not one of the 17 V6 model input features; this scenario requires an additional sensor feature or separate monitoring assessment |
+| CPU contention | Sustained or bursty processor demand; oversubscription | CPU utilisation, load per core, running processes, CPU pressure stall | INJ-001, NOV-CPUOVER-01, FI-01, FI-02, ANOM-01 |
+| Memory pressure and leaks | Sustained allocation, gradual leaks and out-of-memory kills | Memory used %, one-hour memory change, memory pressure stall | NOV-CPUMEM-01, NOV-OOM-01, NOV-MEMLEAK-01, FI-03, **HO-MEMLEAK-01** |
+| File-descriptor exhaustion | Descriptor leak until the process limit | Allocated file descriptors | NOV-FD-01, **HO-FDLEAK-01** |
+| Filesystem and storage | Root filesystem filling; heavy shared-storage writes; NFS metadata storm | Root filesystem used %, disk I/O, blocked processes, I/O pressure stall | NOV-FS-01, NOV-SEGV-01, NOV-NFS-01 |
+| Network degradation | Packet loss towards the NFS server | TCP retransmissions, network throughput | NOV-NET-01 |
+| Busy but not progressing | One MPI rank paused while peers spin | Peer CPU and network asymmetry | NOV-MPI-01 |
+| Healthy demanding workload (control) | Successful heavy job | All of the above | **HO-HEALTHY-01** |
+| High CPU temperature | Not performed | — | None: the KVM guests expose no temperature sensors (`hwmon` collector fails on every scrape) |
 
-The thermal scenario requires particular care. Although temperature measurements may be exposed by Node Exporter where hardware sensors are available, CPU temperature is not included in the current V6 17-feature model input or inference schema. Consequently, the deployed model cannot be claimed to detect a thermal anomaly directly without extending and retraining the model. Temperature may be monitored separately as experimental context.
+Experiments in bold are the held-out experiments evaluated against the locked, live system in Section 7.9.
 
-The injection procedure should preserve system safety. Each experiment should use a defined resource limit, a maximum duration and a recovery procedure. Workloads should be terminated if the node becomes unresponsive or if a predefined resource-safety limit is reached. Only one controlled anomaly type should be introduced at a time when the objective is to attribute model behaviour to a known injection.
+**Safety.** Every injection had a defined resource limit, a maximum duration and a recovery procedure. The held-out memory leak set its own out-of-memory priority to the maximum (`oom_score_adj = 1000`), so that the kernel killed the leak rather than a system service, and the node stayed up throughout. The procedure and scripts are in `Fault Injections/scripts/held_out_2026-11-29/`.
 
 ## 6.7 November Fault-Injection Register
 
@@ -1046,20 +1120,7 @@ The controlled experiments of 2–11 November 2026 were consolidated from the fa
 | FI-03 | compute001, compute003 | 11 Nov 16:59:05 – 17:01:06 | 8 GiB memory worker per node for 120 s | Workload ended | Slurm job 196 |
 | ANOM-01 | compute002 | 11 Nov 19:01:09 – 19:03:20 | 2 bursts of 4 workers at 80% | Workload ended | Slurm job 198 |
 
-**Evaluation procedure for these events.** Prepare the evaluation inputs first:
-
-- Export 1–11 November telemetry with the same extraction script.
-- Run the same V6 feature pipeline.
-- Score every minute with the frozen models and thresholds from Section 6.3.
-
-Then report, for each event:
-
-- the first alert time;
-- the delay from the recorded start;
-- whether the alert falls inside the event window;
-- the notifications raised in the surrounding day.
-
-The evaluation script for the October data (`analysis/real_eval.py`) already implements every step; only the input window changes.
+**Evaluation of these events.** The plan was to export the November telemetry and score it with the frozen models. By the time of the evaluation, Prometheus's 10 GiB size limit had removed all telemetry before about 18:00 UTC on 6 November, so the seven experiments of 2–5 November could no longer be scored from the cluster. The evaluation therefore concentrated on three **held-out experiments** run on 29 November 2026 against the deployed system with every model locked (`HO-*` rows in the register, Section 7.9). For every event the evaluation reports the first warning, the failure time, the warning time and the time at which the administrator was notified.
 
 ## 6.8 Evaluation Metrics
 
@@ -1109,7 +1170,8 @@ Another researcher can reproduce every result in this report from the repository
 | Synthetic models | Isolation Forest: 150 trees, `max_samples=0.8`; LSTM: 12-step look-back, 64 units; thresholds at the 99th percentile of August normal scores | `models/V5 model/01–05` |
 | Thresholds | 99th percentile of normal fitting scores; never tuned on test data | Section 5.1 |
 | Alert policy | Persistence 2; cooldown 30 min; staleness 120 s; static limits as in Table 5.1 | `dashboard/backend/app/config.py` |
-| Deployment | FastAPI inference service (systemd, loopback, API key); dashboard backend polls the V7 and V8 services | Section 5.8 |
+| Deployment | FastAPI inference services (systemd, loopback, API key); dashboard backend polls the V7, V8 and V14 services every 5 s | Sections 5.8, 5.10 |
+| Held-out validation | Model files fingerprinted (MD5) before the experiments; live scores, incidents and e-mail log exported read-only | Section 7.9; `Fault Injections/scripts/held_out_2026-11-29/` |
 | Randomness | All seeds 42 | All scripts |
 
 **Limits of the virtualised environment.**
@@ -1486,7 +1548,7 @@ Several limitations of the benchmarking exercise must be documented transparentl
 
 First, the anomaly-flagging percentages represent the proportion of observations designated as anomalous by each model. They do not constitute measures of detection accuracy, as no verified ground-truth anomaly labels are available against which to compute precision, recall or F1-score. A model that flags fewer observations is not necessarily more accurate; it may simply be less sensitive.
 
-Second, the testing dataset was examined during the model-selection process. Consequently, the testing subset was not retained as a fully independent held-out evaluation set in the strict methodological sense. Future work should incorporate a separate held-out period or external dataset for final evaluation.
+Second, the testing dataset was examined during the model-selection process. Consequently, the testing subset was not retained as a fully independent held-out evaluation set in the strict methodological sense. This was addressed by the held-out validation of Section 7.9, in which fresh experiments were run after every model had been locked.
 
 Third, the hyperparameter configurations for the non-selected models were not exhaustively optimised. It is possible that alternative configurations—particularly different contamination rates, kernel parameters for OC-SVM, or architectural choices for the Autoencoder—could yield more competitive results. The benchmarking exercise provides an initial comparative assessment rather than a definitive ranking.
 
@@ -1647,7 +1709,7 @@ None of the seven events is an independently verified hardware failure, and none
 1. **Anomaly detection at onset.** Every event was flagged within about two minutes by V7 and the LSTM. This makes the dashboard actionable for service and monitoring incidents, because each alert carries the node, time, reason and a recommended check.
 2. **Metric forecasting.** The LSTM V8 forecasts CPU, load and network 60 minutes ahead better than persistence (Table 7.13).
 
-It does **not** establish validated 60-minute-ahead failure prediction on the real cluster. Earlier drafts reported three-to-six-hour warning times; those figures come only from the synthetic dataset (Section 7.8) and are not claimed for the real cluster.
+It does **not** establish validated 60-minute-ahead failure prediction on the real cluster. Three-to-six-hour warning times were obtained only on the synthetic dataset (Section 7.8) and are not claimed for the real cluster. The real-cluster early-warning results are in Section 7.9.
 
 ![Figure 7.4: Real-cluster example: the 21 October stress test on compute002. Both models flag the onset; the static CPU rule does not fire.](research-report-embedded-images/research-report-figure-04.png)
 
@@ -1683,17 +1745,107 @@ These warning times depend on the synthetic failures building up over 2–9 hour
 
 ![Figure 7.8: Synthetic dataset: share of healthy busy readings that raised an alert, by detector.](research-report-embedded-images/research-report-figure-08.png)
 
-## 7.9 November Fault-Injection Experiments: Status
+## 7.9 Held-Out Validation on the Live System (29 November 2026)
 
-The fifteen November experiments (Table 6.2) are registered with nodes, start and end times, impact and recovery. None was used for tuning. Their telemetry lies outside the exported 18–31 October window, so no detection results are reported for them.
+Sections 7.5–7.7 tested re-implemented detectors offline on October data. This section tests the **deployed, locked system** on fresh experiments that no model or threshold had seen. It answers the questions an administrator would ask: *did I get a warning before the failure, how long did I have to act, and how many alerts do I receive on a normal day?* All scripts and exported data are in `analysis/` (Evidence B); the procedure is in `analysis/README.md`.
 
-Several of them include gradual degradation, which is the condition needed to test real-cluster failure prediction:
+### 7.9.1 Experimental protocol
 
-- the memory leak (NOV-MEMLEAK-01);
-- the file-descriptor leak (NOV-FD-01);
-- the NFS metadata storm (NOV-NFS-01).
+At 14:27:41 UTC on 29 November 2026, MD5 fingerprints of every deployed model and scoring file were recorded (`analysis/inputs/holdout_2026-11-29/FROZEN_MODELS.txt`). Nothing was retrained or re-thresholded afterwards. At 14:27:53 three experiments started at the same time on three different nodes, so each node's alerts can be attributed to one experiment:
 
-NOV-MPI-01 is the "busy but not progressing" case: peers stayed at 100% CPU while network traffic fell to zero and Slurm still reported the job as RUNNING. Combined metrics can catch this; a CPU threshold cannot.
+**Table 7.21: Held-out experiments, 29 November 2026 (UTC).**
+
+| Event | Node | What was done | Start | Failure | How the failure time was established |
+| --- | --- | --- | --- | --- | --- |
+| HO-MEMLEAK-01 | compute002 | Memory leak, 64 MB every 10 s, with no job running | 14:27:53 | **15:08:36**: kernel out-of-memory killer ended the process at 15.8 GB | Kernel log (`oom_compute002.txt`) |
+| HO-FDLEAK-01 | compute003 | File-descriptor leak, 43 per second, to the 65,536 limit | 14:27:53 | **14:53:31**: process crashed on "too many open files" | Experiment log exit time |
+| HO-HEALTHY-01 | compute001 | Demanding healthy job: 8 CPU, 2 memory (40% RAM) and 1 disk worker for 40 min (Slurm job 670) | 14:27:53 | None. Job completed successfully at 15:07:57 | Slurm accounting |
+
+The two failures are real failures of the faulty process: an out-of-memory kill and a crash at the descriptor limit. In both cases the node itself stayed up, because the node had no swap and the leaking process was made the out-of-memory killer's first target. The healthy job is the "busy but not broken" case: any alert it raises is a false alarm.
+
+### 7.9.2 Results: warning time and response time
+
+**Table 7.22: First warning before each failure, by detector (live scores of the locked models).**
+
+| Detector | Memory leak: first warning | Warning before failure | FD leak: first warning | Warning before failure | Healthy job: flagged minutes | Idle minutes flagged before the experiments |
+| --- | --- | --- | --- | --- | --- | --- |
+| **V14 detector** | 14:33 (memory surge) | **35.6 min** | 14:33 (FD-leak rule) | **20.5 min** | 40 of 40 (CPU contention) | 0% on compute002/003; 100% on compute001 (pre-existing I/O-stall flag) |
+| Isolation Forest V7 | flags every minute | not interpretable | flags every minute | not interpretable | 40 of 40 | 50%, 75% and 100% |
+| LSTM V8 warning score | flags every minute | not interpretable | flags every minute | not interpretable | 40 of 40 | 100% on every node |
+| Static: memory ≥ 88% (P2) | 15:04 | 4.6 min | — | missed | 0 | 0% |
+| Static: memory ≥ 95% (P1) | 15:07 | 1.6 min | — | missed | 0 | 0% |
+| Static: CPU ≥ 95% / load ≥ 1.25 | — | — | — | missed | 39 / 37 of 40 | 0% |
+| **Administrator: dashboard incident** | **14:34:38** (P2, V14) | **34.0 min** | 14:34:38 (same incident) | 18.9 min | **no incident** | — |
+| **Administrator: first e-mail** | **15:06:38** (P1, memory ≥ 95%) | **2.0 min** | 15:06:38 | after the failure | **no e-mail** | — |
+
+Source: `analysis/outputs/holdout_event_detection.csv`. Lead time = failure time − first warning.
+
+![Figure 7.9: Held-out experiments of 29 November 2026. (a) Memory leak: V14 warned 35.6 minutes before the out-of-memory kill and forecast the time to 95% within 2 minutes; the first e-mail arrived 2 minutes before the failure. (b) File-descriptor leak: V14 warned 20.5 minutes before the crash; no static rule covers it. (c) Healthy job: V14 and the static CPU rule flagged it every minute, but no incident or e-mail was raised.](research-report-embedded-images/research-report-figure-15.png)
+
+**A real-cluster early-warning example (mentor point 1).** On compute002, V14 flagged a memory surge at 14:33, five minutes after the leak started. At 14:36 it forecast *"memory reaches 95% in ~29 min (+2.41/min)"*, predicting 15:05; memory actually crossed 95% at 15:07, a forecast error of 2 minutes. The process was killed at 15:08:36. The dashboard incident opened at 14:34:38 and named the node, the metric ("memory rising 19 points, limit 10"), the reason ("memory rising fast with no job computing") and a suggested check (`ps aux --sort=-rss | head`). **An administrator watching the dashboard had 34 minutes to act. An administrator relying on e-mail had 2 minutes.**
+
+This is the first real-cluster result in this project that is an early warning rather than a detection at onset. It is one event, injected and gradual by design. It shows that the deployed system *can* give a useful warning for this failure mode. It does not establish a general warning time for real-cluster failures.
+
+### 7.9.3 What each component contributed (mentor point 4)
+
+- **V14** was the only component that warned early and specifically. It caught both leaks within 5 minutes of their start, gave a time-to-exhaustion forecast for memory, and caught the descriptor leak that no static rule covers.
+- **Static rules** were precise but late. They caught the memory leak 1.6–4.6 minutes before failure, missed the descriptor leak entirely, and fired continuously on the healthy job (CPU ≥ 95% for 39 of 40 minutes).
+- **Isolation Forest V7** flagged 50–100% of *idle* minutes before any experiment started. Its per-node thresholds are the 99th percentile of October scores. Since the node_exporter collector change of 13 November and later baseline drift, live behaviour no longer resembles October, so its flags carry no information about these events. This confirms its demotion to a drift indicator (`reports/Model_Roles_and_Complementarity.md`).
+- **LSTM V8's warning score** was above its threshold on every node, every minute. It cannot be used as an alarm, which is why the dashboard uses only its forecast values. Its forecasts are not stored by the deployed service, so their accuracy during these experiments could not be scored. This is a gap to close (Chapter 11).
+
+The components were therefore not ranked by the number of alerts they raise. V14 raised more per-minute flags on the healthy job than the static rules did, yet it is the only component that delivered a usable warning.
+
+### 7.9.4 Healthy workloads and alerts per day (mentor point 2)
+
+**During the healthy job,** V14 flagged CPU contention every minute and the static CPU and load rules fired almost every minute. Yet **no incident was opened and no e-mail was sent** for compute001. The administrator received no false alarm from this run. The exported logs do not identify which alert-engine rule suppressed it (the Slurm job context or the open incident window).
+
+**Over a normal week the picture is less clean.** Table 7.23 counts what the administrator actually received from 23 to 29 November, a week that included HPL and HPCG benchmark runs.
+
+**Table 7.23: Incidents and notifications received by the administrator, 23–29 November 2026 (live dashboard).**
+
+| Day | Incidents opened | P1 | P2 | Opened during a Slurm job | Incidents e-mailed | E-mails sent |
+| --- | --- | --- | --- | --- | --- | --- |
+| 23 Nov (from 11:50) | 16 | 3 | 13 | 15 | 1 | 0 |
+| 24 Nov | 16 | 4 | 12 | 10 | 3 | 20 |
+| 25 Nov | 18 | 1 | 17 | 16 | 1 | 5 |
+| 26 Nov | 10 | 4 | 6 | 9 | 4 | 26 |
+| 27 Nov | 21 | 4 | 17 | 17 | 4 | 24 |
+| 28 Nov | 6 | 0 | 6 | 5 | 0 | 0 |
+| **Mean of full days (24–28 Nov)** | **14.2** | **2.6** | 11.6 | **11.4** | **2.4** | **15.0** |
+
+Source: `analysis/outputs/live_alert_burden.csv`.
+
+An administrator in a typical day therefore sees **about 14 incidents on the dashboard and is e-mailed about 2–3 of them** (P1 only). Each e-mailed incident produced several e-mail deliveries (six for incident #259), so the 2.4 incidents correspond to about 15 e-mail deliveries a day.
+
+**Most of these incidents are busy-but-healthy alerts.** 73 of the 90 incidents opened while a Slurm job was running, mostly HPL and HPCG benchmarks. 51 of those were load-type alerts: static CPU saturation (26 overall), V14 resource overload (17) and V14 CPU contention (11). All of these were P2, so none was e-mailed, but they make up most of the dashboard's incident list. Only 4 of the 90 incidents were reviewed and labelled by a person (1 real fault, 2 false alarms, 1 expected test), so the false-alarm *rate* cannot be measured from this week; the counts above are an upper bound on what an administrator has to triage.
+
+**Before the alert engine,** V14 flags a large share of node-minutes (`outputs/v14_minute_flags_by_node.csv`, 22–28 Nov): 86% on the head node (mostly a constant count of two "failed collectors" that follows the node_exporter collector change, and "disk almost full" with the root disk at 84%), 58% on compute001 (mostly a persistent I/O-stall flag), and 15% on compute002 and compute003. The alert engine's persistence, grouping and cooldown turn these into the 14 incidents a day above. The persistent head-node and compute001 flags are known issues (Section 10) and should be fixed at the rule level rather than left to the engine.
+
+### 7.9.5 Notification policy finding (mentor point 5)
+
+The e-mail channel works, and grouping works: both leaks were merged into one incident, and one batch of e-mails was sent for it. But **only P1 incidents are e-mailed**, and V14's early warnings are raised as P2. The 34-minute warning was therefore visible on the dashboard only. The P1 e-mail was triggered by the static memory ≥ 95% rule, two minutes before failure.
+
+Grouping by time window also merged two unrelated faults on two nodes (the memory leak and the descriptor leak) into one incident. That reduces e-mail volume but hides the fact that there were two separate problems.
+
+Two changes follow directly, and neither requires retraining any model:
+
+1. E-mail V14 incidents that carry a time-to-exhaustion forecast under one hour (`v14_predicted_exhaustion`, or a surge with a forecast), with the existing cooldown. On this experiment that would have moved the e-mail from 2 minutes to about 32 minutes before the failure.
+2. Group incidents by node and fault type, or by Slurm job, rather than by time window alone.
+
+### 7.9.6 Scope of the November evaluation
+
+Of the fifteen November experiments (Table 6.2), the seven of 2–5 November were not evaluated, because Prometheus's 10 GiB size limit had removed their telemetry before the evaluation was run. The eight experiments of 6 and 11 November predate the V14 live score history (which starts on 22 November). Their only live model scores are from Isolation Forest V7, which on live data flags most idle minutes (Section 7.9.3), so they carry no usable detection information. The evaluation was therefore built on the three held-out experiments of 29 November, which were scored live by the locked, deployed system. That is the stronger test, because no model could have been adjusted to them. All fifteen November experiments remain in the register with their full records.
+
+### 7.9.7 What this validation does and does not show
+
+It shows that, on this four-node cluster and for two gradual failure modes the system has rules for (memory leak, descriptor leak), the deployed system detected the problem within 5 minutes, warned 20–36 minutes before the failure, gave a correct forecast and a usable suggested check, and did not page the administrator for a healthy demanding job.
+
+It does not show:
+
+- a general real-cluster warning time: there were two failure events, both injected;
+- behaviour for sudden failures (no precursor), network or storage faults, which were not repeated;
+- a low daily alert burden: about 14 dashboard incidents a day during a benchmark week is still high;
+- anything about hardware failures: no temperature, power or disk-health sensors exist on these virtual machines.
 
 # 8. Operational Evaluation
 
@@ -1713,7 +1865,8 @@ Each compute node is evaluated once per collection cycle. The monitoring and ale
 | Storage | Root filesystem used %, `/scratch` (NFS) used %, one-hour change in root used, disk read/write MiB/s, disk I/O time %, outstanding I/O | `node_filesystem_*`, `node_disk_*` | Static rules, Isolation Forest, LSTM |
 | Network | Receive/transmit MiB/s, TCP retransmissions/s, interface errors/s | `node_network_*`, `node_netstat_Tcp_*` | Static rules, Isolation Forest, LSTM |
 | Processes | Running processes | `node_procs_running` | Isolation Forest, LSTM |
-| Monitoring health (V7 only) | Scrape shortfall, collector failures, scrape duration, peer differences | Prometheus self-metrics | Isolation Forest V7 |
+| Monitoring health | Scrape shortfall, collector failures, scrape duration, peer differences | Prometheus self-metrics | Isolation Forest V7, V14 |
+| Pressure and descriptors | Pressure-stall information (CPU, I/O and memory stall rates), allocated file descriptors | `node_pressure_*`, `node_filefd_allocated` | V14 |
 | Hardware sensors | CPU temperature, fan speed, power | Not exposed by the KVM guests (`hwmon` empty) | Not used; see Section 10 |
 
 
@@ -1724,8 +1877,9 @@ Each model turns a vector of metrics into one number and compares it with a thre
 
 - **Isolation Forest.** score = −`score_samples`(x); flag if score ≥ τ. In V6, τ is the 99th percentile of training scores (0.6454 in the report model). In V7 (the dashboard integration), τ is the same percentile computed separately for each node.
 - **LSTM.** score = RMS of standardised forecast errors; flag if score ≥ the 99th percentile of normal-training scores (3.307).
+- **V14.** Every node-minute gets a health score per check (the observed value divided by that check's limit). The minute is anomalous when any check reaches 1; the first rule in priority order becomes the alert, and every rule that fired is listed. Each alert carries the metric, value, normal range, a plain-language reason, a suggested check and, where applicable, a time-to-exhaustion forecast (Section 5.10).
 
-The 99th percentile means that, by construction, about 1% of normal training minutes would be flagged. This sets the false-alarm budget explicitly instead of hiding it in a `contamination` parameter. A model flag is always an **advisory P2** signal: the models cannot raise a P1 on their own, because an anomaly is not proof of a fault.
+The 99th percentile means that, by construction, about 1% of normal training minutes would be flagged. This sets the false-alarm budget explicitly instead of hiding it in a `contamination` parameter. A model flag is always an **advisory P2** signal: the models cannot raise a P1 on their own, because an anomaly is not proof of a fault. Section 7.9.5 shows the cost of this rule: V14's 34-minute early warning was a P2 and was therefore not e-mailed.
 
 ## 8.3 From Score to Operator Alert
 
@@ -1733,7 +1887,7 @@ Figure 8.1 shows the full decision process; each stage below corresponds to a st
 
 ![Figure 8.1: Decision process from a telemetry sample to an operator alert, as implemented in the dashboard alert engine.](research-report-embedded-images/research-report-figure-09.png)
 
-1. **Evidence.** For every node and cycle, the engine collects evidence from four separate sources: availability, static thresholds, Isolation Forest (V7) and LSTM (V8). Each item records its source, metric, value, threshold and a one-line summary. The sources are never combined into a fabricated consensus score.
+1. **Evidence.** For every node and cycle, the engine collects evidence from separate sources. Each item records its source, metric, value, threshold and a one-line summary, and the sources are never combined into a fabricated consensus score. Until 22 November the model sources were Isolation Forest (V7) and LSTM (V8), as replayed in Section 8.5. Since 23 November the sources that can open incidents are availability, static thresholds, Slurm and **V14**; V7 feeds a drift tracker and V8 a forecast summary, and neither opens incidents.
 2. **Persistence.** An alert is confirmed only after evidence is present for **2 consecutive cycles** (`persistence_ticks = 2`). A single noisy minute is therefore never sent to an administrator. Availability failures (`up = 0`, Slurm DOWN) bypass persistence and are confirmed immediately.
 3. **Priority and reason.** The confirmed alert takes the highest priority present (P1 before P2). Its primary reason is chosen with telemetry evidence listed before model flags. The title follows the format `[P2] compute001: Normalized 1m load 1.92x cores (>= 1.25x)`.
 4. **Suggested investigation.** Every event type maps to a ready-to-run diagnostic command (`RECOMMENDED_CHECKS_BY_EVENT`). For example, memory pressure suggests `free -h && ps aux --sort=-%mem | head && dmesg -T | grep -i oom`, and high I/O wait suggests `iostat -xz 1 3`.
@@ -1801,7 +1955,7 @@ These per-day figures cover the whole test period, including the degraded post-r
 
 ## 8.6 Operational-Readiness Assessment
 
-Table 8.3 assesses the dashboard against the requirements for a usable alert workflow. Each requirement is marked as *implemented and demonstrated*, *implemented (code and tests; not demonstrated live)* or *partial/planned*. The evidence column says what supports the rating.
+Table 8.3 assesses the dashboard against the requirements for a usable alert workflow. Each requirement is marked as *implemented and demonstrated*, *implemented and tested* or *partial*. The evidence column says what supports the rating.
 
 **Table 8.3: Operational-readiness requirements and evidence.**
 
@@ -1809,15 +1963,16 @@ Table 8.3 assesses the dashboard against the requirements for a usable alert wor
 | --- | --- | --- | --- |
 | Alert identification | Identify the affected node | Implemented and demonstrated | Every episode and notification carries `node_id` (Figure 8.4; sample notifications below) |
 | Timestamp | Show when the alert started | Implemented and demonstrated | Episode `start_utc` and `last_seen_utc`; "Started" time in Incident Management |
-| Explanation | Show the contributing metrics or features | Partial | Static alerts show metric, value and threshold. Model alerts show the score and threshold plus the telemetry snapshot, but not per-feature contributions |
+| Explanation | Show the contributing metrics or features | Implemented and demonstrated for V14 and static rules; partial for V7/V8 | V14 alerts state the metric, value, limit or normal range, reason and forecast (e.g. "memory rising 19 points, limit 10; memory rising fast with no job computing; reaches 95% in ~16 min", incident #258, 29 Nov). V7/V8 show only score and threshold |
 | Investigation guidance | Suggest what to inspect | Implemented and demonstrated | `RECOMMENDED_CHECKS_BY_EVENT` command for each event type; "Recommended Diagnostic Check" panel |
-| Notification | Send an external notification | Implemented (code and tests) | Webhook (`ALERT_WEBHOOK_URL`) for P1/P2; Brevo email for new P1 episodes. Payloads captured in the replay; no live delivery receipt is archived |
+| Notification | Send an external notification | Implemented and demonstrated live | Brevo e-mail for new P1 episodes: 87 deliveries recorded 24–29 Nov with sent timestamps (`analysis/inputs/holdout_2026-11-29/dash_emails.csv.gz`). Gap: P2 early warnings are not e-mailed (Section 7.9.5) |
 | Alert grouping | Combine related alerts | Implemented and validated | Episodes per node and event type; 471 confirmed minutes became 192 episodes (Table 8.2) |
 | Cooldown | Prevent repeated notifications | Implemented and validated | 30-minute per-node cooldown: 192 → 72 notifications (Table 8.2) |
 | Authentication | Restrict dashboard access | Implemented and demonstrated | Invitation-only accounts, email one-time-code sign-in, roles, audit trail; backend authorisation; API keys on model services |
 | Telemetry health | Identify missing, stale or unavailable metrics | Implemented and tested | Stale after 120 s (P2); `up = 0` (P1); "Prometheus offline" state; model freshness in the Models Centre; unit tests |
 | Maintenance awareness | No alerts for drained or maintained nodes | Implemented and tested | Slurm `DRAIN`/`MAINT` suppresses alerts (unit test) |
-| Workload-aware notification | Avoid notifying healthy jobs | Evaluated offline; not yet in code | Slurm-benchmark gate in Table 7.18; to be added to `alert_engine.py` |
+| Workload-aware notification | Avoid notifying healthy jobs | Partial | The held-out healthy job raised no incident (Section 7.9.4). Over 23–29 Nov, 73 of 90 incidents opened during Slurm jobs, mostly P2 load alerts on healthy benchmarks; none of those was e-mailed |
+| Early warning reaches the administrator | Warn before a failure, with time to act | Partial | V14 incident 34 min before an out-of-memory kill; first e-mail 2 min before (Section 7.9.2) |
 
 **Sample notification payloads**, captured from the alert-engine replay of 31 October test data:
 
@@ -1858,13 +2013,16 @@ Table 8.3 assesses the dashboard against the requirements for a usable alert wor
 | --- | --- | --- |
 | Static thresholds | Precise, explainable alerts for hard limits and availability (`up = 0`, stale telemetry, full filesystems) | Missed all 7 real events; on the synthetic data, CPU rules caused 29 false alarms per day |
 | Isolation Forest (V6/V7) | Strongest detector when labels are complete (synthetic F1 0.842); earliest warning of gradual failures; V7 detected all 7 real events, including the journald failure | Flags 57–100% of minutes in some benchmark runs; highest alert volume (V7) |
-| LSTM (V8 / residual detector) | Detected all 7 real events; tolerates running jobs (6% of minutes after the first five); forecasts CPU, load and network 60 minutes ahead | Misses slow drifts it learns to predict (synthetic thermal faults); needs 30–60 minutes of history |
+| LSTM (V8 / residual detector) | Detected all 7 real events; tolerates running jobs (6% of minutes after the first five); forecasts CPU, load and network 60 minutes ahead | Misses slow drifts it learns to predict (synthetic thermal faults); needs 30–60 minutes of history; on live data its warning score exceeded its threshold every minute (Section 7.9.3) |
+| V14 detector | Only component to warn early on held-out failures (35.6 and 20.5 min); accurate memory forecast; every alert explains itself and suggests a check | Flags many node-minutes before the alert engine (15–86% per node, 22–28 Nov), including persistent collector and I/O-stall flags; covers only failure modes it has rules or rarity checks for |
 
-**Sensitivity is not the same as usefulness.** V7 had the highest minute-level recall (0.585) but also the highest notification volume. The LSTM matched its event detection with far fewer workload alerts, and the static rules were quietest but detected nothing. Choosing the most sensitive model, or the quietest, would each have been wrong. The recommended configuration combines three parts:
+**Sensitivity is not the same as usefulness.** V7 had the highest minute-level recall (0.585) but also the highest notification volume. The LSTM matched its event detection with far fewer workload alerts, and the static rules were quietest but detected nothing. Choosing the most sensitive model, or the quietest, would each have been wrong. The October evaluation recommended static rules for hard limits, the LSTM for notifications and V7 for investigation. The live, held-out evidence of Section 7.9 changes that recommendation:
 
-- static and availability rules for hard limits;
-- the LSTM at q = 99.5, k = 2 for notifications;
-- Isolation Forest V7 on the dashboard for investigation.
+- **V14 for incidents**, because it was the only component that gave a usable warning and explained it;
+- **static and availability rules** for hard limits and missing telemetry;
+- **LSTM V8 forecasts** as context only, because its warning score does not separate normal from abnormal on live data;
+- **Isolation Forest V7** as an experimental drift indicator only, until it is recalibrated on November data;
+- **e-mail for V14 incidents that carry a time-to-exhaustion forecast**, which would have turned a 2-minute e-mail warning into a 32-minute one.
 
 ## 9.2 Comparison with the Research Objectives
 
@@ -1876,7 +2034,7 @@ Table 8.3 assesses the dashboard against the requirements for a usable alert wor
 | 6. Clean, organise and label the data | Achieved | DuckDB pipeline; labelling rules (Section 4.8) |
 | 7. Train models that separate normal and abnormal behaviour | Achieved for anomaly detection | Tables 7.13 and 7.14 |
 | 8. Compare models and score which is most accurate | Achieved | Three-model comparison on identical data (Section 7.5); six-algorithm benchmark; synthetic comparison |
-| 9. Dashboard with live health and warnings before failure | Dashboard achieved; warning *before* failure demonstrated on synthetic data only | Chapters 8 and 7.7 |
+| 9. Dashboard with live health and warnings before failure | Achieved for two held-out injected failures (20–36 min of warning on the dashboard); e-mail warning only 2 min ahead; hours-ahead warning shown on synthetic data only | Sections 7.8, 7.9 and Chapter 8 |
 
 ## 9.3 Relation to Previous Work
 
@@ -1897,10 +2055,14 @@ This chapter sets out the limits of the evidence and how each one affects the in
 | Virtualised rather than bare-metal hardware (*construct, external*) | KVM guests hide the physical topology, CPU frequency and noisy neighbours | Contention from co-hosted VMs may appear as unexplained anomalies; results may differ on bare metal | Stated as a limitation; no physical-host claims |
 | Missing hardware sensors (*construct validity*) | No CPU temperature, fan, power, DIMM or SMART data inside the guests | Thermal, power and disk-hardware faults cannot be detected on the cluster. On the synthetic data, removing temperature cut thermal-fault detection from 77.9% to 60.2% | Claims limited to OS-level telemetry; thermal results are synthetic only |
 | Incomplete workload labels (*internal validity*) | Only Slurm benchmark runs are labelled; other user activity is not | Some "idle-minute false alarms" are real but unrecorded work, so false-alarm rates are upper bounds | Activity check showed 75% of idle-minute flags coincide with measurable activity; reported separately |
-| Reused test partition (*internal validity*) | The October test period was inspected during earlier model selection (V6/V7) | Comparisons on it may be slightly optimistic for V6/V7 | Thresholds fixed by the 99th-percentile rule, never tuned on test minutes; November register kept as an untouched set |
+| Reused test partition (*internal validity*) | The October test period was inspected during earlier model selection (V6/V7) | Comparisons on it may be slightly optimistic for V6/V7 | Thresholds fixed by the 99th-percentile rule, never tuned on test minutes; held-out experiments run after the models were locked (Section 7.9) |
 | Synthetic-to-real gap (*external validity*) | Synthetic failures degrade over 2–9 hours with clean labels | Synthetic warning times (median 4.9 h) cannot be transferred to the real cluster | Synthetic and real results always reported separately |
 | Re-implemented LSTM (*construct validity*) | The identical-data comparison uses a one-step residual LSTM, not the multi-horizon V8 service | Absolute LSTM numbers may differ from the deployed V8 | V8 notebook results reported separately (Table 7.13); same features and baseline as the other detectors |
 | Generalisation to other HPC architectures (*external validity*) | One cluster, one scheduler, Ethernet and NFS, CPU-only workloads | GPU, InfiniBand, Lustre or very large clusters may behave differently | Method and code published for replication |
+| Few held-out failures (*conclusion validity*) | The held-out validation contains two failures and one healthy job, all on 29 November | The 35.6 and 20.5-minute warnings are examples, not a warning-time distribution | Reported as examples; repetition listed as future work |
+| Rules written for the failure modes tested (*construct validity*) | V14's memory-surge and file-descriptor-leak rules were designed with these failure modes in mind | Held-out tests of exactly these modes favour V14; untested modes (sudden crashes, network or storage faults) may be missed | Models locked and fingerprinted before the test; static rules and V7/V8 scored on the same events; untested modes stated in Section 7.9.7 |
+| Injected rather than natural failures (*construct validity*) | The leaks were deliberate and paced to fail in 25–40 minutes | Natural leaks may be faster or slower, and warning times scale with the leak rate | Real failure mechanisms used (kernel OOM kill, descriptor-limit crash); rates documented |
+| Lost telemetry (*internal validity*) | Prometheus's 10 GiB limit removed telemetry before 6 Nov 18:00 UTC | Seven November experiments could not be scored | Reported as *recorded but not evaluated*; offline export retained for future scoring |
 
 # 11. Conclusion and Future Work
 
@@ -1909,9 +2071,10 @@ This chapter sets out the limits of the evidence and how each one affects the in
 1. **A complete telemetry-to-alert system was built and runs on the cluster.** It covers Prometheus collection, a counter-aware DuckDB feature pipeline, Isolation Forest (V6/V7) and LSTM (V8) services, an alert engine and an authenticated dashboard. It is documented to the level needed for replication.
 2. **Anomaly detection is demonstrated on real telemetry.** On identical test data, the per-node Isolation Forest and the LSTM detected all seven registered events within about two minutes of onset; the static-threshold policy detected none.
 3. **Metric forecasting is demonstrated for selected metrics.** The LSTM V8 forecasts network, CPU and load 60 minutes ahead with 27–44% less error than persistence. ARIMA forecasts the hourly anomaly score with 5.1% MAPE.
-4. **Failure prediction is demonstrated only on the synthetic benchmark.** All 36 gradual failures were warned 1.9–8.3 hours ahead. It is not yet validated on the real cluster, where every recorded event was abrupt.
-5. **False alarms come mainly from healthy job start-ups and unrecorded activity.** Persistence, grouping and cooldown reduce raw alert minutes by 86–91% before they reach an administrator. A Slurm-aware gate removes about three-quarters of the remaining workload alerts.
-6. **Each model has a distinct, evidence-based role.** Static rules handle hard limits and availability; the LSTM is the best balance for notifications; Isolation Forest V7 supports investigation.
+4. **Multi-hour failure prediction is demonstrated only on the synthetic benchmark.** All 36 gradual synthetic failures were warned 1.9–8.3 hours ahead; these times are not claimed for the real cluster.
+5. **A real-cluster early warning was demonstrated on held-out experiments, at a scale of minutes, not hours.** With every model locked, the deployed V14 detector warned 35.6 minutes before an out-of-memory kill and 20.5 minutes before a file-descriptor crash, and forecast the time to 95% memory within 2 minutes (Section 7.9). The dashboard showed the warning 34 minutes ahead, but the e-mail policy (P1 only) informed the administrator only 2 minutes ahead. These are two injected gradual failures, not a general warning time.
+6. **False alarms come mainly from healthy workloads.** On the live dashboard an administrator received about 14 incidents a day (2.4 of them e-mailed) during a benchmark week; 73 of 90 incidents opened while a Slurm job was running, mostly CPU and load alerts on healthy HPL and HPCG runs. A demanding held-out healthy job raised no incident. Offline, persistence, grouping and cooldown reduce raw alert minutes by 86–91% before they reach an administrator. A Slurm-aware gate removes about three-quarters of the remaining workload alerts.
+7. **Each model has a distinct, evidence-based role.** In the deployed system, V14 is the only learned model that raises incidents, because it was the only component that warned early and explained why; static rules handle hard limits and availability; LSTM V8 provides forecasts as context; Isolation Forest V7 is retained only as a drift indicator, because on live data it flags most idle minutes (Section 7.9.3 and `reports/Model_Roles_and_Complementarity.md`).
 
 ## 11.2 Research Contribution
 
@@ -1919,11 +2082,15 @@ The work shows that a lightweight, open-source monitoring pipeline (Prometheus, 
 
 ## 11.3 Future Work
 
-1. **November evaluation.** Export the 1–11 November telemetry and score the 15 registered experiments with the frozen models. Report the first alert, lead time and response time for each experiment, especially the gradual memory leak, file-descriptor leak and NFS metadata storm.
-2. **Slurm gate in production.** Implement the gate in `alert_engine.py` for all Slurm jobs, not just benchmarks, and measure notifications per day on live data.
-3. **Longer baseline.** Collect a longer normal baseline containing many successful benchmark runs, then retrain the workload-aware models.
-4. **Per-feature explanations.** Add per-feature contributions to model alerts, for example the largest standardised residuals or SHAP values.
-5. **Real failure prediction.** Define a real-cluster failure-prediction task, with a target event set and horizon, once enough gradual incidents are recorded.
+1. **Score the earlier November experiments.** Replay the frozen V14 detector over the 6 and 11 November experiments (`analysis/v14_replay.py`), and score the six 2–5 November compute-node experiments from the offline raw export.
+2. **Repeat the held-out validation at larger scale.** More gradual failures (memory, descriptors, disk filling, NFS slowdown), sudden failures with no precursor, and healthy jobs run on their own, so that warning times and false-alarm rates can be reported as distributions.
+3. **E-mail early warnings.** Send V14 incidents that carry a time-to-exhaustion forecast under one hour, with the existing cooldown, and group incidents by node and fault type or by Slurm job rather than by time window (Section 7.9.5).
+4. **Remove persistent rule-level noise.** Fix the constant head-node collector count, the compute001 I/O-stall flag (fit per-node PSI limits with the existing `fit_psi_limits()`), and fetch `node_filefd_maximum` so the descriptor-exhaustion forecast can fire.
+5. **Store LSTM forecasts.** Save the deployed LSTM V8 forecasts so their accuracy during incidents can be evaluated.
+6. **Slurm gate in production.** Implement the gate in `alert_engine.py` for all Slurm jobs, not just benchmarks, and measure notifications per day on live data.
+7. **Longer baseline.** Collect a longer normal baseline containing many successful benchmark runs, then retrain the workload-aware models.
+8. **Per-feature explanations.** Add per-feature contributions to model alerts, for example the largest standardised residuals or SHAP values.
+9. **Real failure prediction.** Define a real-cluster failure-prediction task, with a target event set and horizon, once enough gradual incidents are recorded.
 
 # References
 
@@ -1995,8 +2162,12 @@ Yoo, A.B., Jette, M.A. and Grondona, M. (2003) 'SLURM: Simple Linux Utility for 
 | Notification grouping and cooldown validation | Section 8.5 | Engine replay: 805 → 471 → 192 → 72 notifications |
 | Alerts per node per hour; before and after persistence; grouping | Table 7.17 | 0.03–0.37 notifications per node per hour |
 | Early-warning clarification (three capabilities) | Sections 1.6, 7.7, 7.8 | Event type, onset, first alert, lead time, actionability; synthetic and real reported separately |
-| November experiments | Sections 6.7 and 7.9 | 15 registered experiments; evaluation protocol; telemetry export pending |
-| Dashboard and operational readiness | Section 8.6 | Requirement table (implemented or planned); screenshots; notification payloads |
+| November experiments | Sections 6.7 and 7.9.6 | 15 registered experiments; 8 still scorable; 7 lost to Prometheus retention |
+| Real-cluster early-warning example: first warning, failure, response time | Section 7.9.2, Figure 7.9 | Memory leak: warning 35.6 min before OOM kill; dashboard 34 min; e-mail 2 min |
+| Held-out evaluation on fresh experiments | Section 7.9.1 | Models fingerprinted before three experiments on 29 Nov |
+| Separate alerts per typical day (live) | Section 7.9.4, Table 7.23 | 14.2 incidents/day; 2.4 e-mailed; 73 of 90 during Slurm jobs |
+| What each model contributes (deployed) | Sections 5.6, 7.9.3; `reports/Model_Roles_and_Complementarity.md` | V14 incidents; LSTM forecasts; V7 drift; static limits |
+| Dashboard and operational readiness | Section 8.6 | Requirement table with evidence for each requirement; screenshots; live e-mail deliveries; notification payloads |
 | Methodology and reproducibility | Sections 4.2, 4.8, 6.9 | Provenance, labelling rules, splits, hyperparameters, thresholds, deployment |
 | Limitations and threats to validity | Chapter 10 | Eleven threats, each with its effect on interpretation |
 | Hardware sensor limitation | Sections 6.9, 10 | No `hwmon`, DIMM or SMART data; no hardware-fault claims |
@@ -2012,8 +2183,13 @@ Yoo, A.B., Jette, M.A. and Grondona, M. (2003) 'SLURM: Simple Linux Utility for 
 | `analysis/events_final.py` | Per-event first-alert times (Table 7.19) |
 | `analysis/replay_engine.py` | Replay through the dashboard `SmartAlertEngine` (Table 8.2) |
 | `analysis/figs_final.py` | Figures for the real-cluster evaluation |
+| `analysis/holdout_eval.py` | Held-out experiments and live alert burden (Tables 7.22–7.23) |
+| `analysis/figs_holdout.py` | Figure 7.9 |
+| `analysis/v14_replay.py` | Replay of the frozen V14 runner over past windows (scratch state only) |
+| `analysis/inputs/holdout_2026-11-29/` | Exported live scores, incidents, e-mail log, Prometheus 1-minute data, logs and model fingerprints |
+| `Fault Injections/scripts/held_out_2026-11-29/` | Experiment scripts and procedure |
 | `analysis/outputs/` | All result tables (CSV/JSON) |
-| `data/events_november_2026.csv` | Labelled November register |
+| `data/events_november_2026.csv` | Labelled November register, including the 29 November held-out experiments |
 | `models/V5 model/01–05` | Synthetic-dataset notebooks |
 | `models/V7 model 1/` | Feature engineering (V6), Isolation Forest (V6/V7) and LSTM (V8) notebooks |
 
