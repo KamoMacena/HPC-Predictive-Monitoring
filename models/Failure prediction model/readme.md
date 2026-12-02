@@ -1,6 +1,6 @@
-# HPC Failure Prediction and Early-Warning System
+# HPC Failure Prediction 
 
-A machine-learning-based failure-prediction and early-warning system for a four-node HPC cluster.
+A machine-learning-based failure-prediction model.
 
 The system learns what normal cluster behaviour looks like, identifies unusual node behaviour, explains potential problems, estimates how much time remains before resources are exhausted, and maintains a library of confirmed historical incidents.
 
