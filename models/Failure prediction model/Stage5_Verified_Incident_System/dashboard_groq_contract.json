@@ -1,0 +1,166 @@
+{
+  "schema_version": "stage5.dashboard_contract.v1",
+  "authentication": {
+    "header": "Authorization",
+    "value": "Bearer <STAGE5_API_TOKEN>",
+    "note": "Required when STAGE5_API_TOKEN is configured. Use HTTPS/TLS and do not put the token in browser JavaScript. Prefer a trusted dashboard backend as the API client."
+  },
+  "telemetry_ingest": {
+    "method": "POST",
+    "path": "/api/v1/telemetry/minute",
+    "frequency": "one record per node per minute",
+    "example": {
+      "node_id": "compute001",
+      "timestamp_utc": "2026-11-29T12:00:00Z",
+      "telemetry_present": true,
+      "metrics": {
+        "cpu_busy_pct": 62.1,
+        "cpu_iowait_pct": 8.4,
+        "load1": 3.2,
+        "load5": 2.7,
+        "mem_available_pct": 31.5,
+        "root_used_pct": 68.0,
+        "disk_read_mb_s": 12.4,
+        "disk_write_mb_s": 3.1,
+        "shared_mounts_missing": 0,
+        "slurm_jobs_running": 2
+      }
+    },
+    "requirements": [
+      "Use the Stage 5 feature names documented in stage5_core.PREFERRED_FEATURES.",
+      "Send UTC timestamps with an explicit Z or UTC offset.",
+      "Keep sending minutes continuously so the service has a 180-minute warm-up history before an incident."
+    ]
+  },
+  "alert_candidate": {
+    "method": "POST",
+    "path": "/api/v1/incidents/candidates",
+    "example": {
+      "node_id": "headnode",
+      "alert_id": "A0042",
+      "trigger_utc": "2026-11-29T12:05:00Z",
+      "alert_sources": [
+        "model",
+        "rules"
+      ],
+      "severity": "critical",
+      "message": "Shared drive unavailable and protected service memory pressure detected",
+      "log_evidence": [
+        {
+          "timestamp_utc": "2026-11-29T12:05:00Z",
+          "source": "journald",
+          "unit": "nfs-ganesha.service",
+          "event_class": "oom_kill",
+          "message": "Out of memory: Killed process 2210 (ganesha.nfsd)",
+          "task_memcg": "/system.slice/nfs-ganesha.service",
+          "pid": 2210
+        }
+      ],
+      "job_evidence": [
+        {
+          "job_id": "812",
+          "node_id": "headnode",
+          "start_utc": "2026-11-29T11:55:00Z",
+          "end_utc": "2026-11-29T12:10:00Z",
+          "state": "RUNNING",
+          "kind": "slurm",
+          "is_test": false
+        }
+      ]
+    },
+    "response_example": {
+      "candidate_id": "<generated-uuid>",
+      "capture_state": "awaiting_post",
+      "pre_window_minutes": 180,
+      "post_window_minutes": 30,
+      "duplicate": false
+    },
+    "correlation_policy": "The API correlates the submitted log evidence with supplied Slurm job intervals. Job overlap is context only; it does not automatically classify the event as a workload failure or infrastructure incident."
+  },
+  "capture_finalization": {
+    "method": "POST",
+    "path": "/api/v1/captures/finalize",
+    "note": "Call periodically. Candidates close at trigger_utc + 30 elapsed minutes, even if telemetry stops. Missing post minutes remain missing and full-window matching is disabled when post_complete is false."
+  },
+  "operator_review": {
+    "method": "POST",
+    "path": "/api/v1/incidents/candidates/{candidate_id}/decision",
+    "allowed_decisions": [
+      "confirmed_infrastructure",
+      "confirmed_controlled_test",
+      "workload_failure",
+      "maintenance",
+      "false_positive",
+      "unresolved"
+    ],
+    "example": {
+      "decision": "confirmed_infrastructure",
+      "event_class": "oom_kill",
+      "cause": "OOM killed the protected NFS-Ganesha service",
+      "event_start_utc": "2026-11-29T12:05:00Z",
+      "event_end_utc": "2026-11-29T12:08:00Z",
+      "reviewer": "cluster-operator",
+      "notes": "Checked kernel cgroup, Ganesha journal, shared-mount impact and overlapping Slurm jobs."
+    },
+    "admission_policy": "Only confirmed_infrastructure and confirmed_controlled_test are admitted to separate retrieval scopes. Workload failures, maintenance, false positives and unresolved candidates are excluded. A later correction is audited and removes an incorrectly admitted case."
+  },
+  "historical_matches": {
+    "method": "GET",
+    "path": "/api/v1/incidents/matches?node_id=headnode&alert_time=2026-11-29T12:05:00Z&mode=pre&top_k=3",
+    "modes": {
+      "pre": "Uses the 180-minute lead-up and can run when the alert fires.",
+      "full": "Uses the lead-up plus 30 minutes after the event. Requires a complete post-event window."
+    },
+    "response_groups": [
+      "infrastructure",
+      "controlled_tests"
+    ],
+    "separation": "Node role and event scope are filtered independently. Workload and maintenance cases are not returned as infrastructure matches."
+  },
+  "groq_context": {
+    "method": "GET",
+    "path": "/api/v1/incidents/candidates/{candidate_id}/groq-context",
+    "example": {
+      "schema_version": "stage5.groq_context.v1",
+      "instructions": "Explain the alert using only supplied facts. Historical similarity is supporting context, not proof. Keep infrastructure failures separate from controlled tests and user workload failures. If evidence is ambiguous, state that and use low confidence. Do not invent a root cause.",
+      "alert": {
+        "alert_id": "A0042",
+        "node_id": "headnode",
+        "node_role": "headnode",
+        "trigger_utc": "2026-11-29T12:05:00Z",
+        "sources": [
+          "model",
+          "rules"
+        ],
+        "severity": "critical",
+        "message": "Shared drive unavailable and protected service memory pressure detected"
+      },
+      "historical_matches": {
+        "infrastructure": {
+          "status": "provisional_nearest_neighbours",
+          "matches": []
+        },
+        "controlled_tests": {
+          "status": "no_prior_incidents",
+          "matches": []
+        }
+      },
+      "log_evidence": [],
+      "job_evidence": [],
+      "job_correlation": [],
+      "capture_quality": {
+        "pre_rows": 180,
+        "post_rows": 30,
+        "pre_complete": true,
+        "post_complete": true
+      },
+      "safety_note": "Do not treat a nearest neighbour as a confirmed cause; cite the event ID and observed evidence."
+    },
+    "dashboard_backend_note": "The Stage 5 API returns a Groq-ready context package; it does not call Groq and does not store a Groq API key. The trusted dashboard backend should send this JSON to Groq using its server-side GROQ_API_KEY and validate the JSON response before display."
+  },
+  "operator_review_queue": {
+    "method": "GET",
+    "path": "/api/v1/incidents/review-queue?limit=100",
+    "note": "Returns candidates awaiting review, including capture completeness and Slurm job correlations. Pending candidates are not yet part of the incident library."
+  }
+}
