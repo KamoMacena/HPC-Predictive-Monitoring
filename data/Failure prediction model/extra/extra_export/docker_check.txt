@@ -1,0 +1,48 @@
+===== headnode
+grafana | grafana/grafana | Up 6 days
+prometheus | prom/prometheus | Up 6 days
+node-exporter | prom/node-exporter | Up 6 days
+===== compute001
+node-exporter | 1b4e4438faca | Exited (143) 2 weeks ago
+quirky_rubin | hello-world | Exited (0) 6 weeks ago
+node-exporter-before-pilot | prom/node-exporter | Restarting (1) 59 seconds ago
+goofy_hamilton | hello-world | Exited (0) 6 weeks ago
+--- last 30 lines from 7aa4a97d5446
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=loadavg
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=mdadm
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=meminfo
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=netclass
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=netdev
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=netstat
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=nfs
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=nfsd
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=nvme
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=os
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=powersupplyclass
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=pressure
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=rapl
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=schedstat
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=selinux
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=sockstat
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=softnet
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=stat
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=tapestats
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=textfile
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=thermal_zone
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=time
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=timex
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=udp_queues
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=uname
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=vmstat
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=watchdog
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=xfs
+time=2026-11-29T13:26:49.124Z level=INFO source=node_exporter.go:142 msg=zfs
+time=2026-11-29T13:26:49.125Z level=ERROR source=node_exporter.go:248 msg="listen tcp :9100: bind: address already in use"
+===== compute002
+node-exporter | prom/node-exporter | Exited (143) 4 weeks ago
+beautiful_einstein | hello-world | Exited (0) 6 weeks ago
+goofy_hamilton | hello-world | Exited (0) 6 weeks ago
+===== compute003
+node-exporter | prom/node-exporter | Exited (143) 4 weeks ago
+gracious_aryabhata | hello-world | Exited (0) 6 weeks ago
+goofy_hamilton | hello-world | Exited (0) 6 weeks ago

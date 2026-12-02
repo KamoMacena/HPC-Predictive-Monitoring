@@ -1,0 +1,2 @@
+SlurmctldLogFile        = /var/log/slurm/slurmctld.log
+SlurmdLogFile           = /var/log/slurm/slurmd.log

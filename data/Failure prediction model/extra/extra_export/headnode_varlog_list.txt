@@ -1,0 +1,21 @@
+-rw-r----- 1 syslog adm     0 Nov 29 00:00 /var/log/kern.log
+-rw-r----- 1 syslog adm   69M Nov 27 14:05 /var/log/kern.log.1
+-rw-r----- 1 syslog adm  263K Nov 21 23:03 /var/log/kern.log.2.gz
+-rw-r----- 1 syslog adm   115 Nov 10 22:52 /var/log/kern.log.3.gz
+-rw-r----- 1 syslog adm   229 Nov  7 18:37 /var/log/kern.log.4.gz
+-rw-r----- 1 syslog adm  6.3M Nov 29 13:27 /var/log/syslog
+-rw-r----- 1 syslog adm  214M Nov 29 00:00 /var/log/syslog.1
+-rw-r----- 1 syslog adm  5.2M Nov 22 00:00 /var/log/syslog.2.gz
+-rw-r----- 1 syslog adm  1.6M Nov 15 00:00 /var/log/syslog.3.gz
+-rw-r----- 1 syslog adm  155K Nov  8 00:00 /var/log/syslog.4.gz
+
+/var/log/ganesha:
+total 32K
+-rw-r--r-- 1 root root 1.5K Nov 29 10:20 ganesha.log
+-rw-r--r-- 1 root root 1.6K Oct 16 23:02 ganesha.log-20261018.gz
+-rw-r--r-- 1 root root   20 Oct 18 00:00 ganesha.log-20261025.gz
+-rw-r--r-- 1 root root 2.5K Oct 31 12:16 ganesha.log-20261101.gz
+-rw-r--r-- 1 root root 3.6K Nov  7 22:18 ganesha.log-20261108.gz
+-rw-r--r-- 1 root root  363 Nov 13 23:28 ganesha.log-20261115.gz
+-rw-r--r-- 1 root root 2.1K Nov 21 23:03 ganesha.log-20261122.gz
+-rw-r--r-- 1 root root 2.3K Nov 27 15:46 ganesha.log-20261129.gz

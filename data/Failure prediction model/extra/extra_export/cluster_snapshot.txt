@@ -1,0 +1,33 @@
+===== headnode
+4
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.9Gi       483Mi       3.0Mi       2.4Gi       2.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        97G   81G   16G  84% /
+/dev/vda1        97G   81G   16G  84% /
+/dev/vda1        97G   81G   16G  84% /
+ 13:29:30 up 6 days,  2:37, 285 users,  load average: 1.46, 0.93, 0.66
+===== compute001
+8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       542Mi        13Gi       3.0Mi       1.8Gi        14Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  101G   45G  70% /
+/dev/root       146G  101G   45G  70% /
+ 13:29:31 up 6 days,  2:35, 14 users,  load average: 0.01, 0.02, 0.00
+===== compute002
+8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       481Mi       8.5Gi       0.0Ki       6.7Gi        14Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   87G   59G  60% /
+/dev/root       146G   87G   59G  60% /
+ 13:29:31 up 6 days,  2:34,  1 user,  load average: 0.00, 0.00, 0.00
+===== compute003
+8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       531Mi       6.7Gi       0.0Ki       8.5Gi        14Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   87G   59G  60% /
+/dev/root       146G   87G   59G  60% /
+ 13:29:31 up 6 days,  3:58,  2 users,  load average: 0.00, 0.00, 0.00

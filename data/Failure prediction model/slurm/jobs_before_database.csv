@@ -1,0 +1,72 @@
+job_id,name,application,nodes,cpus,submit_utc,start_utc,end_utc,state,exit_code,workdir,kind,source,end_source,confidence
+1,,,compute001,1.0,2026-10-16 23:19:49.128,2026-10-16 23:53:43.424000,2026-10-16 23:53:43.448000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+2,,,compute001,,2026-10-21 19:12:24.883,2026-10-21 19:12:25.601000,2026-10-21 19:12:25.624000,FAILED,127.0,,batch,slurm_controller_log,controller_log,exact
+3,,,compute001,1.0,2026-10-21 19:13:30.729,2026-10-21 19:13:31.365000,2026-10-21 19:13:31.385000,FAILED,127.0,,batch,slurm_controller_log,controller_log,exact
+4,,,compute002,1.0,2026-10-21 19:17:18.524,2026-10-21 19:17:18.701000,2026-10-21 19:17:18.744000,FAILED,127.0,,batch,slurm_controller_log,controller_log,exact
+S001,stress-ng --cpu 2 --timeout 30s,stress-ng,compute002,,,2026-10-21 19:24:02.356184,2026-10-21 19:24:32.356184,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S002,stress-ng --cpu 4 --cpu-load 100 --timeout 120s,stress-ng,compute002,,,2026-10-21 19:25:45.265159,2026-10-21 19:27:45.265159,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S003,stress-ng --cpu 6 --cpu-load 100 --timeout 120s,stress-ng,compute002,,,2026-10-21 19:28:17.440158,2026-10-21 19:30:17.440158,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+5,,,compute[001-003],,,2026-10-21 19:31:20.216000,2026-10-21 19:41:51.003000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact
+S004,stress-ng --io 4 --hdd 2 --hdd-bytes 1G --timeout 60s,stress-ng,"compute001,compute002,compute003",,,2026-10-21 19:43:02.550182,2026-10-21 19:44:02.550182,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S005,stress-ng --sock 4 --timeout 60s,stress-ng,"compute001,compute002,compute003",,,2026-10-21 19:45:20.939128,2026-10-21 19:46:20.939128,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+6,h2-validation-6,dftbplus,compute002,,2026-10-28 20:31:50.411,2026-10-28 20:31:50.783000,2026-10-28 20:31:53.062000,FAILED,127.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+7,h2-validation-7,dftbplus,compute002,1.0,2026-10-28 20:37:31.244,2026-10-28 20:37:31.324000,2026-10-28 20:37:31.941000,COMPLETED,0.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+8,caffeine-8,dftbplus,compute002,4.0,2026-10-28 20:46:40.899,2026-10-28 20:46:41.205000,2026-10-28 20:46:42.330000,COMPLETED,0.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+9,medium-9,dftbplus,compute002,4.0,2026-10-28 20:53:37.320,2026-10-28 20:53:37.814000,2026-10-28 21:05:39.795000,COMPLETED,0.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+10,,,compute003,4.0,2026-10-29 10:52:25.077,2026-10-29 10:52:25.832000,2026-10-29 10:52:28.029000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+11,,,compute[001-002],4.0,2026-10-29 11:03:10.692,2026-10-29 11:03:10.728000,2026-10-29 11:23:25.430000,TIMEOUT,,,batch,slurm_controller_log,node_daemon_log,exact
+12,small-12,dftbplus,compute001,,2026-10-29 15:39:53.699,2026-10-29 15:39:53.736000,2026-10-29 15:39:53.945000,FAILED,1.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+13,small-13,dftbplus,compute001,2.0,2026-10-29 15:41:56.546,2026-10-29 15:41:57.303000,2026-10-29 15:41:58.669000,COMPLETED,0.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+14,ascot-medium-14,ascot5,compute002,4.0,2026-10-29 21:23:35.943,2026-10-29 21:23:35.989000,2026-10-29 21:23:36.265000,FAILED,1.0,/home/ubuntu/benchmarks/ascot5/logs,batch,slurm_controller_log,controller_log,exact
+15,ascot-medium-15,ascot5,compute002,4.0,2026-10-29 21:27:55.191,2026-10-29 21:27:55.355000,2026-10-29 21:28:06.882000,COMPLETED,0.0,/home/ubuntu/benchmarks/ascot5/logs,batch,slurm_controller_log,controller_log,exact
+16,,,compute[001-003],,,2026-10-30 13:02:30.760000,2026-10-30 13:02:30.848000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact
+17,hemelb-L-17,hemelb,compute[001-003],18.0,2026-10-30 13:09:40.587,2026-10-30 13:09:41.186000,2026-10-30 13:24:59.519000,TIMEOUT,,/home/ubuntu/benchmarks/hemelb/archive/all-runs/logs,batch,slurm_controller_log,node_daemon_log,exact
+18,,,compute[001-003],,,2026-10-30 13:43:36.616000,2026-10-30 13:43:36.792000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact
+19,,,compute[001-003],,,2026-10-30 13:44:07.240000,2026-10-30 13:44:07.491000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact
+20,,,compute[001-003],,,2026-10-30 13:44:42.218000,2026-10-30 13:44:42.421000,FAILED,1.0,,interactive,slurm_controller_log,controller_log,exact
+21,mpi-test-21,mpi,compute[001-003],18.0,2026-10-30 13:49:42.883,2026-10-30 13:49:43.711000,2026-10-30 13:52:59.967000,TIMEOUT,,/home/ubuntu/archive/mpi-diagnostics,batch,slurm_controller_log,node_daemon_log,exact
+22,mpi-test-22,mpi,compute[001-003],18.0,2026-10-30 13:56:38.903,2026-10-30 13:56:39.272000,2026-10-30 14:01:59.715000,TIMEOUT,,/home/ubuntu/archive/mpi-diagnostics,batch,slurm_controller_log,node_daemon_log,exact
+23,hemelb-L-23,hemelb,compute[001-003],18.0,2026-10-30 14:34:24.023,2026-10-30 14:34:24.370000,2026-10-30 14:34:31.083000,FAILED,255.0,/home/ubuntu/benchmarks/hemelb/archive/all-runs/logs,batch,slurm_controller_log,controller_log,exact
+24,hemelb-L-24,hemelb,compute[001-003],,2026-10-30 14:46:02.445,2026-10-30 14:46:02.681000,2026-10-30 15:16:29.962000,TIMEOUT,,/home/ubuntu/benchmarks/hemelb/archive/all-runs/logs,batch,slurm_controller_log,node_daemon_log,exact
+25,hemelb-L-25,hemelb,compute[001-003],,2026-10-30 15:31:51.920,2026-10-30 15:31:52.872000,2026-10-30 15:33:30.652000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/archive/all-runs/logs,batch,slurm_controller_log,controller_log,exact
+26,hemelb-L-26,hemelb,compute[001-003],6.0,2026-10-30 15:45:00.394,2026-10-30 15:45:00.474000,2026-10-30 15:46:38.808000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/archive/all-runs/logs,batch,slurm_controller_log,controller_log,exact
+27,,,"compute[001,003]",,2026-10-30 16:17:50.355,2026-10-30 16:17:51.097000,2026-10-30 16:37:59.097000,TIMEOUT,,,batch,slurm_controller_log,node_daemon_log,exact
+R001,hands-on work over SSH (unknown),,compute002,,,2026-10-30 17:26:00.000000,2026-10-30 17:31:00.000000,UNKNOWN,,,direct_ssh,busy_cpu_and_ssh_login,cpu_readings,high
+28,,,compute[001-003],,2026-10-30 21:07:00.856,2026-10-30 21:07:01.561000,2026-10-30 21:13:50.432000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+29,ascot-full-node-29,ascot5,compute001,8.0,2026-10-30 21:46:07.673,2026-10-30 21:46:08.310000,2026-10-30 21:46:16.347000,COMPLETED,0.0,/home/ubuntu/benchmarks/ascot5/logs,batch,slurm_controller_log,controller_log,exact
+30,large-480-AC-30,dftbplus,compute[002-003],16.0,2026-10-31 04:05:52.738,2026-10-31 04:05:53.546000,2026-10-31 04:06:17.445000,COMPLETED,0.0,/home/ubuntu/benchmarks/dftbplus/logs,batch,slurm_controller_log,controller_log,exact
+R002,hands-on work over SSH (unknown),,"compute001,compute002",,,2026-10-31 06:43:45.915415,2026-10-31 06:54:00.000000,UNKNOWN,,,direct_ssh,busy_cpu_and_ssh_login,cpu_readings,high
+R003,hands-on work over SSH (unknown),,"compute001,compute002,compute003",,,2026-10-31 06:59:10.528232,2026-10-31 07:11:00.000000,UNKNOWN,,,direct_ssh,busy_cpu_and_ssh_login,cpu_readings,high
+R004,hands-on work over SSH (unknown),,"compute001,compute002,compute003",,,2026-10-31 15:03:00.000000,2026-10-31 15:06:00.000000,UNKNOWN,,,direct_ssh,busy_cpu_and_ssh_login,cpu_readings,high
+31,ascot-full-node-31,ascot5,compute001,8.0,2026-10-31 15:11:22.267,2026-10-31 15:11:22.974000,2026-10-31 15:11:31.708000,COMPLETED,0.0,/home/ubuntu/benchmarks/ascot5/logs,batch,slurm_controller_log,controller_log,exact
+R005,hands-on work over SSH (unknown),,"compute001,compute002,compute003",,,2026-10-31 15:34:00.000000,2026-10-31 15:47:00.000000,UNKNOWN,,,direct_ssh,busy_cpu_and_ssh_login,cpu_readings,high
+32,,,compute[001-003],24.0,2026-10-31 19:17:34.089,2026-10-31 19:17:34.327000,2026-10-31 19:24:26.429000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+33,,,compute[001-003],,2026-10-31 20:06:59.850,2026-10-31 20:07:00.696000,2026-10-31 20:13:53.873000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+34,,,compute[001-003],24.0,2026-11-01 08:15:16.439,2026-11-01 08:15:16.442000,2026-11-01 08:44:32.390000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+S006,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes ,stress-ng,compute001,,,2026-11-01 12:14:48.933695,2026-11-01 12:24:48.933695,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S007,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes ,stress-ng,compute002,,,2026-11-01 12:25:06.655870,2026-11-01 12:35:06.655870,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S008,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes ,stress-ng,compute003,,,2026-11-01 12:54:24.659206,2026-11-01 13:04:24.659206,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S009,stress-ng --dir 2 --timeout 5m --metrics-brief,stress-ng,"compute001,compute002,compute003",,,2026-11-01 15:19:47.746365,2026-11-01 15:24:47.746365,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S010,stress-ng --dir 2 --timeout 5m --metrics-brief,stress-ng,"compute001,compute002,compute003",,,2026-11-01 15:23:40.358093,2026-11-01 15:28:40.358093,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+S011,stress-ng --dir 1 --timeout 5m --metrics-brief,stress-ng,"compute001,compute002,compute003",,,2026-11-01 15:29:54.344312,2026-11-01 15:34:54.344312,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+35,INJ-001-CPU-35,fault injection,compute003,,2026-11-02 17:33:58.976,2026-11-02 17:33:59.037000,2026-11-02 17:39:59.276000,COMPLETED,0.0,/home/ubuntu/anomaly_injections,batch,slurm_controller_log,controller_log,exact
+36,,,compute001,,2026-11-03 13:21:53.026,2026-11-03 13:21:53.389000,2026-11-03 13:52:14.081000,TIMEOUT,,,batch,slurm_controller_log,node_daemon_log,exact
+37,,,compute[002-003],,2026-11-03 16:29:59.291,2026-11-03 16:29:59.323000,2026-11-03 16:29:59.522000,FAILED,2.0,,batch,slurm_controller_log,controller_log,exact
+38,,,compute[002-003],12.0,2026-11-03 16:34:31.505,2026-11-03 16:34:31.599000,2026-11-03 16:34:31.893000,FAILED,1.0,,batch,slurm_controller_log,controller_log,exact
+39,hemelb_12c_39,hemelb,compute[002-003],12.0,2026-11-03 16:36:07.913,2026-11-03 16:36:08.709000,2026-11-03 17:13:54.979000,CANCELLED,,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,node_daemon_log,exact
+40,hemelb_12c_40,hemelb,compute[002-003],,2026-11-03 17:20:00.019,2026-11-03 17:20:00.528000,2026-11-03 17:56:05.858000,CANCELLED,,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,node_daemon_log,exact
+41,hemelb_12c_41,hemelb,compute[002-003],12.0,2026-11-03 17:58:22.750,2026-11-03 17:58:23.672000,2026-11-03 17:58:30.371000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+42,hemelb_12c_42,hemelb,compute[002-003],12.0,2026-11-03 17:58:28.579,2026-11-03 17:58:30.377000,2026-11-03 17:58:31.715000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+43,hemelb_12c_43,hemelb,compute[002-003],,2026-11-03 18:03:49.539,2026-11-03 18:03:49.696000,2026-11-03 18:03:51.116000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+44,hemelb_12c_44,hemelb,compute[002-003],12.0,2026-11-03 18:06:54.205,2026-11-03 18:06:54.428000,2026-11-03 18:06:55.843000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+45,hemelb_12c_45,hemelb,compute[002-003],12.0,2026-11-03 18:09:36.289,2026-11-03 18:09:36.690000,2026-11-03 18:09:42.083000,FAILED,1.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+46,hemelb_12c_46,hemelb,compute[002-003],12.0,2026-11-03 18:11:22.667,2026-11-03 18:11:22.808000,2026-11-03 18:11:24.251000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+47,hemelb_12c_47,hemelb,compute[002-003],12.0,2026-11-03 18:31:44.292,2026-11-03 18:31:44.599000,2026-11-03 18:31:45.973000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+48,hemelb_12c_48,hemelb,compute[002-003],,2026-11-03 18:34:38.748,2026-11-03 18:34:38.797000,2026-11-03 18:34:38.957000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+49,hemelb_12c_49,hemelb,compute[002-003],12.0,2026-11-03 18:35:40.864,2026-11-03 18:35:40.955000,2026-11-03 18:35:42.338000,COMPLETED,0.0,/home/ubuntu/benchmarks/hemelb/test_case,batch,slurm_controller_log,controller_log,exact
+50,,,compute[001-003],,2026-11-04 09:01:01.308,2026-11-04 09:01:01.472000,2026-11-04 09:30:22.752000,COMPLETED,0.0,,batch,slurm_controller_log,controller_log,exact
+S012,stress-ng --cpu 4 --vm 2 --vm-bytes 90% --timeout 10m --metr,stress-ng,compute002,,,2026-11-04 19:28:01.502383,2026-11-04 19:38:01.502383,COMPLETED,,,stress_test,stress_ng_node_log,timeout_in_command,"exact start, planned end"
+51,ascot-full-cluster-51,ascot5,compute[001-003],,2026-11-05 18:31:21.324,2026-11-05 18:31:21.346000,2026-11-05 18:48:09.364000,CANCELLED,,/home/ubuntu/benchmarks/ascot5/logs,batch,slurm_controller_log,node_daemon_log,exact
+52,mpi-smoke-52,mpi,compute[001-003],6.0,2026-11-05 19:24:18.472,2026-11-05 19:24:19.294000,2026-11-05 19:24:19.791000,COMPLETED,0.0,/home/ubuntu/benchmarks/mpi-diagnostics,batch,slurm_controller_log,controller_log,exact
+53,,,compute[001-003],,,2026-11-07 18:05:11.906000,2026-11-07 18:05:11.939000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact
+54,,,compute[001-003],,,2026-11-07 18:08:46.120000,2026-11-07 18:08:46.153000,COMPLETED,0.0,,interactive,slurm_controller_log,controller_log,exact

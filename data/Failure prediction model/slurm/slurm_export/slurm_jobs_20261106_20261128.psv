@@ -1,0 +1,554 @@
+JobIDRaw|JobName|User|Partition|NodeList|NNodes|AllocCPUS|ReqMem|Submit|Start|End|Elapsed|State|ExitCode|DerivedExitCode|WorkDir
+55|test_acct|ubuntu|debug|compute001|1|1|16016M|2026-11-07T18:56:20|2026-11-07T18:56:21|2026-11-07T18:56:21|00:00:00|FAILED|1:0|0:0|/etc/slurm
+56|test_acct|ubuntu|debug|compute001|1|1|16016M|2026-11-07T18:59:12|2026-11-07T18:59:13|2026-11-07T18:59:18|00:00:05|COMPLETED|0:0|0:0|/home/ubuntu
+57|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:05:50|2026-11-07T19:05:51|2026-11-07T19:10:00|00:04:09|CANCELLED by 1000|0:0|0:6|/home/ubuntu/benchmarks/ascot5/jobs
+58|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:09:01|2026-11-07T19:09:01|2026-11-07T19:10:05|00:01:04|CANCELLED by 1000|0:0|1:0|/home/ubuntu/benchmarks/ascot5/jobs
+59|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:10:48|2026-11-07T19:10:49|2026-11-07T19:11:58|00:01:09|CANCELLED by 1000|0:0|1:0|/home/ubuntu/benchmarks/ascot5/jobs
+60|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:15:12|2026-11-07T19:15:13|2026-11-07T19:15:59|00:00:46|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+61|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:17:51|2026-11-07T19:17:52|2026-11-07T19:19:53|00:02:01|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+62|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:19:37|2026-11-07T19:19:37|2026-11-07T19:21:55|00:02:18|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+63|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T19:23:37|2026-11-07T19:23:38|2026-11-07T19:54:07|00:30:29|TIMEOUT|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+64|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T20:11:11|2026-11-07T20:11:12|2026-11-07T20:41:37|00:30:25|TIMEOUT|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+65|ascot5_half|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-07T21:17:29|2026-11-07T21:17:29|2026-11-07T22:17:37|01:00:08|TIMEOUT|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+66|hpl-overnight|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-07T22:25:31|2026-11-07T22:25:31|2026-11-07T22:54:30|00:28:59|FAILED|1:0|0:0|/home/ubuntu
+67|hpl-overnight-v2|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-07T23:24:46|2026-11-07T23:24:46|2026-11-07T23:54:04|00:29:18|COMPLETED|0:0|0:0|/home/ubuntu
+68|dftb-480-overnight|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-08T00:22:27|2026-11-08T00:22:27|2026-11-08T01:16:42|00:54:15|COMPLETED|0:0|0:0|/home/ubuntu
+69|ascot-mon-pilot|ubuntu|debug|compute001|1|8|16016M|2026-11-08T01:43:31|2026-11-08T01:43:32|2026-11-08T01:43:36|00:00:04|COMPLETED|0:0|0:0|/home/ubuntu
+70|ascot-compute001|ubuntu|debug|compute001|1|8|16016M|2026-11-08T01:46:52|2026-11-08T01:46:52|2026-11-08T01:53:37|00:06:45|FAILED|1:0|0:0|/home/ubuntu
+71|ascot-compute002|ubuntu|debug|compute002|1|8|16016M|2026-11-08T01:46:52|2026-11-08T01:46:52|2026-11-08T02:02:12|00:15:20|FAILED|1:0|0:0|/home/ubuntu
+72|ascot-compute003|ubuntu|debug|compute003|1|8|16016M|2026-11-08T01:46:52|2026-11-08T01:46:52|2026-11-08T02:15:54|00:29:02|COMPLETED|0:0|0:0|/home/ubuntu
+73|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-08T09:41:08|2026-11-08T09:41:08|2026-11-08T09:41:08|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+74|bash|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:41:49|2026-11-08T09:41:49|2026-11-08T09:41:50|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+75|numactl|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:42:13|2026-11-08T09:42:13|2026-11-08T09:42:13|00:00:00|FAILED|2:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+76|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:43:45|2026-11-08T09:43:45|2026-11-08T09:45:59|00:02:14|COMPLETED|0:0|1:0|/home/ubuntu/benchmarks/hemelb/jobs
+77|interactive|ubuntu|debug|None assigned|3|24|48048M|2026-11-08T09:44:44|2026-11-08T09:45:58|2026-11-08T09:45:58|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+78|mpirun|ubuntu|debug|compute001|1|1|16016M|2026-11-08T09:45:59|2026-11-08T09:45:59|2026-11-08T09:45:59|00:00:00|FAILED|1:0|1:0|/home/ubuntu/benchmarks/hemelb/jobs
+79|mpirun|ubuntu|debug|compute001|1|1|16016M|2026-11-08T09:46:14|2026-11-08T09:46:14|2026-11-08T09:46:14|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+80|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:47:35|2026-11-08T09:47:35|2026-11-08T09:54:47|00:07:12|COMPLETED|0:0|1:0|/home/ubuntu
+81|interactive|ubuntu|debug|None assigned|3|24|48048M|2026-11-08T09:53:47|2026-11-08T09:54:46|2026-11-08T09:54:46|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/runs/2026-10-30/large-18
+82|bash|ubuntu|debug|compute[001-003]|3|24|16016M|2026-11-08T09:54:47|2026-11-08T09:54:47|2026-11-08T09:54:47|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+83|osu_latency|ubuntu|debug|compute[001-003]|3|24|16016M|2026-11-08T09:54:47|2026-11-08T09:54:47|2026-11-08T09:54:47|00:00:00|FAILED|2:0|2:0|/home/ubuntu
+84|ompi_info|ubuntu|debug|compute[001-003]|3|24|16016M|2026-11-08T09:54:47|2026-11-08T09:54:47|2026-11-08T09:54:49|00:00:02|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+85|hemelb|ubuntu|debug|compute[001-003]|3|24|16016M|2026-11-08T09:54:49|2026-11-08T09:54:49|2026-11-08T09:54:49|00:00:00|FAILED|1:0|1:0|/home/ubuntu/benchmarks/hemelb/runs/2026-10-30/large-18
+86|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:55:19|2026-11-08T09:55:19|2026-11-08T09:56:05|00:00:46|COMPLETED|0:0|0:0|/home/ubuntu
+87|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T09:59:55|2026-11-08T09:59:56|2026-11-08T11:39:04|01:39:08|COMPLETED|0:0|255:0|/home/ubuntu/benchmarks/hemelb/jobs
+88|llama-qwen-t1|ubuntu|debug|compute001|1|1|4G|2026-11-08T15:03:17|2026-11-08T15:03:17|2026-11-08T15:06:08|00:02:51|COMPLETED|0:0|0:0|/home/ubuntu
+89|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-08T15:13:49|2026-11-08T15:13:49|2026-11-08T15:13:49|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+90|llama-qwen-t2|ubuntu|debug|compute001|1|8|4G|2026-11-08T15:18:23|2026-11-08T15:18:23|2026-11-08T15:20:05|00:01:42|COMPLETED|0:0|0:0|/home/ubuntu
+91|bash|ubuntu|debug|compute[002-003]|2|2|32032M|2026-11-08T15:52:08|2026-11-08T15:52:08|2026-11-08T15:52:08|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+92|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-08T15:52:38|2026-11-08T15:52:38|2026-11-08T15:52:38|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+93|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-08T15:59:07|2026-11-08T15:59:07|2026-11-08T15:59:07|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+94|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-08T15:59:35|2026-11-08T15:59:35|2026-11-08T15:59:35|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+95|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-08T16:04:32|2026-11-08T16:04:32|2026-11-08T16:04:35|00:00:03|COMPLETED|0:0|0:0|/home/ubuntu
+96|rpc-test|ubuntu|debug|compute002|1|8|4G|2026-11-08T16:11:10|2026-11-08T16:11:10|2026-11-08T16:11:10|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+97|rpc-test|ubuntu|debug|compute002|1|8|4G|2026-11-08T16:13:46|2026-11-08T16:13:46|2026-11-08T16:16:13|00:02:27|TIMEOUT|0:0|0:0|/home/ubuntu
+98|rpc-test|ubuntu|debug|compute002|1|8|4G|2026-11-08T16:24:29|2026-11-08T16:24:29|2026-11-08T16:29:43|00:05:14|TIMEOUT|0:0|0:0|/home/ubuntu
+99|rpc-test|ubuntu|debug|compute002|1|8|4G|2026-11-08T16:31:48|2026-11-08T16:31:49|2026-11-08T16:47:13|00:15:24|TIMEOUT|0:0|0:0|/home/ubuntu
+100|rpc-test-c003|ubuntu|debug|compute003|1|8|4G|2026-11-08T16:42:06|2026-11-08T16:42:06|2026-11-08T16:49:06|00:07:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+102|llama-3node|ubuntu|debug|compute[001-003]|3|24|24G|2026-11-08T16:53:42|2026-11-08T16:53:42|2026-11-08T16:54:41|00:00:59|COMPLETED|0:0|0:9|/home/ubuntu
+103|hpl-evening|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T17:37:58|2026-11-08T17:37:58|2026-11-08T18:07:10|00:29:12|COMPLETED|0:0|0:0|/home/ubuntu
+104|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-08T18:57:20|2026-11-08T18:57:21|2026-11-08T19:51:27|00:54:06|COMPLETED|0:0|0:0|/home/ubuntu
+105|ascot-evening-local|ubuntu|debug|compute001|1|8|16016M|2026-11-08T20:13:12|2026-11-08T20:13:12|2026-11-08T20:49:58|00:36:46|COMPLETED|0:0|0:0|/home/ubuntu
+106|hemelb-B-pilot|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T20:59:54|2026-11-08T20:59:54|2026-11-08T21:00:01|00:00:07|FAILED|127:0|0:0|/home/ubuntu
+107|hemelb-B-pilot|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T21:14:39|2026-11-08T21:14:40|2026-11-08T21:19:44|00:05:04|TIMEOUT|0:0|0:0|/home/ubuntu
+109|hemelb-B-long|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T21:48:18|2026-11-08T21:48:19|2026-11-08T22:31:14|00:42:55|COMPLETED|0:0|0:0|/home/ubuntu
+110|hemelb-B-long|ubuntu|debug|None assigned|3|6|48048M|2026-11-08T22:23:39|2026-11-08T22:24:24|2026-11-08T22:24:24|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+117|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-08T22:38:40|2026-11-08T22:38:40|2026-11-08T23:13:32|00:34:52|FAILED|1:0|0:0|/home/ubuntu
+124|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T03:59:37|2026-11-09T03:59:38|2026-11-09T04:26:49|00:27:11|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+126|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T06:30:41|2026-11-09T06:30:41|2026-11-09T07:00:09|00:29:28|FAILED|1:0|0:0|/home/ubuntu
+133|hemelb-B-long|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T07:26:37|2026-11-09T07:26:37|2026-11-09T07:49:57|00:23:20|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+134|hemelb-B-long|ubuntu|debug|None assigned|3|18|48048M|2026-11-09T07:40:31|2026-11-09T07:49:57|2026-11-09T07:49:57|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+135|hemelb-B-long|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T07:50:03|2026-11-09T07:50:03|2026-11-09T07:50:04|00:00:01|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+136|hemelb-B-long|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T07:52:01|2026-11-09T07:52:01|2026-11-09T07:53:52|00:01:51|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+137|hemelb-L|ubuntu|debug|compute[001-003]|3|18|48048M|2026-11-09T07:54:37|2026-11-09T07:54:37|2026-11-09T08:02:37|00:08:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+138|hemelb-B-long|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T08:00:33|2026-11-09T08:02:37|2026-11-09T08:45:03|00:42:26|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+139|hpcc-full|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T09:10:03|2026-11-09T09:10:04|2026-11-09T09:16:54|00:06:50|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+140|hpcc-full|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T09:20:20|2026-11-09T09:20:20|2026-11-09T10:20:46|01:00:26|TIMEOUT|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+141|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T10:34:53|2026-11-09T10:34:53|2026-11-09T11:07:24|00:32:31|CANCELLED by 1000|0:0|255:0|/home/ubuntu/benchmarks/hemelb/jobs
+142|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T11:13:00|2026-11-09T11:13:00|2026-11-09T11:45:03|00:32:03|COMPLETED|0:0|124:0|/home/ubuntu/benchmarks/hemelb/jobs
+143|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-09T11:55:07|2026-11-09T11:55:08|2026-11-09T12:49:11|00:54:03|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+145|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T12:53:30|2026-11-09T12:53:31|2026-11-09T13:23:24|00:29:53|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+146|hpl-night|ubuntu|debug|None assigned|3|24|48048M|2026-11-09T13:23:00|2026-11-09T13:23:24|2026-11-09T13:23:24|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+147|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T13:27:46|2026-11-09T13:27:47|2026-11-09T13:27:47|00:00:00|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+148|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T13:31:36|2026-11-09T13:31:36|2026-11-09T14:09:00|00:37:24|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+149|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T14:43:46|2026-11-09T14:43:47|2026-11-09T14:57:05|00:13:18|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+150|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T14:56:52|2026-11-09T14:57:06|2026-11-09T14:59:41|00:02:35|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+151|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T15:00:12|2026-11-09T15:00:12|2026-11-09T15:41:40|00:41:28|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+152|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-09T15:47:40|2026-11-09T15:47:40|2026-11-09T16:41:45|00:54:05|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+155|cma-none-test|ubuntu|debug|compute001|1|2|16016M|2026-11-09T16:42:40|2026-11-09T16:42:40|2026-11-09T16:42:40|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/mpi-tests/cma-none
+157|cma-none-3node|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T16:46:26|2026-11-09T16:46:27|2026-11-09T16:46:27|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/mpi-tests/cma-none
+158|ascot-high-memory|ubuntu|debug|compute001|1|8|16016M|2026-11-09T17:24:07|2026-11-09T17:24:08|2026-11-09T18:00:53|00:36:45|COMPLETED|0:0|0:0|/home/ubuntu
+159|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-09T18:14:58|2026-11-09T18:14:58|2026-11-09T18:15:00|00:00:02|COMPLETED|0:0|0:0|/home/ubuntu
+160|ascot-high-memory-3node|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T18:15:35|2026-11-09T18:15:35|2026-11-09T18:46:57|00:31:22|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+161|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-09T18:19:52|2026-11-09T18:20:57|2026-11-09T18:20:57|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+162|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-09T18:49:06|2026-11-09T18:49:06|2026-11-09T18:49:06|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+163|mpi-interface-check|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T18:56:50|2026-11-09T18:56:51|2026-11-09T18:56:51|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+164|ascot-3node-ifpin-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T19:08:13|2026-11-09T19:08:14|2026-11-09T19:08:50|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu
+165|ascot-3node-full|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T19:16:42|2026-11-09T19:16:43|2026-11-09T19:54:15|00:37:32|COMPLETED|0:0|0:0|/home/ubuntu
+166|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T19:16:59|2026-11-09T19:54:15|2026-11-09T20:29:19|00:35:04|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+167|ascot-3node-full|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T20:34:29|2026-11-09T20:34:29|2026-11-09T21:12:03|00:37:34|COMPLETED|0:0|0:0|/home/ubuntu
+168|ascot-3node-ifpin-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T22:02:45|2026-11-09T22:02:46|2026-11-09T22:03:22|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+169|ascot-3node-ifpin-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T22:17:47|2026-11-09T22:17:47|2026-11-09T22:18:23|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+170|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T22:18:28|2026-11-09T22:18:29|2026-11-09T23:00:01|00:41:32|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+171|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-09T22:19:05|2026-11-09T23:00:01|2026-11-09T23:54:19|00:54:18|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+172|ascot-3node-full|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-09T23:55:12|2026-11-09T23:55:12|2026-11-10T00:32:51|00:37:39|COMPLETED|0:0|0:0|/home/ubuntu
+173|ascot-3node-ifpin-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-10T06:53:26|2026-11-10T06:53:26|2026-11-10T06:54:02|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+174|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-10T07:13:01|2026-11-10T07:13:01|2026-11-10T07:48:10|00:35:09|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+175|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-10T10:13:54|2026-11-10T10:13:54|2026-11-10T10:55:18|00:41:24|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+176|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-10T12:37:26|2026-11-10T12:37:26|2026-11-10T13:31:36|00:54:10|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+177|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-10T17:24:36|2026-11-10T17:24:36|2026-11-10T18:18:49|00:54:13|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+178|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-10T17:57:44|2026-11-10T18:18:49|2026-11-10T20:48:55|02:30:06|TIMEOUT|0:0|124:0|/home/ubuntu/benchmarks/hemelb/jobs
+179|dftb-480-evening|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-10T23:53:52|2026-11-10T23:53:52|2026-11-10T23:54:07|00:00:15|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+180|dftb-480-evening|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-10T23:54:44|2026-11-10T23:54:44|2026-11-11T00:48:49|00:54:05|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/dftbplus/jobs
+181|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T01:58:20|2026-11-11T01:58:20|2026-11-11T02:42:46|00:44:26|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+182|ascot-3node-ifpin-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T03:26:15|2026-11-11T03:26:15|2026-11-11T03:26:52|00:00:37|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+183|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T03:51:49|2026-11-11T03:51:49|2026-11-11T06:21:56|02:30:07|TIMEOUT|0:0|124:0|/home/ubuntu/benchmarks/hemelb/jobs
+184|hemelb-L|ubuntu|debug|compute[001-003]|3|18|48048M|2026-11-11T03:51:57|2026-11-11T06:21:56|2026-11-11T06:51:56|00:30:00|TIMEOUT|0:0|0:0|/home/ubuntu/benchmarks/hemelb/jobs
+185|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T07:32:18|2026-11-11T07:32:19|2026-11-11T08:14:09|00:41:50|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+186|sleep|ubuntu|debug|compute001|1|1|16016M|2026-11-11T09:07:22|2026-11-11T09:07:22|2026-11-11T09:09:22|00:02:00|COMPLETED|0:0|0:0|/home/ubuntu
+187|dashboard-test|ubuntu|debug|compute001|1|1|16016M|2026-11-11T09:12:24|2026-11-11T09:12:24|2026-11-11T09:15:24|00:03:00|COMPLETED|0:0|0:0|/home/ubuntu
+188|dashboard-test|ubuntu|debug|compute001|1|1|16016M|2026-11-11T09:15:44|2026-11-11T09:15:44|2026-11-11T09:25:44|00:10:00|COMPLETED|0:0|0:0|/home/ubuntu
+189|dashboard-test|ubuntu|debug|compute001|1|1|16016M|2026-11-11T09:22:09|2026-11-11T09:22:10|2026-11-11T09:32:10|00:10:00|COMPLETED|0:0|0:0|/home/ubuntu
+190|dashboard-test|ubuntu|debug|compute001|1|1|16016M|2026-11-11T09:30:25|2026-11-11T09:30:25|2026-11-11T09:40:25|00:10:00|COMPLETED|0:0|0:0|/home/ubuntu
+191|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T11:59:58|2026-11-11T11:59:59|2026-11-11T12:34:49|00:34:50|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+192|FI-02-CPU|ubuntu|debug|compute002|1|2|1G|2026-11-11T12:46:29|2026-11-11T12:46:29|2026-11-11T12:48:29|00:02:00|COMPLETED|0:0|0:0|/home/ubuntu
+193|ascot-high-memory|ubuntu|debug|compute001|1|8|16016M|2026-11-11T13:08:08|2026-11-11T13:08:09|2026-11-11T13:44:55|00:36:46|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/ascot5/jobs
+194|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T13:10:02|2026-11-11T13:44:55|2026-11-11T16:14:57|02:30:02|TIMEOUT|0:0|124:0|/home/ubuntu/benchmarks/hemelb/jobs
+195|bash|ubuntu|debug|compute[001,003]|2|2|512M|2026-11-11T16:57:37|2026-11-11T16:57:37|2026-11-11T16:57:37|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+196|FI-03-MEM|ubuntu|debug|compute[001,003]|2|2|18G|2026-11-11T16:59:06|2026-11-11T16:59:07|2026-11-11T17:01:08|00:02:01|COMPLETED|0:0|0:0|/home/ubuntu
+197|hpcc-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T17:08:25|2026-11-11T17:08:25|2026-11-11T17:50:25|00:42:00|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+198|ANOM-01-CPU|ubuntu|debug|compute002|1|8|2G|2026-11-11T19:01:10|2026-11-11T19:01:11|2026-11-11T19:03:21|00:02:10|COMPLETED|0:0|0:0|/home/ubuntu
+199|hemelb-phased|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-11T19:48:39|2026-11-11T19:48:40|2026-11-11T22:18:57|02:30:17|TIMEOUT|0:0|124:0|/home/ubuntu/benchmarks/hemelb/jobs
+200|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-13T20:39:41|2026-11-13T20:39:41|2026-11-13T21:14:47|00:35:06|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+201|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-13T23:36:21|2026-11-13T23:36:22|2026-11-13T23:36:47|00:00:25|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+202|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-13T23:38:39|2026-11-13T23:38:40|2026-11-13T23:44:48|00:06:08|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+203|hpl-night|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-14T00:21:02|2026-11-14T00:21:03|2026-11-14T00:56:05|00:35:02|COMPLETED|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+204|ascot-mon-90m|ubuntu|debug|compute001|1|8|16016M|2026-11-14T15:14:55|2026-11-14T15:14:55|2026-11-14T15:16:00|00:01:05|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+205|ascot-mon-90m|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-14T15:16:16|2026-11-14T15:16:17|2026-11-14T16:56:37|01:40:20|TIMEOUT|0:0|0:0|/home/ubuntu
+206|hemelb-B-90m|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-14T19:38:01|2026-11-14T19:38:01|2026-11-14T19:38:02|00:00:01|FAILED|1:0|0:0|/home/ubuntu
+207|hemelb-B-90m|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-14T19:41:16|2026-11-14T19:41:16|2026-11-14T21:06:11|01:24:55|COMPLETED|0:0|0:0|/home/ubuntu
+208|dftb-480-90m|ubuntu|debug|compute[002-003]|2|16|32032M|2026-11-15T16:14:08|2026-11-15T16:14:09|2026-11-15T17:43:22|01:29:13|COMPLETED|0:0|0:0|/home/ubuntu
+209|ascot-3node-90m|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-15T17:51:49|2026-11-15T17:51:50|2026-11-15T19:21:41|01:29:51|COMPLETED|0:0|0:0|/home/ubuntu
+210|hemelb-B-90m|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-16T09:05:15|2026-11-16T09:05:16|2026-11-16T10:30:30|01:25:14|COMPLETED|0:0|0:0|/home/ubuntu
+211|dftb-caffeine|ubuntu|debug|compute002|1|4|16016M|2026-11-16T11:43:01|2026-11-16T11:43:01|2026-11-16T11:43:03|00:00:02|COMPLETED|0:0|0:0|/home/ubuntu
+212|dftb-caffeine-60m|ubuntu|debug|compute002|1|4|16016M|2026-11-16T11:48:56|2026-11-16T11:48:56|2026-11-16T11:48:57|00:00:01|FAILED|1:0|0:0|/home/ubuntu
+213|dftb-caffeine-60m|ubuntu|debug|compute002|1|4|16016M|2026-11-16T11:49:55|2026-11-16T11:49:56|2026-11-16T12:49:57|01:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+214|mpirun|ubuntu|debug|compute001|1|1|16?|2026-11-16T23:06:09|2026-11-16T23:06:09|2026-11-16T23:11:18|00:05:09|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+215|hostname|ubuntu|debug|compute002|1|1|16016M|2026-11-17T02:28:00|2026-11-17T02:28:00|2026-11-17T02:37:30|00:09:30|CANCELLED by 1000|0:0|0:0|/tmp
+216|bash|ubuntu|debug|None assigned|1|1|16016M|2026-11-17T14:29:09|2026-11-17T14:29:19|2026-11-17T14:29:19|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+217|bash|ubuntu|debug|None assigned|1|1|16016M|2026-11-17T14:29:19|2026-11-17T14:29:29|2026-11-17T14:29:29|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+218|hpl-night|ubuntu|debug|None assigned|3|24|48048M|2026-11-20T23:18:33|2026-11-20T23:19:08|2026-11-20T23:19:08|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+219|hpl-full|ubuntu|debug|None assigned|3|24|48048M|2026-11-20T23:19:30|2026-11-20T23:23:50|2026-11-20T23:23:50|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+220|hpl-night|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-20T23:23:01|2026-11-20T23:23:01|2026-11-20T23:23:05|00:00:04|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+221|hpl-night|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-20T23:23:32|2026-11-20T23:23:33|2026-11-20T23:23:36|00:00:03|FAILED|1:0|0:0|/home/ubuntu/benchmarks/hpl/jobs
+222|hpcc-night|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-20T23:27:47|2026-11-20T23:27:47|2026-11-20T23:31:25|00:03:38|CANCELLED by 1000|0:0|0:0|/home/ubuntu/benchmarks/hpcc/jobs
+223|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-21T03:23:05|2026-11-21T03:23:05|2026-11-21T03:23:05|00:00:00|FAILED|1:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+224|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-21T03:23:49|2026-11-21T03:26:21|2026-11-21T03:26:21|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+225|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-21T03:27:58|2026-11-21T03:27:58|2026-11-21T03:27:59|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+226|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-21T03:31:18|2026-11-21T03:31:18|2026-11-21T03:31:19|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+227|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-21T03:31:19|2026-11-21T03:31:19|2026-11-21T03:31:19|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+228|bash|ubuntu|debug|compute001|1|2|16016M|2026-11-21T04:12:17|2026-11-21T04:12:17|2026-11-21T04:13:15|00:00:58|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+229|bash|ubuntu|debug|compute003|1|2|16016M|2026-11-21T04:22:28|2026-11-21T04:22:28|2026-11-21T04:23:25|00:00:57|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+230|llama-bench|ubuntu|debug|compute001|1|8|16016M|2026-11-21T04:30:50|2026-11-21T04:30:50|2026-11-21T05:01:00|00:30:10|TIMEOUT|0:0|0:0|/home/ubuntu/llama.cpp/source/llama.cpp
+231|llama-avx2|ubuntu|debug|compute001|1|8|16016M|2026-11-21T18:11:02|2026-11-21T18:11:02|2026-11-21T18:15:03|00:04:01|COMPLETED|0:0|0:0|/home/ubuntu
+232|llama-avx2|ubuntu|debug|compute001|1|8|16016M|2026-11-21T18:16:58|2026-11-21T18:16:58|2026-11-21T18:17:18|00:00:20|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+233|llama-native|ubuntu|debug|compute001|1|8|16016M|2026-11-21T18:20:05|2026-11-21T18:20:06|2026-11-21T18:24:09|00:04:03|COMPLETED|0:0|0:0|/home/ubuntu
+234|llama-openblas|ubuntu|debug|compute001|1|8|16016M|2026-11-21T18:31:38|2026-11-21T18:31:38|2026-11-21T18:35:45|00:04:07|COMPLETED|0:0|0:0|/home/ubuntu
+235|llama-openblas|ubuntu|debug|compute001|1|8|16016M|2026-11-21T18:36:29|2026-11-21T18:36:31|2026-11-21T18:36:46|00:00:15|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+236|oblas-t8-repeat|ubuntu|debug|compute001|1|8|16016M|2026-11-21T19:08:15|2026-11-21T19:08:15|2026-11-21T19:09:01|00:00:46|COMPLETED|0:0|0:0|/home/ubuntu
+237|generic-missing|ubuntu|debug|compute001|1|8|16016M|2026-11-21T19:17:00|2026-11-21T19:17:00|2026-11-21T19:24:16|00:07:16|COMPLETED|0:0|0:0|/home/ubuntu
+238|llama-batched|ubuntu|debug|compute001|1|8|16016M|2026-11-21T19:45:13|2026-11-21T19:45:13|2026-11-21T19:45:14|00:00:01|FAILED|1:0|0:0|/home/ubuntu
+239|llama-batched|ubuntu|debug|compute001|1|8|16016M|2026-11-21T19:56:39|2026-11-21T19:56:40|2026-11-21T19:56:40|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+240|llama-batched|ubuntu|debug|compute001|1|8|16016M|2026-11-21T19:58:56|2026-11-21T19:58:56|2026-11-21T20:05:41|00:06:45|COMPLETED|0:0|0:0|/home/ubuntu
+241|llama-batch128|ubuntu|debug|compute001|1|8|16016M|2026-11-21T20:29:29|2026-11-21T20:29:29|2026-11-21T20:31:03|00:01:34|COMPLETED|0:0|0:0|/home/ubuntu
+242|llama-perplexity|ubuntu|debug|compute001|1|8|16016M|2026-11-21T20:53:12|2026-11-21T20:53:12|2026-11-21T21:23:36|00:30:24|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp
+243|llama-ppl-variant|ubuntu|debug|compute001|1|8|16016M|2026-11-21T21:28:53|2026-11-21T21:28:53|2026-11-21T23:02:33|01:33:40|COMPLETED|0:0|0:0|/home/ubuntu/llama.cpp
+244|bash|ubuntu|debug|compute003|1|2|16016M|2026-11-21T21:35:07|2026-11-21T21:35:07|2026-11-21T21:35:26|00:00:19|COMPLETED|0:0|0:0|/home/ubuntu
+245|bash|ubuntu|debug|compute003|1|2|16016M|2026-11-21T21:35:36|2026-11-21T21:35:36|2026-11-21T21:50:02|00:14:26|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+246|bash|ubuntu|debug|compute[002-003]|2|2|32032M|2026-11-21T22:21:41|2026-11-21T22:21:41|2026-11-21T22:32:11|00:10:30|COMPLETED|0:0|0:0|/home/ubuntu
+247|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T00:05:30|2026-11-22T00:05:30|2026-11-22T00:26:04|00:20:34|CANCELLED by 1000|0:0|0:0|/home/ubuntu/exahype-test/dd-work
+248|ECsim|ubuntu|debug|compute001|1|1|16016M|2026-11-22T01:11:32|2026-11-22T01:11:32|2026-11-22T01:11:33|00:00:01|FAILED|2:0|2:0|/home/ubuntu
+249|ecsim-small|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:12:05|2026-11-22T01:12:05|2026-11-22T01:12:05|00:00:00|FAILED|1:0|0:0|/shared/apps/ecsim-tests/maxwell1d-small
+250|ls|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:17:02|2026-11-22T01:17:02|2026-11-22T01:17:02|00:00:00|FAILED|2:0|2:0|/shared/apps/ecsim-tests/maxwell1d-small
+251|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:17:25|2026-11-22T01:17:25|2026-11-22T01:17:25|00:00:00|COMPLETED|0:0|0:0|/shared/apps/ecsim-tests/maxwell1d-small
+252|ls|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:18:13|2026-11-22T01:18:13|2026-11-22T01:18:13|00:00:00|COMPLETED|0:0|0:0|/tmp
+253|ecsim-small|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:21:08|2026-11-22T01:21:09|2026-11-22T01:21:09|00:00:00|FAILED|1:0|1:0|/shared/apps/ecsim-tests/maxwell1d-small
+254|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:25:10|2026-11-22T01:25:10|2026-11-22T01:25:10|00:00:00|COMPLETED|0:0|0:0|/tmp
+255|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:25:33|2026-11-22T01:25:33|2026-11-22T01:25:33|00:00:00|COMPLETED|0:0|0:0|/tmp
+256|ECsim|ubuntu|debug|compute001|1|1|16016M|2026-11-22T01:27:40|2026-11-22T01:27:40|2026-11-22T01:27:40|00:00:00|FAILED|127:0|0:0|/shared/apps/ecsim-tests/maxwell1d-small
+257|ecsim-small|ubuntu|debug|compute003|1|1|16016M|2026-11-22T01:28:36|2026-11-22T01:28:37|2026-11-22T01:28:37|00:00:00|COMPLETED|0:0|0:0|/mnt/shared/apps/ecsim-tests/maxwell1d-small
+258|ecsim-3nodes|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-22T01:37:12|2026-11-22T01:37:12|2026-11-22T01:45:38|00:08:26|CANCELLED by 1000|0:0|0:0|/mnt/shared/apps/ecsim-tests/maxwell1d-3nodes
+259|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T02:10:52|2026-11-22T02:10:52|2026-11-22T04:21:35|02:10:43|CANCELLED by 1000|0:0|2:0|/shared/apps/ecsim-tests/maxwell1d-small
+260|python|ubuntu|debug|compute001|1|8|16016M|2026-11-22T03:06:34|2026-11-22T04:21:35|2026-11-22T04:21:36|00:00:01|FAILED|2:0|2:0|/home/ubuntu/hpc-research/notebooks
+262|double-harris|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T04:58:29|2026-11-22T04:58:30|2026-11-22T04:58:30|00:00:00|FAILED|4:0|0:0|/home/ubuntu
+263|mpi-system-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T05:20:21|2026-11-22T05:20:21|2026-11-22T05:20:22|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+265|double-harris-sysmpi|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T05:27:44|2026-11-22T05:27:44|2026-11-22T07:35:17|02:07:33|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+266|df|ubuntu|debug|None assigned|3|3|48048M|2026-11-22T06:16:19|2026-11-22T06:16:49|2026-11-22T06:16:49|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/v14-live
+267|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-22T08:01:43|2026-11-22T08:01:43|2026-11-22T08:01:44|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+268|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-22T08:05:17|2026-11-22T08:05:17|2026-11-22T08:05:17|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+269|exp_stress|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T08:06:54|2026-11-22T08:06:55|2026-11-22T08:11:59|00:05:04|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+270|exp_memory|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T08:17:24|2026-11-22T08:17:25|2026-11-22T08:22:28|00:05:03|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+271|exp_cpu_overload|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T08:27:55|2026-11-22T08:27:55|2026-11-22T08:32:56|00:05:01|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+272|exp_disk_io|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T08:38:25|2026-11-22T08:38:25|2026-11-22T08:44:02|00:05:37|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+273|exp_normal_job|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T08:49:27|2026-11-22T08:49:30|2026-11-22T08:54:36|00:05:06|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+274|exp_memory|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T09:15:44|2026-11-22T09:15:44|2026-11-22T09:20:47|00:05:03|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+275|exp_memory|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T09:31:30|2026-11-22T09:31:30|2026-11-22T09:36:34|00:05:04|COMPLETED|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/experiments
+276|stress_live|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T11:31:38|2026-11-22T11:31:38|2026-11-22T11:36:41|00:05:03|COMPLETED|0:0|0:0|/home/ubuntu/stress_live
+277|cpuCab-1c|ubuntu|debug|compute001|1|1|12G|2026-11-22T11:43:33|2026-11-22T11:43:34|2026-11-22T11:43:35|00:00:01|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+278|cpuCab-1c|ubuntu|debug|compute001|1|1|12G|2026-11-22T11:44:16|2026-11-22T11:44:16|2026-11-22T11:44:17|00:00:01|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+279|cpuCab-1c|ubuntu|debug|compute001|1|1|12G|2026-11-22T11:48:20|2026-11-22T11:48:20|2026-11-22T11:48:22|00:00:02|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+280|cpuCab-1c|ubuntu|debug|compute001|1|1|12G|2026-11-22T11:55:07|2026-11-22T11:55:07|2026-11-22T12:00:17|00:05:10|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+281|cpuCab-serial|ubuntu|debug|compute001|1|1|12G|2026-11-22T12:05:33|2026-11-22T12:05:34|2026-11-22T12:20:38|00:15:04|CANCELLED by 1000|0:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+282|cpuCab-8core|ubuntu|debug|compute001|1|8|14G|2026-11-22T12:46:07|2026-11-22T12:46:07|2026-11-22T12:46:24|00:00:17|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+283|cpuCab-8core|ubuntu|debug|compute001|1|8|14G|2026-11-22T12:52:15|2026-11-22T12:52:15|2026-11-22T12:52:30|00:00:15|FAILED|1:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+284|cpuCab-8core|ubuntu|debug|compute001|1|8|14G|2026-11-22T12:54:10|2026-11-22T12:54:11|2026-11-22T13:00:13|00:06:02|COMPLETED|0:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+285|stress_live|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T13:14:45|2026-11-22T13:14:45|2026-11-22T13:18:20|00:03:35|CANCELLED by 1000|0:0|0:0|/home/ubuntu/stress_live
+286|stress_live|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T13:28:23|2026-11-22T13:28:23|2026-11-22T13:33:25|00:05:02|COMPLETED|0:0|0:0|/home/ubuntu/stress_live
+287|mpi-2node-test|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-22T13:35:38|2026-11-22T13:35:39|2026-11-22T13:35:44|00:00:05|COMPLETED|0:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet/0.orig
+288|cpuCab-16|ubuntu|debug|compute[001-002]|2|16|28G|2026-11-22T13:42:32|2026-11-22T13:42:32|2026-11-22T13:45:25|00:02:53|COMPLETED|0:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+289|cpuCab-24|ubuntu|debug|compute[001-003]|3|24|42G|2026-11-22T14:11:15|2026-11-22T14:11:15|2026-11-22T14:13:52|00:02:37|COMPLETED|0:0|0:0|/home/ubuntu/OpenFOAM/ubuntu-v2506/run/cpuCabinet
+290|t02_memory|ubuntu|debug|compute002|1|8|16016M|2026-11-22T16:59:50|2026-11-22T16:59:50|2026-11-22T17:00:13|00:00:23|CANCELLED by 1000|0:0|0:0|/home/ubuntu/scc_tests
+291|t05_diskread|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-22T18:38:39|2026-11-22T18:38:39|2026-11-22T18:44:54|00:06:15|CANCELLED by 1000|0:0|0:0|/home/ubuntu/scc_tests
+292|t02_memory|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-22T18:45:54|2026-11-22T18:45:54|2026-11-22T18:51:55|00:06:01|COMPLETED|0:0|0:0|/home/ubuntu/scc_tests
+293|t06_memleak|ubuntu|debug|compute002|1|8|16016M|2026-11-22T19:00:02|2026-11-22T19:00:02|2026-11-22T19:45:18|00:45:16|CANCELLED by 1000|0:0|0:0|/home/ubuntu/scc_tests
+294|bash|ubuntu|debug|compute001|1|4|8G|2026-11-23T02:12:20|2026-11-23T02:12:20|2026-11-23T02:13:56|00:01:36|FAILED|1:0|0:0|/home/ubuntu
+295|bash|ubuntu|debug|compute001|1|4|8G|2026-11-23T02:20:18|2026-11-23T02:20:18|2026-11-23T02:21:12|00:00:54|FAILED|2:0|0:0|/home/ubuntu/hpcg-work/source/hpcg-3.1
+296|bash|ubuntu|debug|compute001|1|4|8G|2026-11-23T02:22:47|2026-11-23T02:22:47|2026-11-23T02:53:04|00:30:17|TIMEOUT|0:0|0:0|/home/ubuntu/hpcg-work/source/hpcg-3.1
+297|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T02:41:02|2026-11-23T02:41:02|2026-11-23T02:41:03|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+298|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-23T02:43:28|2026-11-23T02:43:28|2026-11-23T02:51:49|00:08:21|COMPLETED|0:0|0:0|/home/ubuntu
+299|bash|ubuntu|debug|compute001|1|4|8G|2026-11-23T02:51:54|2026-11-23T02:51:54|2026-11-23T03:08:49|00:16:55|FAILED|13:0|0:0|/home/ubuntu
+300|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T03:08:51|2026-11-23T03:08:51|2026-11-23T03:08:52|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+302|specfem-halfspace|ubuntu|debug|compute001|1|4|8G|2026-11-23T03:20:17|2026-11-23T03:20:18|2026-11-23T03:20:18|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/apps/specfem3d-cartesian-runs/halfspace-baseline-4mpi
+304|specfem-halfspace|ubuntu|debug|compute001|1|4|8G|2026-11-23T03:23:46|2026-11-23T03:23:46|2026-11-23T03:26:22|00:02:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/apps/specfem3d-cartesian-runs/halfspace-baseline-4mpi
+305|hostname|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T11:08:10|2026-11-23T11:08:10|2026-11-23T11:08:10|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+306|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T12:07:12|2026-11-23T12:07:12|2026-11-23T12:07:13|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+307|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T12:12:42|2026-11-23T12:12:42|2026-11-23T12:12:42|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+308|ldd|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T12:13:08|2026-11-23T12:13:08|2026-11-23T12:13:08|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+309|hpl-baseline-3n|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T12:16:59|2026-11-23T12:17:00|2026-11-23T12:27:59|00:10:59|COMPLETED|0:0|0:0|/home/ubuntu/hpl/bin/ubuntu_atlas
+310|xhpcg|ubuntu|debug|compute001|1|4|16016M|2026-11-23T12:46:32|2026-11-23T12:46:33|2026-11-23T12:46:33|00:00:00|FAILED|1:0|0:0|/home/ubuntu/hpcg-work/build-hybrid
+311|interactive|ubuntu|debug|compute001|1|4|16016M|2026-11-23T12:48:46|2026-11-23T12:48:46|2026-11-23T12:59:56|00:11:10|CANCELLED by 1000|0:0|0:0|/home/ubuntu/hpcg-work/build-hybrid
+312|hpl-baseline-3n|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T12:49:58|2026-11-23T12:59:56|2026-11-23T13:15:02|00:15:06|COMPLETED|0:0|0:0|/home/ubuntu/hpl/bin/ubuntu_atlas
+313|interactive|ubuntu|debug|None assigned|3|24|48048M|2026-11-23T12:57:36|2026-11-23T12:59:56|2026-11-23T12:59:56|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/hpcg-work/build-hybrid
+314|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T13:18:50|2026-11-23T13:18:50|2026-11-23T13:53:36|00:34:46|CANCELLED by 1000|0:0|1:0|/home/ubuntu
+315|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-23T13:42:42|2026-11-23T13:43:29|2026-11-23T13:43:29|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+316|hpl-opt80-3n|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T14:07:12|2026-11-23T14:07:12|2026-11-23T14:11:45|00:04:33|COMPLETED|0:0|0:0|/home/ubuntu
+317|hpl-opt80-3n|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T14:25:56|2026-11-23T14:25:56|2026-11-23T14:27:12|00:01:16|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+318|perf|ubuntu|debug|None assigned|1|1|16016M|2026-11-23T14:26:06|2026-11-23T14:27:02|2026-11-23T14:27:02|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+319|perf|ubuntu|debug|compute001|1|1|16016M|2026-11-23T14:27:31|2026-11-23T14:27:31|2026-11-23T14:27:31|00:00:00|FAILED|2:0|0:0|/home/ubuntu
+320|mhz|ubuntu|debug|compute001|1|1|16016M|2026-11-23T14:28:25|2026-11-23T14:28:25|2026-11-23T14:28:26|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+321|hpl-hyb-3n|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T14:28:36|2026-11-23T14:28:37|2026-11-23T14:34:32|00:05:55|COMPLETED|0:0|0:0|/home/ubuntu
+322|hpcg-opt-smoke|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T14:37:14|2026-11-23T14:37:14|2026-11-23T14:47:25|00:10:11|TIMEOUT|0:0|0:0|/home/ubuntu/hpcg-work/build-optimized
+323|mpi-net-test|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T14:52:48|2026-11-23T14:52:48|2026-11-23T14:52:48|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+324|hpcg-opt-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T15:02:17|2026-11-23T15:02:17|2026-11-23T15:02:21|00:00:04|FAILED|6:0|0:0|/home/ubuntu/hpcg-work/results/mpi-interface-test
+325|hpcg-opt-test|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T15:05:55|2026-11-23T15:05:55|2026-11-23T15:05:59|00:00:04|FAILED|6:0|0:0|/home/ubuntu
+326|hpcg|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T15:07:35|2026-11-23T15:07:36|2026-11-23T15:08:30|00:00:54|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+327|hpcg|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T15:29:37|2026-11-23T15:29:37|2026-11-23T16:07:58|00:38:21|CANCELLED by 1000|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+328|hpcg|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T16:08:13|2026-11-23T16:08:14|2026-11-23T16:12:39|00:04:25|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+329|hpcg|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T16:16:18|2026-11-23T16:16:19|2026-11-23T16:19:45|00:03:26|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+330|hpcg|ubuntu|debug|compute001|1|8|16016M|2026-11-23T16:20:50|2026-11-23T16:20:50|2026-11-23T16:26:04|00:05:14|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+331|hpcg|ubuntu|debug|compute002|1|8|16016M|2026-11-23T16:20:50|2026-11-23T16:20:50|2026-11-23T16:25:56|00:05:06|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+332|hpcg|ubuntu|debug|compute003|1|8|16016M|2026-11-23T16:20:50|2026-11-23T16:20:50|2026-11-23T16:26:00|00:05:10|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+333|hpcg|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T16:59:23|2026-11-23T16:59:23|2026-11-23T17:31:12|00:31:49|COMPLETED|0:0|0:0|/home/ubuntu/hpcg-work/results/optimized-smoke-mpi-fixed
+334|hpl-24c-72k|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T17:35:14|2026-11-23T17:35:15|2026-11-23T17:40:41|00:05:26|COMPLETED|0:0|0:0|/home/ubuntu
+335|hpcg|ubuntu|debug|compute001|1|8|16016M|2026-11-23T18:41:38|2026-11-23T18:41:38|2026-11-23T18:41:49|00:00:11|FAILED|9:0|0:0|/home/ubuntu/hpcg-files
+336|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T18:53:56|2026-11-23T18:53:56|2026-11-23T18:53:56|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin
+337|wrap|ubuntu|debug|compute001|1|8|16016M|2026-11-23T18:54:08|2026-11-23T18:54:08|2026-11-23T18:55:31|00:01:23|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin
+338|wrap|ubuntu|debug|compute001|1|8|16016M|2026-11-23T18:57:13|2026-11-23T18:57:13|2026-11-23T18:59:03|00:01:50|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin
+339|wrap|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T19:00:58|2026-11-23T19:00:59|2026-11-23T19:32:35|00:31:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin
+340|ecsim_base_o2|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-23T19:40:03|2026-11-23T19:40:03|2026-11-23T19:46:22|00:06:19|COMPLETED|0:0|0:0|/home/ubuntu/ecsim/runs/baseline-o2/data_reconnection
+341|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-23T19:44:19|2026-11-23T19:44:23|2026-11-23T19:44:23|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean
+342|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-23T19:58:08|2026-11-23T19:58:08|2026-11-23T19:58:10|00:00:02|COMPLETED|0:0|0:0|/home/ubuntu
+343|interactive|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-23T19:58:34|2026-11-23T19:58:34|2026-11-23T19:58:37|00:00:03|COMPLETED|0:0|0:0|/home/ubuntu/net
+344|interactive|ubuntu|debug|compute003|1|2|16016M|2026-11-23T19:58:37|2026-11-23T19:58:37|2026-11-23T19:58:39|00:00:02|COMPLETED|0:0|0:0|/home/ubuntu/net
+345|interactive|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-23T19:58:49|2026-11-23T19:58:49|2026-11-23T19:58:51|00:00:02|COMPLETED|0:0|0:0|/home/ubuntu/net
+346|stream|ubuntu|debug|compute001|1|8|16016M|2026-11-23T20:00:15|2026-11-23T20:00:15|2026-11-23T20:00:17|00:00:02|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/stream
+347|stream|ubuntu|debug|compute002|1|8|16016M|2026-11-23T20:00:17|2026-11-23T20:00:17|2026-11-23T20:00:18|00:00:01|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/stream
+348|stream|ubuntu|debug|compute003|1|8|16016M|2026-11-23T20:00:18|2026-11-23T20:00:18|2026-11-23T20:00:21|00:00:03|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/stream
+349|stream|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T20:00:30|2026-11-23T20:00:30|2026-11-23T20:00:35|00:00:05|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/stream
+350|wrap|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T20:07:52|2026-11-23T20:07:53|2026-11-23T20:11:07|00:03:14|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin/tune
+351|wrap|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-23T20:25:39|2026-11-23T20:25:40|2026-11-23T20:25:40|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin/tune
+352|wrap|ubuntu|debug|compute[001-003]|3|12|48048M|2026-11-23T20:26:14|2026-11-23T20:26:15|2026-11-23T20:26:15|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin/tune
+353|wrap|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-23T20:26:36|2026-11-23T20:26:37|2026-11-23T20:26:37|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin/tune
+354|wrap|ubuntu|debug|compute003|1|8|16016M|2026-11-23T20:27:21|2026-11-23T20:27:21|2026-11-23T20:27:21|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/hpcg-clean/build/bin/tune
+355|hpcg-gcc13-n1|ubuntu|debug|compute001|1|8|16016M|2026-11-23T21:23:41|2026-11-23T21:23:41|2026-11-23T21:25:31|00:01:50|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/gcc13/runs
+356|hpl-gcc-icx-80|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T00:27:13|2026-11-24T00:27:14|2026-11-24T00:36:22|00:09:08|COMPLETED|0:0|0:0|/home/ubuntu/hpl
+357|hpcg-mpich-n1|ubuntu|debug|compute001|1|8|16016M|2026-11-24T05:03:42|2026-11-24T05:03:42|2026-11-24T05:05:33|00:01:51|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/hpcg-build
+358|hpcg-mpich-n3|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T05:12:50|2026-11-24T05:12:50|2026-11-24T05:16:12|00:03:22|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/hpcg-build
+359|mpich-allreduce|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T05:26:52|2026-11-24T05:26:52|2026-11-24T05:27:02|00:00:10|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/hpcg-build
+360|ompi-allreduce|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T05:40:32|2026-11-24T05:40:33|2026-11-24T05:40:35|00:00:02|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/hpcg-build
+361|hpcg-ompi|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T06:30:49|2026-11-24T06:30:50|2026-11-24T06:33:42|00:02:52|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/gcc13/runs/n3-r24-openmpi
+362|bash|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:12:28|2026-11-24T07:12:28|2026-11-24T07:12:28|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+363|ompi-bind|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:16:32|2026-11-24T07:16:33|2026-11-24T07:16:33|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/gcc13/runs/n3-r24-openmpi
+364|ompi-bind|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:26:33|2026-11-24T07:26:34|2026-11-24T07:26:34|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/gcc13/runs/n3-r24-openmpi
+365|specfem3d-wave|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:34:49|2026-11-24T07:34:49|2026-11-24T07:35:31|00:00:42|COMPLETED|0:0|0:0|/home/ubuntu/HPC/applications/SPECFEM3D
+366|mpich-bind|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:36:43|2026-11-24T07:36:43|2026-11-24T07:36:43|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/tests
+367|allreduce-ompi|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:42:01|2026-11-24T07:42:02|2026-11-24T07:42:05|00:00:03|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/tests
+368|allreduce-mpich|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T07:45:08|2026-11-24T07:45:08|2026-11-24T07:45:26|00:00:18|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/hpcg-opt/mpich/tests
+369|ecsim_3d_o2|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-24T09:43:36|2026-11-24T09:43:36|2026-11-24T09:49:20|00:05:44|COMPLETED|0:0|0:0|/home/ubuntu/ecsim/source/ecsim/problems
+370|interactive|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-24T10:46:38|2026-11-24T10:46:38|2026-11-24T10:52:01|00:05:23|TIMEOUT|0:0|2:0|/home/ubuntu
+371|bash|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-24T10:51:19|2026-11-24T10:51:19|2026-11-24T10:51:19|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+372|interactive|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-24T11:11:53|2026-11-24T11:11:53|2026-11-24T11:13:02|00:01:09|CANCELLED by 1000|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/dashboard/frontend
+373|ecsim_opt_3d|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-24T11:11:53|2026-11-24T11:13:02|2026-11-24T11:14:15|00:01:13|COMPLETED|0:0|0:0|/home/ubuntu
+374|sf3d-mesh96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:13:17|2026-11-24T11:14:15|2026-11-24T11:14:17|00:00:02|FAILED|1:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+375|sf3d-mesh96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:18:19|2026-11-24T11:18:19|2026-11-24T11:18:20|00:00:01|FAILED|1:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+376|ecsim_opt_3d|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-24T11:19:59|2026-11-24T11:19:59|2026-11-24T11:21:17|00:01:18|COMPLETED|0:0|0:0|/home/ubuntu
+377|interactive|ubuntu|debug|compute[001-002]|2|2|32032M|2026-11-24T11:23:32|2026-11-24T11:23:32|2026-11-24T11:29:01|00:05:29|TIMEOUT|0:0|0:0|/home/ubuntu/HPC-Cluster-Monitoring-Dashboard/dashboard/frontend
+378|sf3d-mesh96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:23:36|2026-11-24T11:29:01|2026-11-24T11:29:05|00:00:04|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+379|sf3d-mesh96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:29:17|2026-11-24T11:29:17|2026-11-24T11:29:21|00:00:04|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+380|sf3d-mesh96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:29:24|2026-11-24T11:29:24|2026-11-24T11:29:28|00:00:04|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+381|sf3d-db96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T11:37:59|2026-11-24T11:38:00|2026-11-24T11:38:15|00:00:15|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+382|sf3d-db96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T12:11:50|2026-11-24T12:11:50|2026-11-24T12:12:07|00:00:17|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+383|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-24T12:19:23|2026-11-24T12:19:23|2026-11-24T12:19:23|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments/specfem3d_large_mesh
+384|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-24T12:26:50|2026-11-24T12:26:50|2026-11-24T12:26:50|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+385|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-24T12:48:23|2026-11-24T12:48:23|2026-11-24T12:48:23|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/HPC/experiments
+386|interactive|ubuntu|debug|compute001|1|8|8G|2026-11-24T13:25:35|2026-11-24T13:25:35|2026-11-24T13:41:02|00:15:27|TIMEOUT|0:0|0:0|/home/ubuntu/Peano-clean
+387|sf3d-solver96|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T13:34:21|2026-11-24T13:41:02|2026-11-24T13:41:47|00:00:45|COMPLETED|0:0|1:0|/mnt/beegfs/ubuntu/HPC/experiments/specfem3d_large_mesh
+388|interactive|ubuntu|debug|compute[001-003]|3|3|6G|2026-11-24T13:43:40|2026-11-24T13:43:40|2026-11-24T13:55:22|00:11:42|CANCELLED by 1000|0:0|0:0|/home/ubuntu/Peano-clean
+389|interactive|ubuntu|debug|compute[001-003]|3|6|12G|2026-11-24T13:55:50|2026-11-24T13:55:50|2026-11-24T14:11:02|00:15:12|TIMEOUT|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/euler-validation/mpi3-r1
+390|sf3d-volume|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-24T15:08:13|2026-11-24T15:08:13|2026-11-24T15:09:09|00:00:56|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/specfem3d_large_mesh_volume
+391|sf3d-vtk|ubuntu|debug|compute001|1|1|16016M|2026-11-24T15:19:03|2026-11-24T15:19:04|2026-11-24T15:22:05|00:03:01|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/specfem3d_large_mesh_volume
+392|opem-baseline|ubuntu|debug|compute[001-003]|3|24|18G|2026-11-24T15:22:48|2026-11-24T15:22:49|2026-11-24T15:30:02|00:07:13|COMPLETED|0:0|0:0|/home/ubuntu
+393|opem-opt-icx|ubuntu|debug|compute[001-003]|3|24|6G|2026-11-24T15:49:06|2026-11-24T15:49:06|2026-11-24T15:54:09|00:05:03|COMPLETED|0:0|0:0|/home/ubuntu
+394|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:04:55|2026-11-25T00:04:55|2026-11-25T00:04:56|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+395|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:06:44|2026-11-25T00:06:44|2026-11-25T00:07:15|00:00:31|COMPLETED|0:0|0:0|/home/ubuntu
+396|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:07:15|2026-11-25T00:07:15|2026-11-25T00:08:24|00:01:09|COMPLETED|0:0|0:0|/home/ubuntu
+397|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:09:14|2026-11-25T00:09:14|2026-11-25T00:09:14|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+398|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:09:56|2026-11-25T00:09:56|2026-11-25T00:09:56|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+399|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:10:25|2026-11-25T00:10:25|2026-11-25T00:10:29|00:00:04|COMPLETED|0:0|0:0|/home/ubuntu
+400|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:10:39|2026-11-25T00:10:39|2026-11-25T00:10:40|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+401|iperf3|ubuntu|debug|compute002|1|1|16016M|2026-11-25T00:11:09|2026-11-25T00:11:09|2026-11-25T00:11:21|00:00:12|COMPLETED|0:0|0:0|/home/ubuntu
+402|iperf3|ubuntu|debug|compute001|1|1|16016M|2026-11-25T00:11:11|2026-11-25T00:11:11|2026-11-25T00:11:21|00:00:10|COMPLETED|0:0|0:0|/home/ubuntu
+403|ping|ubuntu|debug|compute001|1|1|16016M|2026-11-25T00:11:21|2026-11-25T00:11:21|2026-11-25T00:11:40|00:00:19|COMPLETED|0:0|0:0|/home/ubuntu
+404|wrf-build-base|ubuntu|debug|compute001|1|8|16016M|2026-11-25T00:14:52|2026-11-25T00:14:53|2026-11-25T00:32:20|00:17:27|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/baseline
+405|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:47:10|2026-11-25T00:47:10|2026-11-25T00:47:18|00:00:08|FAILED|1:0|1:0|/mnt/beegfs/ubuntu/wrf/bench
+406|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:48:48|2026-11-25T00:48:48|2026-11-25T00:48:55|00:00:07|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench
+407|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T00:49:55|2026-11-25T00:49:55|2026-11-25T00:49:55|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench
+408|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T00:52:47|2026-11-25T00:52:47|2026-11-25T00:52:47|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/baseline/runs/conus12km
+409|wrf-base|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T00:53:36|2026-11-25T00:53:36|2026-11-25T01:11:55|00:18:19|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/baseline/runs/conus12km
+410|exa-diag1n|ubuntu|debug|compute001|1|6|6G|2026-11-25T04:39:41|2026-11-25T04:39:41|2026-11-25T04:55:04|00:15:23|TIMEOUT|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/diag-1node-3rank-20261125-043941
+411|exa-fine1n|ubuntu|debug|compute001|1|6|6G|2026-11-25T04:59:11|2026-11-25T04:59:11|2026-11-25T05:01:08|00:01:57|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/diag-fine-1node-20261125-045911
+412|exa-thr|ubuntu|debug|compute001|1|2|4G|2026-11-25T05:05:12|2026-11-25T05:05:12|2026-11-25T05:05:19|00:00:07|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/diag-threads-1rank-20261125-050512
+413|exa-asrt|ubuntu|debug|compute001|1|6|6G|2026-11-25T05:19:26|2026-11-25T05:19:26|2026-11-25T05:25:22|00:05:56|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/diag-asserts-1node-20261125-051926
+414|gs-iallr|ubuntu|debug|compute001|1|6|2G|2026-11-25T05:40:22|2026-11-25T05:40:22|2026-11-25T05:48:33|00:08:11|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/tests/iallreduce-gridstats-20261125-054021
+415|gs-fix|ubuntu|debug|compute001|1|6|6G|2026-11-25T06:00:36|2026-11-25T06:00:37|2026-11-25T06:04:26|00:03:49|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/tests/iallreduce-gridstats-20261125-054021
+416|gs-fix|ubuntu|debug|compute001|1|6|6G|2026-11-25T06:06:21|2026-11-25T06:06:22|2026-11-25T06:09:58|00:03:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/tests/iallreduce-gridstats-20261125-054021
+417|exa-val1n|ubuntu|debug|compute001|1|6|6G|2026-11-25T06:15:40|2026-11-25T06:15:40|2026-11-25T06:28:45|00:13:05|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/validate-gridstats-fix-1node-20261125-061539
+418|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T06:39:43|2026-11-25T06:39:43|2026-11-25T06:39:43|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+419|exa-lb1n|ubuntu|debug|compute001|1|6|6G|2026-11-25T06:42:01|2026-11-25T06:42:01|2026-11-25T07:12:04|00:30:03|TIMEOUT|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-20261125-064201
+420|exa-lb3n|ubuntu|debug|compute[001-003]|3|6|12G|2026-11-25T06:42:01|2026-11-25T06:42:01|2026-11-25T07:12:04|00:30:03|TIMEOUT|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-20261125-064201
+421|wrf-build-gnu13|ubuntu|debug|compute001|1|8|16016M|2026-11-25T06:44:17|2026-11-25T07:12:04|2026-11-25T07:34:23|00:22:19|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+422|exa-lbhang|ubuntu|debug|compute002|1|6|6G|2026-11-25T07:18:14|2026-11-25T07:18:15|2026-11-25T07:24:56|00:06:41|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-hang-diag-20261125-071814
+423|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:34:36|2026-11-25T07:34:36|2026-11-25T07:34:36|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+424|exa-sync-1node|ubuntu|debug|compute001|1|6|4G|2026-11-25T07:38:44|2026-11-25T07:38:45|2026-11-25T07:40:57|00:02:12|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-sync-20261125-073844
+425|exa-sync-3node|ubuntu|debug|compute[001-003]|3|6|12G|2026-11-25T07:38:44|2026-11-25T07:38:45|2026-11-25T07:38:50|00:00:05|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-sync-20261125-073844
+426|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:38:52|2026-11-25T07:38:52|2026-11-25T07:38:52|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+427|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:39:13|2026-11-25T07:39:13|2026-11-25T07:39:13|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+428|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:39:37|2026-11-25T07:39:37|2026-11-25T07:39:37|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+429|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:40:55|2026-11-25T07:40:55|2026-11-25T07:40:55|00:00:00|FAILED|1:0|1:0|/home/ubuntu
+430|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T07:42:28|2026-11-25T07:42:28|2026-11-25T07:42:28|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+431|exa-fix-1node|ubuntu|debug|compute001|1|6|4G|2026-11-25T08:11:15|2026-11-25T08:11:15|2026-11-25T08:13:17|00:02:02|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-fixed-20261125-081115
+432|exa-fix-3node|ubuntu|debug|compute[001-003]|3|6|12G|2026-11-25T08:11:15|2026-11-25T08:11:15|2026-11-25T08:11:23|00:00:08|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/lb-fixed-20261125-081115
+433|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T08:21:34|2026-11-25T08:21:34|2026-11-25T08:21:35|00:00:01|FAILED|1:0|0:0|/home/ubuntu
+434|exa-repro3n|ubuntu|debug|compute[001-003]|3|24|24G|2026-11-25T08:21:48|2026-11-25T08:21:49|2026-11-25T08:22:10|00:00:21|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/repro-3node-20261125-082148
+435|wrf-build-gnu13|ubuntu|debug|compute001|1|8|16016M|2026-11-25T08:23:50|2026-11-25T08:23:51|2026-11-25T08:47:30|00:23:39|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+436|affinity|ubuntu|debug|compute002|1|6|1G|2026-11-25T08:27:48|2026-11-25T08:27:48|2026-11-25T08:27:49|00:00:01|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/tests/affinity-20261125-082748
+437|exa-bind1n|ubuntu|debug|compute002|1|8|6G|2026-11-25T08:31:40|2026-11-25T08:31:40|2026-11-25T08:34:03|00:02:23|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/binding-1node-20261125-083140
+438|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T08:48:17|2026-11-25T08:48:17|2026-11-25T08:48:17|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+439|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T08:53:44|2026-11-25T08:53:44|2026-11-25T08:53:44|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+440|exa-scale1n|ubuntu|debug|compute001|1|8|12G|2026-11-25T08:56:52|2026-11-25T08:56:52|2026-11-25T08:58:37|00:01:45|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/scaling-v3-20261125-085652
+441|exa-scale3n|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-25T08:56:52|2026-11-25T08:58:37|2026-11-25T08:59:50|00:01:13|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/scaling-v3-20261125-085652
+442|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T09:03:35|2026-11-25T09:03:35|2026-11-25T09:03:35|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+443|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T09:03:35|2026-11-25T09:03:35|2026-11-25T09:03:35|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+444|exa-v1-1n|ubuntu|debug|compute001|1|8|12G|2026-11-25T09:25:24|2026-11-25T09:25:24|2026-11-25T09:28:57|00:03:33|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/submit-v1-20261125-092524
+445|exa-v1-3n|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-25T09:25:24|2026-11-25T09:28:57|2026-11-25T09:33:32|00:04:35|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/submit-v1-20261125-092524
+446|exa-viz|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-25T10:25:13|2026-11-25T10:25:13|2026-11-25T10:47:52|00:22:39|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/viz-20261125-102513
+447|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T10:40:01|2026-11-25T10:47:52|2026-11-25T11:01:04|00:13:12|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+448|specfem-mesher|ubuntu|debug|compute[001-002]|2|16|32032M|2026-11-25T10:46:35|2026-11-25T11:01:04|2026-11-25T11:03:47|00:02:43|COMPLETED|0:0|0:0|/home/ubuntu/HPC/applications/specfem3d
+449|specfem-database|ubuntu|debug|compute[001-002]|2|16|32032M|2026-11-25T10:46:35|2026-11-25T11:03:47|2026-11-25T11:04:23|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu/HPC/applications/specfem3d
+450|specfem-solver|ubuntu|debug|compute[001-002]|2|16|32032M|2026-11-25T10:46:35|2026-11-25T11:04:23|2026-11-25T11:05:03|00:00:40|COMPLETED|0:0|0:0|/home/ubuntu/HPC/applications/specfem3d
+451|llama-batched-all|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T11:05:51|2026-11-25T11:05:52|2026-11-25T11:07:05|00:01:13|COMPLETED|0:0|0:0|/home/ubuntu
+452|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T11:16:34|2026-11-25T11:16:34|2026-11-25T11:16:34|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/results
+453|llama-perplexity|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T11:16:46|2026-11-25T11:16:47|2026-11-25T11:36:32|00:19:45|COMPLETED|0:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+454|wrf-sweep|ubuntu|debug|None assigned|3|24|48048M|2026-11-25T11:16:48|2026-11-25T11:17:28|2026-11-25T11:17:28|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+455|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T11:59:16|2026-11-25T11:59:16|2026-11-25T12:05:01|00:05:45|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+456|perplexity-scaling|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T12:10:25|2026-11-25T12:10:25|2026-11-25T12:10:25|00:00:00|FAILED|1:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+457|perplexity-scaling|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T12:12:01|2026-11-25T12:12:01|2026-11-25T13:30:57|01:18:56|COMPLETED|0:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+458|wrf-plot|ubuntu|debug|compute001|1|8|16016M|2026-11-25T12:48:09|2026-11-25T13:30:57|2026-11-25T13:31:16|00:00:19|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+459|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-25T12:59:46|2026-11-25T13:30:57|2026-11-25T13:30:58|00:00:01|FAILED|1:0|0:0|/home/ubuntu
+460|wrf-plot|ubuntu|debug|compute001|1|8|16016M|2026-11-25T13:33:12|2026-11-25T13:33:12|2026-11-25T13:33:30|00:00:18|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+461|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-25T13:35:22|2026-11-25T13:35:22|2026-11-25T13:35:22|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+462|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-25T13:46:01|2026-11-25T13:46:01|2026-11-25T13:46:05|00:00:04|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+463|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T13:51:17|2026-11-25T13:51:17|2026-11-25T14:09:29|00:18:12|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+464|llama-openblas|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T13:52:44|2026-11-25T14:09:29|2026-11-25T14:09:59|00:00:30|COMPLETED|0:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+465|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-25T14:04:20|2026-11-25T14:08:29|2026-11-25T14:08:29|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+466|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T14:11:27|2026-11-25T14:11:28|2026-11-25T14:13:04|00:01:36|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+467|oneapi-install|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T14:11:27|2026-11-25T14:13:05|2026-11-25T14:17:11|00:04:06|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+468|batched-openblas|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T14:15:28|2026-11-25T14:17:11|2026-11-25T14:18:43|00:01:32|COMPLETED|0:0|0:0|/home/ubuntu/new-challenge/results/avx2-openblas
+472|wrf-build-gnu13|ubuntu|debug|compute001|1|8|16016M|2026-11-25T14:19:03|2026-11-25T14:19:03|2026-11-25T14:42:42|00:23:39|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+473|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T14:19:03|2026-11-25T14:42:42|2026-11-25T14:59:33|00:16:51|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13
+474|perplexity-openblas|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T14:30:15|2026-11-25T14:59:33|2026-11-25T15:30:31|00:30:58|COMPLETED|0:0|0:0|/home/ubuntu/new-challenge/results/slurm-batched-openblas
+475|birch-mesh|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:02:24|2026-11-25T15:30:31|2026-11-25T15:30:31|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+478|birch-mesh|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:33:54|2026-11-25T15:33:54|2026-11-25T15:33:54|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+484|birch-mesh|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:36:48|2026-11-25T15:36:49|2026-11-25T15:36:53|00:00:04|FAILED|30:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+490|birch-mesh|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:43:46|2026-11-25T15:43:47|2026-11-25T15:43:54|00:00:07|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+491|birch-database|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:43:46|2026-11-25T15:43:54|2026-11-25T15:45:37|00:01:43|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+492|birch-solver|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T15:43:46|2026-11-25T15:45:37|2026-11-25T18:57:30|03:11:53|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi
+493|llama-server|ubuntu|debug|compute001|1|8|16016M|2026-11-25T15:46:30|2026-11-25T18:57:30|2026-11-25T19:50:10|00:52:40|CANCELLED by 1000|0:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+494|llama-server-all|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T19:42:30|2026-11-25T19:50:10|2026-11-25T20:08:35|00:18:25|CANCELLED by 1000|0:0|0:0|/home/ubuntu/new-challenge/llama.cpp
+497|birch-O2-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-25T21:40:53|2026-11-25T21:40:54|2026-11-26T01:32:20|03:51:26|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_O2
+498|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-25T22:14:08|2026-11-26T01:32:20|2026-11-26T01:32:20|00:00:00|FAILED|1:0|0:0|/home/ubuntu
+499|euler|ubuntu|debug|compute002|1|1|16016M|2026-11-26T03:56:43|2026-11-26T03:56:43|2026-11-26T03:56:43|00:00:00|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-run1-serial-20261126-035643
+500|interactive|ubuntu|debug|compute002|1|1|16016M|2026-11-26T03:57:23|2026-11-26T03:57:23|2026-11-26T03:57:37|00:00:14|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-run1-serial-20261126-035643
+501|t13-lb|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T04:12:26|2026-11-26T04:12:26|2026-11-26T04:13:46|00:01:20|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-lb-20261126-041226
+502|t13-runs|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T04:18:34|2026-11-26T04:18:35|2026-11-26T04:40:30|00:21:55|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-20261126-041834
+503|znver2-build|ubuntu|debug|compute001|1|8|16016M|2026-11-26T04:44:13|2026-11-26T04:44:13|2026-11-26T04:45:10|00:00:57|COMPLETED|0:0|0:0|/home/ubuntu
+504|t13-F0|ubuntu|debug|compute002|1|8|16016M|2026-11-26T04:49:34|2026-11-26T04:49:35|2026-11-26T05:08:46|00:19:11|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-F0-20261126-044934
+505|t13-F1|ubuntu|debug|compute002|1|8|16016M|2026-11-26T04:49:34|2026-11-26T05:08:46|2026-11-26T05:27:50|00:19:04|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-F1-20261126-044934
+506|interactive|ubuntu|debug|compute002|1|1|16016M|2026-11-26T05:35:09|2026-11-26T05:35:09|2026-11-26T05:49:31|00:14:22|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-gprof-20261126-053508
+507|t13-p27|ubuntu|debug|compute002|1|8|16016M|2026-11-26T06:15:25|2026-11-26T06:15:26|2026-11-26T06:19:07|00:03:41|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-p27-20261126-061525
+508|t13-p81|ubuntu|debug|compute002|1|8|16016M|2026-11-26T06:26:32|2026-11-26T06:26:32|2026-11-26T06:29:11|00:02:39|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-p81-20261126-062632
+509|t13-p27-znver2|ubuntu|debug|compute002|1|8|16016M|2026-11-26T06:26:32|2026-11-26T06:29:11|2026-11-26T06:33:00|00:03:49|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-medium-p27-znver2-20261126-062632
+510|t13-large|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T06:42:40|2026-11-26T06:42:41|2026-11-26T07:21:21|00:38:40|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-large-p81-20261126-064240
+511|t13-large27|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T07:24:37|2026-11-26T07:24:38|2026-11-26T07:59:17|00:34:39|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-large-p27-20261126-072437
+512|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T07:38:28|2026-11-26T07:59:17|2026-11-26T08:05:38|00:06:21|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+513|sleep|ubuntu|debug|None assigned|1|1|500M|2026-11-26T08:13:14|2026-11-26T08:13:43|2026-11-26T08:13:43|00:00:00|CANCELLED|0:0|0:0|/etc/slurm
+514|sleep|ubuntu|debug|None assigned|1|1|500M|2026-11-26T08:14:45|2026-11-26T08:16:27|2026-11-26T08:16:27|00:00:00|CANCELLED|0:0|0:0|/home/ubuntu
+515|sleep|ubuntu|debug|compute002|1|1|500M|2026-11-26T08:17:51|2026-11-26T08:17:51|2026-11-26T08:18:11|00:00:20|COMPLETED|0:0|0:0|/home/ubuntu
+516|sleep|ubuntu|debug|compute002|1|1|500M|2026-11-26T08:18:33|2026-11-26T08:18:33|2026-11-26T08:18:42|00:00:09|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+517|sleep|ubuntu|debug|compute002|1|1|500M|2026-11-26T08:18:46|2026-11-26T08:18:46|2026-11-26T08:19:06|00:00:20|COMPLETED|0:0|0:0|/home/ubuntu
+518|python3|ubuntu|debug|compute002|1|1|500M|2026-11-26T08:19:19|2026-11-26T08:19:19|2026-11-26T08:19:39|00:00:20|COMPLETED|0:0|0:0|/home/ubuntu
+519|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T08:20:19|2026-11-26T08:20:19|2026-11-26T08:23:32|00:03:13|FAILED|1:0|0:0|/home/ubuntu
+520|t13-periodic|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T08:27:55|2026-11-26T08:27:55|2026-11-26T08:53:08|00:25:13|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-large-p27-periodic-20261126-082755
+521|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-26T08:32:53|2026-11-26T08:53:08|2026-11-26T08:53:09|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+522|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-26T08:47:13|2026-11-26T08:53:09|2026-11-26T08:53:09|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+523|bash|ubuntu|debug|compute001|1|4|8G|2026-11-26T08:56:30|2026-11-26T08:56:30|2026-11-26T10:03:05|01:06:35|CANCELLED by 1000|0:0|0:9|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_O2
+524|exa-v1-impr|ubuntu|debug|compute[001-003]|3|24|36G|2026-11-26T09:00:06|2026-11-26T10:03:05|2026-11-26T10:06:07|00:03:02|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/submit-v1-improved-20261126-090006
+525|exa-v1-2n|ubuntu|debug|compute[002-003]|2|16|24G|2026-11-26T09:42:33|2026-11-26T09:42:43|2026-11-26T09:45:48|00:03:05|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/submit-v1-improved-2node-20261126-094233
+526|bash|ubuntu|debug|None assigned|3|3|48048M|2026-11-26T09:48:36|2026-11-26T09:50:08|2026-11-26T09:50:08|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+527|viz-v1-p81|ubuntu|debug|compute002|1|8|16016M|2026-11-26T10:03:25|2026-11-26T10:06:07|2026-11-26T10:11:36|00:05:29|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/viz-v1-improved-20261126-100325
+528|viz-v1-p81|ubuntu|debug|compute002|1|8|16016M|2026-11-26T10:04:59|2026-11-26T10:11:36|2026-11-26T10:17:06|00:05:30|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/viz-v1-improved-20261126-100459
+529|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T10:14:11|2026-11-26T10:14:11|2026-11-26T10:30:14|00:16:03|FAILED|1:0|0:0|/home/ubuntu
+530|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T10:38:49|2026-11-26T10:38:50|2026-11-26T10:40:35|00:01:45|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+531|birch-Ofast-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T13:20:15|2026-11-26T13:20:16|2026-11-26T13:21:25|00:01:09|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_Ofast
+532|birch-Ofast-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T14:09:16|2026-11-26T14:09:16|2026-11-26T14:09:17|00:00:01|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_Ofast
+533|birch-Ofast-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T14:09:26|2026-11-26T14:09:26|2026-11-26T14:09:27|00:00:01|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_Ofast
+534|birch-Ofast-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T14:10:22|2026-11-26T14:10:22|2026-11-26T14:10:23|00:00:01|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_Ofast
+535|birch-Ofast-movie|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T14:21:24|2026-11-26T14:21:25|2026-11-26T17:34:14|03:12:49|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/birch_glacier_collapse_24mpi_Ofast
+536|wrf-build-intel|ubuntu|debug|None assigned|1|8|16016M|2026-11-26T15:10:54|2026-11-26T15:11:20|2026-11-26T15:11:20|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+537|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T15:19:00|2026-11-26T17:34:14|2026-11-26T17:39:54|00:05:40|FAILED|1:0|0:0|/home/ubuntu
+538|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T22:24:33|2026-11-26T22:24:33|2026-11-26T22:27:12|00:02:39|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+539|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T22:38:26|2026-11-26T22:38:27|2026-11-26T22:39:02|00:00:35|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+540|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T22:39:31|2026-11-26T22:39:34|2026-11-26T22:40:10|00:00:36|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+541|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T22:46:31|2026-11-26T22:46:31|2026-11-26T22:48:24|00:01:53|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+542|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-26T22:54:27|2026-11-26T22:54:28|2026-11-26T22:56:13|00:01:45|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+543|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T22:59:19|2026-11-26T22:59:20|2026-11-26T22:59:22|00:00:02|FAILED|1:0|5:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+544|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T23:02:48|2026-11-26T23:02:48|2026-11-26T23:03:12|00:00:24|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/runs/sweep
+545|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T23:05:40|2026-11-26T23:05:40|2026-11-26T23:22:16|00:16:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+546|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T23:25:56|2026-11-26T23:25:56|2026-11-26T23:42:33|00:16:37|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+547|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-26T23:46:11|2026-11-26T23:46:11|2026-11-27T00:14:13|00:28:02|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+548|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T00:14:14|2026-11-27T00:14:14|2026-11-27T00:20:30|00:06:16|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+549|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T00:20:32|2026-11-27T00:20:34|2026-11-27T00:26:02|00:05:28|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+550|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T00:36:15|2026-11-27T00:36:15|2026-11-27T00:36:18|00:00:03|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+551|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T00:36:15|2026-11-27T00:36:18|2026-11-27T01:41:22|01:05:04|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+552|wrf-opt-case|ubuntu|debug|None assigned|3|3|48048M|2026-11-27T01:13:42|2026-11-27T01:15:40|2026-11-27T01:15:40|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf
+553|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T01:16:03|2026-11-27T01:41:22|2026-11-27T01:58:28|00:17:06|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf
+554|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T02:12:57|2026-11-27T02:12:57|2026-11-27T02:30:00|00:17:03|COMPLETED|0:0|0:0|/home/ubuntu
+555|wrf-sweep|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T02:35:49|2026-11-27T02:35:50|2026-11-27T02:39:55|00:04:05|FAILED|1:0|127:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/runs/sweep
+556|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-27T02:38:49|2026-11-27T02:39:55|2026-11-27T02:41:00|00:01:05|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+557|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-27T02:43:01|2026-11-27T02:43:02|2026-11-27T03:01:20|00:18:18|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+558|wrf-build-tc|ubuntu|debug|compute001|1|8|16016M|2026-11-27T07:09:45|2026-11-27T07:09:45|2026-11-27T07:10:39|00:00:54|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/runs/tropical_cyclone
+559|interactive|ubuntu|debug|compute002|1|1|16016M|2026-11-27T07:13:17|2026-11-27T07:13:17|2026-11-27T07:13:21|00:00:04|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t12-official-20261127-071317
+560|wrf-tc-patches|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T07:23:34|2026-11-27T07:23:36|2026-11-27T07:24:05|00:00:29|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/runs/tropical_cyclone
+561|wrf-tc-patches|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T07:27:49|2026-11-27T07:27:49|2026-11-27T07:32:09|00:04:20|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/runs/tropical_cyclone
+562|wrf-tc-visual|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T07:32:32|2026-11-27T07:32:33|2026-11-27T07:32:40|00:00:07|FAILED|1:0|0:0|/home/ubuntu
+563|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-27T07:33:04|2026-11-27T07:33:04|2026-11-27T07:33:04|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments
+564|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-27T07:35:46|2026-11-27T07:35:46|2026-11-27T07:35:46|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments
+565|wrf-tc-visual|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T07:36:19|2026-11-27T07:36:19|2026-11-27T07:36:25|00:00:06|FAILED|1:0|0:0|/home/ubuntu
+566|grep|ubuntu|debug|compute001|1|1|16016M|2026-11-27T07:40:31|2026-11-27T07:40:31|2026-11-27T07:40:31|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments
+567|wrf-tc-visual|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T07:44:14|2026-11-27T07:44:14|2026-11-27T07:44:21|00:00:07|FAILED|1:0|0:0|/home/ubuntu
+568|t12-standard|ubuntu|debug|compute002|1|8|16016M|2026-11-27T07:44:41|2026-11-27T07:44:41|2026-11-27T08:10:27|00:25:46|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t12-big-standard-20261127-074441
+569|t12-znver2|ubuntu|debug|compute002|1|8|16016M|2026-11-27T07:44:41|2026-11-27T08:10:27|2026-11-27T08:36:14|00:25:47|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t12-big-znver2-20261127-074441
+570|t12-gcc13|ubuntu|debug|compute002|1|8|16016M|2026-11-27T07:44:41|2026-11-27T08:36:14|2026-11-27T09:01:50|00:25:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t12-big-gcc13-20261127-074441
+571|wrf-tc-visual|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T07:47:13|2026-11-27T07:47:13|2026-11-27T07:47:17|00:00:04|FAILED|1:0|0:0|/home/ubuntu
+572|wrf-tc-visual|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T07:50:09|2026-11-27T07:50:10|2026-11-27T07:50:12|00:00:02|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/runs/tropical_cyclone
+573|wrf-tc-visual|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T07:52:07|2026-11-27T07:52:07|2026-11-27T08:03:30|00:11:23|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/gnu13/runs/tropical_cyclone
+574|wrf-matthew-map|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T09:01:24|2026-11-27T09:01:24|2026-11-27T09:01:31|00:00:07|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/matthew
+575|wrf-matthew-map|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T09:04:13|2026-11-27T09:04:14|2026-11-27T09:04:18|00:00:04|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/matthew
+576|wrf-matthew-map|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T09:04:56|2026-11-27T09:04:57|2026-11-27T09:04:57|00:00:00|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/matthew
+577|wrf-matthew-map|ubuntu|debug|compute[001,003]|2|16|32032M|2026-11-27T09:11:09|2026-11-27T09:11:10|2026-11-27T09:11:16|00:00:06|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/matthew
+578|wrf-matthew-map|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T09:12:09|2026-11-27T09:12:09|2026-11-27T09:14:36|00:02:27|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/matthew
+579|lb-SpreadOut|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T10:03:38|2026-11-27T10:03:39|2026-11-27T10:18:28|00:14:49|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-lb-SpreadOut-20261127-100338
+580|lb-RecursiveBipartition|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T10:04:20|2026-11-27T10:18:28|2026-11-27T11:08:32|00:50:04|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-lb-RecursiveBipartition-20261127-100420
+581|lb-SpreadOutHierarchically|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T10:04:56|2026-11-27T11:08:32|2026-11-27T11:23:09|00:14:37|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/exahype-work/runs/t13-lb-SpreadOutHierarchically-20261127-100456
+582|wrf.exe|ubuntu|debug|None assigned|1|1|16016M|2026-11-27T11:19:27|2026-11-27T11:21:39|2026-11-27T11:21:39|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning
+583|wrf.exe|ubuntu|debug|None assigned|1|8|16016M|2026-11-27T11:21:55|2026-11-27T11:22:02|2026-11-27T11:22:02|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_pure_mpi_auto
+584|wrf.exe|ubuntu|debug|None assigned|1|8|16016M|2026-11-27T11:22:02|2026-11-27T11:22:06|2026-11-27T11:22:06|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_patch_square_4x2
+585|wrf.exe|ubuntu|debug|None assigned|1|8|16016M|2026-11-27T11:22:06|2026-11-27T11:22:06|2026-11-27T11:22:06|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_patch_thin_8x1
+586|wrf.exe|ubuntu|debug|None assigned|1|8|16016M|2026-11-27T11:22:06|2026-11-27T11:22:11|2026-11-27T11:22:11|00:00:00|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_hybrid_4x2_auto
+587|wrf.exe|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:22:45|2026-11-27T11:23:09|2026-11-27T11:23:09|00:00:00|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_pure_mpi_auto
+588|wrf.exe|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:23:10|2026-11-27T11:23:10|2026-11-27T11:23:10|00:00:00|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_patch_square_4x2
+589|wrf.exe|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:23:10|2026-11-27T11:23:10|2026-11-27T11:23:10|00:00:00|FAILED|2:0|2:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_patch_thin_8x1
+590|wrf.exe|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:23:11|2026-11-27T11:23:11|2026-11-27T11:23:11|00:00:00|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_hybrid_4x2_auto
+591|wrf.exe|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:23:11|2026-11-27T11:23:11|2026-11-27T11:23:11|00:00:00|FAILED|2:0|0:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning/intel_hybrid_2x4_auto
+592|wrf_intel_matrix|ubuntu|debug|compute[001-002]|2|8|5200M|2026-11-27T11:24:48|2026-11-27T11:24:48|2026-11-27T11:24:52|00:00:04|COMPLETED|0:0|2:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning
+593|wrf_intel_matrix|ubuntu|debug|compute[001-002]|2|8|5200M|2026-11-27T11:27:16|2026-11-27T11:27:17|2026-11-27T11:27:19|00:00:02|COMPLETED|0:0|2:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning
+594|wrf_intel_matrix|ubuntu|debug|compute[001-002]|2|8|5200M|2026-11-27T11:29:02|2026-11-27T11:29:03|2026-11-27T11:29:05|00:00:02|COMPLETED|0:0|2:0|/mnt/beegfs/ubuntu/wrf/bench/conus12km_tuning
+595|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:36:12|2026-11-27T11:36:12|2026-11-27T11:37:58|00:01:46|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+596|wrf-build-intel|ubuntu|debug|compute002|1|8|16016M|2026-11-27T11:36:30|2026-11-27T11:36:30|2026-11-27T11:37:16|00:00:46|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+597|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-27T11:39:15|2026-11-27T11:39:15|2026-11-27T12:05:59|00:26:44|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+598|fio-local-c001|ubuntu|debug|None assigned|1|1|16016M|2026-11-27T11:43:46|2026-11-27T11:54:35|2026-11-27T11:54:35|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+599|fio-local-any|ubuntu|debug|compute002|1|1|16016M|2026-11-27T11:55:16|2026-11-27T11:55:16|2026-11-27T11:55:21|00:00:05|COMPLETED|0:0|0:0|/home/ubuntu
+600|bash|ubuntu|debug|compute002|1|8|16016M|2026-11-27T11:56:13|2026-11-27T11:56:13|2026-11-27T12:17:21|00:21:08|CANCELLED by 1000|0:0|0:0|/home/ubuntu
+601|fio-beegfs|ubuntu|debug|compute003|1|1|16016M|2026-11-27T11:58:47|2026-11-27T11:58:47|2026-11-27T11:58:59|00:00:12|COMPLETED|0:0|0:0|/home/ubuntu
+603|specfem-v411-default|ubuntu|debug|compute002|1|4|4G|2026-11-27T12:02:32|2026-11-27T12:17:51|2026-11-27T12:21:27|00:03:36|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/HPC/experiments/specfem3d_v4.1.1_default_test/runs/default_smoke_original
+604|bash|ubuntu|debug|None assigned|1|1|16016M|2026-11-27T12:07:04|2026-11-27T12:17:21|2026-11-27T12:17:21|00:00:00|CANCELLED by 1000|0:0|0:0|/home/ubuntu/Peano
+605|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-27T12:13:08|2026-11-27T12:13:08|2026-11-27T12:13:09|00:00:01|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+606|wrf-build-intel|ubuntu|debug|compute001|1|8|16016M|2026-11-27T12:13:22|2026-11-27T12:13:22|2026-11-27T12:15:10|00:01:48|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+607|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-27T12:13:45|2026-11-27T12:15:11|2026-11-27T12:15:24|00:00:13|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel
+608|bash|ubuntu|debug|compute[001-003]|3|3|48048M|2026-11-27T12:17:43|2026-11-27T12:21:27|2026-11-27T12:21:28|00:00:01|FAILED|1:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/WRF
+609|exahype-euler|ubuntu|debug|compute001|1|8|16016M|2026-11-27T12:22:44|2026-11-27T12:22:45|2026-11-27T12:22:45|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu
+610|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T12:22:58|2026-11-27T12:22:58|2026-11-27T12:24:16|00:01:18|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+611|interactive|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T12:24:50|2026-11-27T12:24:50|2026-11-27T12:24:51|00:00:01|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/optimised/intel/runs/sweep
+612|wrf-opt-case|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T12:25:03|2026-11-27T12:25:04|2026-11-27T12:43:11|00:18:07|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/wrf/tools
+613|fio-beegfs|ubuntu|debug|compute001|1|1|16016M|2026-11-27T12:29:38|2026-11-27T12:43:11|2026-11-27T12:43:23|00:00:12|COMPLETED|0:0|0:0|/home/ubuntu
+614|exahype-euler-run|ubuntu|debug|compute001|1|8|16016M|2026-11-27T13:18:33|2026-11-27T13:18:33|2026-11-27T13:19:01|00:00:28|COMPLETED|0:0|0:0|/home/ubuntu
+615|fio-beegfs|ubuntu|debug|compute001|1|1|16016M|2026-11-27T13:30:31|2026-11-27T13:30:31|2026-11-27T13:30:43|00:00:12|COMPLETED|0:0|0:0|/home/ubuntu
+616|io500-scc|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T13:37:51|2026-11-27T13:37:51|2026-11-27T13:46:19|00:08:28|COMPLETED|0:0|0:0|/home/ubuntu/io500
+617|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-27T13:48:45|2026-11-27T13:48:45|2026-11-27T13:48:45|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/Peano/benchmarks/exahype2/euler/smooth-convergence-test
+618|mpirun|ubuntu|debug|compute002|1|8|16016M|2026-11-27T13:48:45|2026-11-27T13:48:45|2026-11-27T13:48:45|00:00:00|COMPLETED|0:0|0:0|/home/ubuntu/Peano/benchmarks/exahype2/euler/smooth-convergence-test
+619|exahype-euler-release|ubuntu|debug|compute001|1|8|16016M|2026-11-27T13:50:42|2026-11-27T13:50:42|2026-11-27T14:51:06|01:00:24|TIMEOUT|0:0|0:0|/home/ubuntu
+620|io500-scc|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T13:59:44|2026-11-27T14:51:06|2026-11-27T15:02:13|00:11:07|COMPLETED|0:0|0:0|/home/ubuntu/io500
+621|io500-optimized|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T14:53:45|2026-11-27T15:02:13|2026-11-27T15:11:09|00:08:56|COMPLETED|0:0|0:0|/home/ubuntu/io500
+622|exahype-diag|ubuntu|debug|compute001|1|8|16016M|2026-11-27T15:20:43|2026-11-27T15:20:43|2026-11-27T15:31:01|00:10:18|COMPLETED|0:0|0:0|/home/ubuntu
+623|exahype-diag|ubuntu|debug|compute002|1|8|16016M|2026-11-27T15:20:43|2026-11-27T15:20:43|2026-11-27T15:30:57|00:10:14|COMPLETED|0:0|0:0|/home/ubuntu
+624|io500-experiment2|ubuntu|debug|compute[001-003]|3|24|48048M|2026-11-27T15:40:04|2026-11-27T15:40:04|2026-11-27T15:48:00|00:07:56|COMPLETED|0:0|0:0|/home/ubuntu/io500
+625|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-27T15:48:59|2026-11-27T15:48:59|2026-11-27T15:50:38|00:01:39|COMPLETED|0:0|0:0|/home/ubuntu/Peano/benchmarks/exahype2/euler/smooth-convergence-test
+626|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-27T15:51:45|2026-11-27T15:51:45|2026-11-27T15:55:16|00:03:31|COMPLETED|0:0|0:0|/home/ubuntu/Peano/benchmarks/exahype2/euler/smooth-convergence-test
+627|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-27T16:01:15|2026-11-27T16:01:15|2026-11-27T16:26:54|00:25:39|COMPLETED|0:0|0:0|/home/ubuntu
+628|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T17:45:31|2026-11-28T17:45:31|2026-11-28T17:46:03|00:00:32|COMPLETED|0:0|0:0|/home/ubuntu
+629|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T17:59:20|2026-11-28T17:59:20|2026-11-28T17:59:21|00:00:01|COMPLETED|0:0|0:0|/home/ubuntu
+630|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T18:03:42|2026-11-28T18:03:43|2026-11-28T18:03:46|00:00:03|COMPLETED|0:0|0:0|/home/ubuntu
+631|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T18:13:21|2026-11-28T18:13:22|2026-11-28T18:39:13|00:25:51|COMPLETED|0:0|0:0|/home/ubuntu
+632|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T18:50:17|2026-11-28T18:50:17|2026-11-28T18:50:53|00:00:36|COMPLETED|0:0|0:0|/home/ubuntu
+633|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T18:51:09|2026-11-28T18:51:10|2026-11-28T19:16:58|00:25:48|COMPLETED|0:0|0:0|/home/ubuntu
+634|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T19:23:39|2026-11-28T19:23:39|2026-11-28T19:31:48|00:08:09|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/Peano-gcc15
+635|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T19:32:11|2026-11-28T19:32:11|2026-11-28T19:47:41|00:15:30|COMPLETED|0:0|0:0|/home/ubuntu
+636|exahype-variants|ubuntu|debug|compute001|1|8|16016M|2026-11-28T19:52:13|2026-11-28T19:52:13|2026-11-28T20:00:46|00:08:33|COMPLETED|0:0|0:0|/home/ubuntu
+637|bash|ubuntu|debug|compute002|1|8|16016M|2026-11-28T19:52:25|2026-11-28T19:52:25|2026-11-28T19:53:17|00:00:52|COMPLETED|0:0|0:0|/home/ubuntu
+638|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:05:01|2026-11-28T20:05:01|2026-11-28T20:08:08|00:03:07|COMPLETED|0:0|0:0|/home/ubuntu
+639|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:09:12|2026-11-28T20:09:12|2026-11-28T20:11:55|00:02:43|COMPLETED|0:0|0:0|/home/ubuntu
+640|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:23:26|2026-11-28T20:23:26|2026-11-28T20:35:24|00:11:58|COMPLETED|0:0|0:0|/home/ubuntu/Peano
+641|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:38:41|2026-11-28T20:38:41|2026-11-28T20:38:49|00:00:08|COMPLETED|0:0|0:0|/home/ubuntu/Peano
+642|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:40:12|2026-11-28T20:40:12|2026-11-28T20:40:21|00:00:09|COMPLETED|0:0|0:0|/home/ubuntu/Peano
+643|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:44:00|2026-11-28T20:44:00|2026-11-28T20:44:12|00:00:12|COMPLETED|0:0|0:0|/home/ubuntu/Peano
+644|bash|ubuntu|debug|compute001|1|1|16016M|2026-11-28T20:56:21|2026-11-28T20:56:21|2026-11-28T20:56:24|00:00:03|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/Peano-baseline
+645|bash|ubuntu|debug|compute002|1|1|16016M|2026-11-28T20:56:24|2026-11-28T20:56:24|2026-11-28T20:56:27|00:00:03|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/Peano-baseline
+646|bash|ubuntu|debug|compute003|1|1|16016M|2026-11-28T20:56:27|2026-11-28T20:56:27|2026-11-28T20:56:29|00:00:02|COMPLETED|0:0|0:0|/mnt/beegfs/ubuntu/Peano-baseline
+647|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T20:59:18|2026-11-28T20:59:18|2026-11-28T21:48:41|00:49:23|CANCELLED by 1000|0:0|0:0|/mnt/beegfs/ubuntu/Peano-baseline/benchmarks/exahype2/euler/smooth-convergence-test
+648|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T21:47:41|2026-11-28T21:49:11|2026-11-28T22:19:39|00:30:28|TIMEOUT|0:0|0:0|/tmp
+649|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T22:23:36|2026-11-28T22:23:36|2026-11-28T22:24:13|00:00:37|COMPLETED|0:0|0:0|/tmp
+650|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T22:30:13|2026-11-28T22:30:13|2026-11-28T22:34:22|00:04:09|COMPLETED|0:0|0:0|/tmp
+651|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T22:35:10|2026-11-28T22:35:10|2026-11-28T22:36:35|00:01:25|COMPLETED|0:0|0:0|/tmp
+652|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T22:38:55|2026-11-28T22:38:55|2026-11-28T22:39:02|00:00:07|COMPLETED|0:0|0:0|/tmp
+653|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T22:45:48|2026-11-28T22:45:48|2026-11-28T23:50:28|01:04:40|CANCELLED by 1000|0:0|0:0|/tmp
+654|bash|ubuntu|debug|compute001|1|8|16016M|2026-11-28T23:51:08|2026-11-28T23:51:08|2026-11-28T23:51:46|00:00:38|COMPLETED|0:0|0:0|/tmp

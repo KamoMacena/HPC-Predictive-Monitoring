@@ -1,0 +1,34 @@
+start_utc,nodes,command,seconds,end_utc,inside_slurm_job,label
+2026-10-21 19:24:02.356184,compute002,stress-ng --cpu 2 --timeout 30s,30,2026-10-21 19:24:32.356184,,stress_test
+2026-10-21 19:25:45.265159,compute002,stress-ng --cpu 4 --cpu-load 100 --timeout 120s,120,2026-10-21 19:27:45.265159,,stress_test
+2026-10-21 19:28:17.440158,compute002,stress-ng --cpu 6 --cpu-load 100 --timeout 120s,120,2026-10-21 19:30:17.440158,,stress_test
+2026-10-21 19:34:21.210650,"compute001,compute002,compute003",stress-ng --cpu 0 --timeout 60s,60,2026-10-21 19:35:21.210650,5,stress_test
+2026-10-21 19:38:49.178870,"compute001,compute002,compute003",stress-ng --vm 2 --vm-bytes 80% --timeout 60s,60,2026-10-21 19:39:49.178870,5,stress_test
+2026-10-21 19:39:44.579089,"compute001,compute002,compute003",stress-ng --io 4 --hdd 2 --hdd-bytes 1G --timeout 60s,60,2026-10-21 19:40:44.579089,5,stress_test
+2026-10-21 19:43:02.550182,"compute001,compute002,compute003",stress-ng --io 4 --hdd 2 --hdd-bytes 1G --timeout 60s,60,2026-10-21 19:44:02.550182,,stress_test
+2026-10-21 19:45:20.939128,"compute001,compute002,compute003",stress-ng --sock 4 --timeout 60s,60,2026-10-21 19:46:20.939128,,stress_test
+2026-11-01 12:14:48.933695,compute001,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes 2G --timeout 10m --metrics-brief,600,2026-11-01 12:24:48.933695,,stress_test
+2026-11-01 12:25:06.655870,compute002,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes 2G --timeout 10m --metrics-brief,600,2026-11-01 12:35:06.655870,,stress_test
+2026-11-01 12:54:24.659206,compute003,stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes 2G --timeout 10m --metrics-brief,600,2026-11-01 13:04:24.659206,,stress_test
+2026-11-01 15:19:47.746365,"compute001,compute002,compute003",stress-ng --dir 2 --timeout 5m --metrics-brief,300,2026-11-01 15:24:47.746365,,stress_test
+2026-11-01 15:23:40.358093,"compute001,compute002,compute003",stress-ng --dir 2 --timeout 5m --metrics-brief,300,2026-11-01 15:28:40.358093,,stress_test
+2026-11-01 15:29:54.344312,"compute001,compute002,compute003",stress-ng --dir 1 --timeout 5m --metrics-brief,300,2026-11-01 15:34:54.344312,,stress_test
+2026-11-02 17:33:59.203975,compute003,stress-ng --cpu 2 --timeout 360s --metrics-brief,360,2026-11-02 17:39:59.203975,35,stress_test
+2026-11-04 19:28:01.502383,compute002,stress-ng --cpu 4 --vm 2 --vm-bytes 90% --timeout 10m --metrics-brief,600,2026-11-04 19:38:01.502383,,stress_test
+2026-11-10 22:41:47.811464,compute001,stress-ng --cpu 8 --cpu-load 80 --timeout 20m --metrics-brief,1200,2026-11-10 23:01:47.811464,,stress_test
+2026-11-11 00:05:27.110246,compute001,stress-ng --cpu 8 --cpu-load 80 --timeout 20m --metrics-brief,1200,2026-11-11 00:25:27.110246,180,stress_test
+2026-11-11 01:03:55.100487,compute002,stress-ng --cpu 8 --cpu-load 80 --timeout 20m --metrics-brief,1200,2026-11-11 01:23:55.100487,,stress_test
+2026-11-11 02:07:52.535971,compute003,stress-ng --cpu 8 --cpu-load 80 --timeout 20m --metrics-brief,1200,2026-11-11 02:27:52.535971,181,stress_test
+2026-11-11 07:38:20.282784,compute001,stress-ng --cpu 2 --cpu-load 70 --timeout 120s --metrics-brief,120,2026-11-11 07:40:20.282784,185,stress_test
+2026-11-11 12:46:27.787008,compute002,stress-ng --cpu 2 --cpu-load 70 --timeout 120s --metrics-brief,120,2026-11-11 12:48:27.787008,,stress_test
+2026-11-11 16:59:05.764826,"compute001,compute003",stress-ng --vm 1 --vm-bytes 8G --vm-keep --timeout 120s --metrics-brief,120,2026-11-11 17:01:05.764826,,stress_test
+2026-11-11 19:01:39.696418,compute002,stress-ng --cpu 4 --cpu-load 80 --timeout 20s --metrics-brief,20,2026-11-11 19:01:59.696418,198,stress_test
+2026-11-11 19:02:29.834663,compute002,stress-ng --cpu 4 --cpu-load 80 --timeout 20s --metrics-brief,20,2026-11-11 19:02:49.834663,198,stress_test
+2026-11-22 08:06:55.674455,"compute001,compute002,compute003",stress-ng --cpu 0 --vm 2 --vm-bytes 20% --hdd 2 --hdd-bytes 2G --temp-path /tmp/ubuntu_ioload --timeout 300s --metrics-brief,300,2026-11-22 08:11:55.674455,269,stress_test
+2026-11-22 08:17:25.548777,"compute001,compute002,compute003",stress-ng --vm 4 --vm-bytes 20% --vm-keep --verify --timeout 300s --metrics-brief,300,2026-11-22 08:22:25.548777,270,stress_test
+2026-11-22 08:27:55.427880,"compute001,compute002,compute003",stress-ng --cpu 16 --cpu-method matrixprod --timeout 300s --metrics-brief,300,2026-11-22 08:32:55.427880,271,stress_test
+2026-11-22 09:15:44.728513,"compute001,compute002,compute003",stress-ng --vm 4 --vm-bytes 80% --vm-keep --verify --timeout 300s --metrics-brief,300,2026-11-22 09:20:44.728513,274,stress_test
+2026-11-22 09:31:30.932354,"compute001,compute002,compute003",stress-ng --vm 4 --vm-bytes 80% --vm-keep --verify --timeout 300s --metrics-brief,300,2026-11-22 09:36:30.932354,275,stress_test
+2026-11-22 11:31:38.413424,"compute001,compute002,compute003",stress-ng --cpu 8 --vm 1 --vm-bytes 30% --hdd 2 --hdd-bytes 1G --timeout 300s --metrics-brief,300,2026-11-22 11:36:38.413424,276,stress_test
+2026-11-22 13:14:45.588095,"compute001,compute002,compute003",stress-ng --cpu 8 --vm 1 --vm-bytes 30% --hdd 2 --hdd-bytes 1G --timeout 300s --metrics-brief,300,2026-11-22 13:19:45.588095,285,stress_test
+2026-11-22 13:28:23.788182,"compute001,compute002,compute003",stress-ng --cpu 8 --vm 1 --vm-bytes 30% --hdd 2 --hdd-bytes 1G --timeout 300s --metrics-brief,300,2026-11-22 13:33:23.788182,286,stress_test

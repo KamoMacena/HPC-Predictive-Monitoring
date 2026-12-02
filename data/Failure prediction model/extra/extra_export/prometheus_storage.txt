@@ -1,0 +1,4 @@
+prometheus_tsdb_lowest_timestamp_seconds 1.793988004e+09
+prometheus_tsdb_size_retentions_total 0
+prometheus_tsdb_storage_blocks_bytes 8.84832894e+08
+prometheus_tsdb_time_retentions_total 0
