@@ -3,7 +3,7 @@
 **Date:** 02 December 2026  
 **Project:** HPC Failure Prediction and Early-Warning System  
 **Report:** Stage 7 — Failure Forecasting and Stage 8 — Live Monitoring  
-**Author:** @Black Book
+
 
 ---
 
