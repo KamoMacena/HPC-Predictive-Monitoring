@@ -35,7 +35,7 @@ Team Mentor: MR Gift Nemakonde 202304063@SPU.AC.ZA
 | Patrick Mamela Abbi 202418674@spu.ac.za (Team Captain) |
 | Kamogelo Macena  202424481@spu.ac.za |
 | Lethabo Mafoko 202563776@spu.ac.za |
-| Lehlogonolo Phomane 202526119@spu.ac.za |
+| Lehlohonolo Phomane 202526119@spu.ac.za |
 
 
 ---
